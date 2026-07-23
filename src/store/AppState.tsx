@@ -36,6 +36,8 @@ interface AppStateValue {
   setPresentation: (v: boolean) => void
   scenario: ScenarioId
   setScenario: (s: ScenarioId) => void
+  learnMode: boolean
+  toggleLearnMode: () => void
 }
 
 const AppStateContext = createContext<AppStateValue | null>(null)
@@ -54,6 +56,13 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     { time: '09:00:00', entry: 'Sentinel AI monitoring session started.' },
   ])
   const [presentation, setPresentation] = useState(false)
+  const [learnMode, setLearnMode] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem('sentinel.learn') === '1'
+    } catch {
+      return false
+    }
+  })
   const [scenario, setScenarioRaw] = useState<ScenarioId>(() => {
     try {
       const s = window.localStorage.getItem('sentinel.scenario')
@@ -119,6 +128,18 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     [addAudit],
   )
 
+  const toggleLearnMode = useCallback(() => {
+    setLearnMode((v) => {
+      const next = !v
+      try {
+        window.localStorage.setItem('sentinel.learn', next ? '1' : '0')
+      } catch {
+        /* localStorage may be unavailable — ignore */
+      }
+      return next
+    })
+  }, [])
+
   const setScenario = useCallback(
     (s: ScenarioId) => {
       setScenarioRaw((prev) => {
@@ -162,9 +183,9 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     () => ({
       step, playing, play, pause, reset, stepForward, stepBack, setStep,
       decisions, decide, auditLog, addAudit, presentation, setPresentation,
-      scenario, setScenario,
+      scenario, setScenario, learnMode, toggleLearnMode,
     }),
-    [step, playing, play, pause, reset, stepForward, stepBack, setStep, decisions, decide, auditLog, addAudit, presentation, scenario, setScenario],
+    [step, playing, play, pause, reset, stepForward, stepBack, setStep, decisions, decide, auditLog, addAudit, presentation, scenario, setScenario, learnMode, toggleLearnMode],
   )
 
   return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>

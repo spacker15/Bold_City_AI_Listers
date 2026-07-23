@@ -280,6 +280,7 @@ A prototype-to-production path is in [`docs/ROADMAP.md`](docs/ROADMAP.md). In br
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — architecture diagram, data model, risk & correlation logic
 - [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) — step-by-step demo walk-through
 - [`docs/PRESENTATION_SCRIPT.md`](docs/PRESENTATION_SCRIPT.md) — five-minute judging script
+- [`docs/TAB_GUIDE.md`](docs/TAB_GUIDE.md) — learn + present note for every tab (mirrors the in-app **Learn** mode)
 - [`docs/TRUST_INDICATORS.md`](docs/TRUST_INDICATORS.md) — the Top 10 Trust Indicators explained
 - [`docs/ROADMAP.md`](docs/ROADMAP.md) — prototype-to-production roadmap
 - [`docs/screenshots/`](docs/screenshots) — captured screens of every view

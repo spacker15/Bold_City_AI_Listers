@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Outlet } from 'react-router-dom'
-import { Menu, X, Circle, PartyPopper } from 'lucide-react'
+import { Menu, X, Circle, PartyPopper, GraduationCap } from 'lucide-react'
 import { Sidebar } from './Sidebar'
 import { DemoBar } from './DemoBar'
+import { TabGuide } from './TabGuide'
 import { Dot } from './ui'
 import { fleetSummary } from '../data/agents'
 import { getScenario } from '../data/scenarios'
@@ -11,7 +12,7 @@ import { ANNIVERSARY_FULL, SHOW_ANNIVERSARY } from '../data/branding'
 
 export function Layout() {
   const [mobileOpen, setMobileOpen] = useState(false)
-  const { scenario } = useApp()
+  const { scenario, learnMode, toggleLearnMode } = useApp()
   const sc = getScenario(scenario)
 
   return (
@@ -45,6 +46,17 @@ export function Layout() {
             </div>
           </div>
           <div className="flex items-center gap-3 text-xs">
+            <button
+              onClick={toggleLearnMode}
+              title="Toggle Learn &amp; Present notes on each tab"
+              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-semibold ring-1 ring-inset transition-colors ${
+                learnMode
+                  ? 'bg-accent/20 text-accent-soft ring-accent/40'
+                  : 'bg-navy-800 text-slate-300 ring-navy-700 hover:bg-navy-750'
+              }`}
+            >
+              <GraduationCap className="h-3.5 w-3.5" /> Learn{learnMode ? ' · on' : ''}
+            </button>
             <div className="hidden items-center gap-1.5 text-slate-400 md:flex">
               <Circle className="h-2 w-2 fill-status-normal text-status-normal" />
               Guardian: monitoring {fleetSummary().total} agents
@@ -64,6 +76,7 @@ export function Layout() {
 
         <main className="flex-1 overflow-y-auto">
           <div className="mx-auto max-w-[1400px] px-4 py-6 lg:px-8">
+            <TabGuide />
             <Outlet />
           </div>
         </main>
