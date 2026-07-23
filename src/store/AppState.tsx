@@ -1,0 +1,144 @@
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
+
+export const DEMO_STEPS: { step: number; label: string; detail: string }[] = [
+  { step: 1, label: 'Release deployed', detail: 'PAY-2026.7.3 ships a DB connection-pool change.' },
+  { step: 2, label: 'Latency alert appears', detail: 'Payment Service P95 latency breaches threshold.' },
+  { step: 3, label: 'AI-agent retry spike detected', detail: 'Payment agent retries surge 328% over baseline.' },
+  { step: 4, label: 'Unauthorized access attempt detected', detail: 'Agent probes an out-of-scope admin endpoint (blocked).' },
+  { step: 5, label: 'Incident severity increases', detail: 'INC-4021 declared SEV1; teams engaged.' },
+  { step: 6, label: 'Root-cause hypothesis generated', detail: 'Config change identified as primary cause (87%).' },
+  { step: 7, label: 'Rollback recommended', detail: 'Sentinel recommends rolling back the release.' },
+  { step: 8, label: 'Agent pause recommended', detail: 'Guardian recommends pausing the payment agent.' },
+  { step: 9, label: 'Human approval requested', detail: 'Responders approve rollback + agent pause.' },
+  { step: 10, label: 'Recovery confirmed', detail: 'Rollback applied, agent paused, latency recovering.' },
+]
+
+export const MAX_STEP = DEMO_STEPS.length // 10
+
+export type Decision = 'pending' | 'approved' | 'rejected' | 'info-requested'
+
+interface AppStateValue {
+  step: number
+  playing: boolean
+  play: () => void
+  pause: () => void
+  reset: () => void
+  stepForward: () => void
+  stepBack: () => void
+  setStep: (s: number) => void
+  decisions: Record<string, Decision>
+  decide: (id: string, decision: Decision) => void
+  auditLog: { time: string; entry: string }[]
+  addAudit: (entry: string) => void
+  presentation: boolean
+  setPresentation: (v: boolean) => void
+}
+
+const AppStateContext = createContext<AppStateValue | null>(null)
+
+function clock(): string {
+  // Deterministic-ish synthetic timestamp for the audit log.
+  const d = new Date()
+  return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+}
+
+export function AppStateProvider({ children }: { children: ReactNode }) {
+  const [step, setStepRaw] = useState(0)
+  const [playing, setPlaying] = useState(false)
+  const [decisions, setDecisions] = useState<Record<string, Decision>>({})
+  const [auditLog, setAuditLog] = useState<{ time: string; entry: string }[]>([
+    { time: '09:00:00', entry: 'Sentinel AI monitoring session started.' },
+  ])
+  const [presentation, setPresentation] = useState(false)
+  const timer = useRef<number | null>(null)
+
+  const addAudit = useCallback((entry: string) => {
+    setAuditLog((log) => [{ time: clock(), entry }, ...log].slice(0, 60))
+  }, [])
+
+  const stopTimer = useCallback(() => {
+    if (timer.current !== null) {
+      window.clearInterval(timer.current)
+      timer.current = null
+    }
+  }, [])
+
+  const setStep = useCallback((s: number) => {
+    const clamped = Math.max(0, Math.min(MAX_STEP, s))
+    setStepRaw(clamped)
+  }, [])
+
+  const stepForward = useCallback(() => {
+    setStepRaw((s) => {
+      const next = Math.min(MAX_STEP, s + 1)
+      const meta = DEMO_STEPS.find((d) => d.step === next)
+      if (meta && next !== s) {
+        setAuditLog((log) => [{ time: clock(), entry: `Demo step ${next}: ${meta.label}` }, ...log].slice(0, 60))
+      }
+      return next
+    })
+  }, [])
+
+  const stepBack = useCallback(() => setStepRaw((s) => Math.max(0, s - 1)), [])
+
+  const play = useCallback(() => {
+    if (step >= MAX_STEP) setStepRaw(0)
+    setPlaying(true)
+  }, [step])
+
+  const pause = useCallback(() => {
+    setPlaying(false)
+    stopTimer()
+  }, [stopTimer])
+
+  const reset = useCallback(() => {
+    stopTimer()
+    setPlaying(false)
+    setStepRaw(0)
+    setDecisions({})
+    setAuditLog([{ time: clock(), entry: 'Demo reset — monitoring session restarted.' }])
+  }, [stopTimer])
+
+  const decide = useCallback(
+    (id: string, decision: Decision) => {
+      setDecisions((d) => ({ ...d, [id]: decision }))
+      addAudit(`Decision recorded: ${id} → ${decision.replace('-', ' ')}.`)
+    },
+    [addAudit],
+  )
+
+  // Auto-advance loop while playing
+  useEffect(() => {
+    if (!playing) return
+    timer.current = window.setInterval(() => {
+      setStepRaw((s) => {
+        if (s >= MAX_STEP) {
+          setPlaying(false)
+          return s
+        }
+        const next = s + 1
+        const meta = DEMO_STEPS.find((d) => d.step === next)
+        if (meta) setAuditLog((log) => [{ time: clock(), entry: `Demo step ${next}: ${meta.label}` }, ...log].slice(0, 60))
+        return next
+      })
+    }, 1700)
+    return stopTimer
+  }, [playing, stopTimer])
+
+  const value = useMemo<AppStateValue>(
+    () => ({
+      step, playing, play, pause, reset, stepForward, stepBack, setStep,
+      decisions, decide, auditLog, addAudit, presentation, setPresentation,
+    }),
+    [step, playing, play, pause, reset, stepForward, stepBack, setStep, decisions, decide, auditLog, addAudit, presentation],
+  )
+
+  return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>
+}
+
+export function useApp(): AppStateValue {
+  const ctx = useContext(AppStateContext)
+  if (!ctx) throw new Error('useApp must be used within AppStateProvider')
+  return ctx
+}

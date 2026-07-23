@@ -1,0 +1,68 @@
+import { NavLink } from 'react-router-dom'
+import { ShieldHalf, Presentation } from 'lucide-react'
+import { NAV } from './nav'
+import { fleetSummary } from '../data/agents'
+
+export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
+  const fleet = fleetSummary()
+  return (
+    <aside className="flex h-full w-64 shrink-0 flex-col border-r border-navy-700 bg-navy-900/80">
+      {/* Brand */}
+      <div className="flex items-center gap-3 border-b border-navy-700 px-5 py-4">
+        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent/20 ring-1 ring-inset ring-accent/40">
+          <ShieldHalf className="h-5 w-5 text-accent-soft" />
+        </div>
+        <div>
+          <div className="text-sm font-bold leading-tight text-white">Sentinel AI</div>
+          <div className="text-[10px] leading-tight text-slate-400">Operations &amp; Governance</div>
+        </div>
+      </div>
+
+      {/* Nav */}
+      <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
+        {NAV.map((group) => (
+          <div key={group.title}>
+            <div className="stat-label px-3 pb-1.5">{group.title}</div>
+            <div className="space-y-0.5">
+              {group.items.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === '/'}
+                  onClick={onNavigate}
+                  className={({ isActive }) => `nav-link ${isActive ? 'nav-link-active' : ''}`}
+                >
+                  <item.icon className="h-4 w-4 shrink-0" />
+                  <span className="flex-1 truncate">{item.label}</span>
+                  {item.badge && (
+                    <span
+                      className={`h-1.5 w-1.5 rounded-full ${
+                        item.badge === 'critical' ? 'bg-status-critical' : 'bg-status-warning'
+                      }`}
+                    />
+                  )}
+                </NavLink>
+              ))}
+            </div>
+          </div>
+        ))}
+      </nav>
+
+      {/* Fleet mini-status + presentation link */}
+      <div className="border-t border-navy-700 p-3">
+        <div className="mb-2 flex items-center justify-between rounded-lg bg-navy-850 px-3 py-2">
+          <span className="stat-label">AI Fleet</span>
+          <div className="flex items-center gap-2 text-xs font-semibold">
+            <span className="text-status-normal">{fleet.normal}</span>
+            <span className="text-status-warning">{fleet.warning}</span>
+            <span className="text-status-critical">{fleet.critical}</span>
+          </div>
+        </div>
+        <NavLink to="/present" onClick={onNavigate} className="btn-ghost w-full text-xs">
+          <Presentation className="h-4 w-4" />
+          Presentation Mode
+        </NavLink>
+      </div>
+    </aside>
+  )
+}

@@ -1,0 +1,71 @@
+import { useState } from 'react'
+import { Outlet } from 'react-router-dom'
+import { Menu, X, Circle } from 'lucide-react'
+import { Sidebar } from './Sidebar'
+import { DemoBar } from './DemoBar'
+import { INCIDENT } from '../data/incident'
+import { Dot } from './ui'
+
+export function Layout() {
+  const [mobileOpen, setMobileOpen] = useState(false)
+
+  return (
+    <div className="flex h-screen overflow-hidden">
+      {/* Desktop sidebar */}
+      <div className="hidden lg:block">
+        <Sidebar />
+      </div>
+
+      {/* Mobile sidebar */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-40 lg:hidden">
+          <div className="absolute inset-0 bg-black/60" onClick={() => setMobileOpen(false)} />
+          <div className="absolute left-0 top-0 h-full">
+            <Sidebar onNavigate={() => setMobileOpen(false)} />
+          </div>
+        </div>
+      )}
+
+      {/* Main */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        {/* Top status ribbon */}
+        <header className="flex items-center justify-between gap-3 border-b border-navy-700 bg-navy-900/70 px-4 py-2.5 lg:px-5">
+          <div className="flex items-center gap-3">
+            <button className="btn-ghost px-2 lg:hidden" onClick={() => setMobileOpen(true)}>
+              <Menu className="h-4 w-4" />
+            </button>
+            <div className="hidden items-center gap-2 sm:flex">
+              <Dot status="critical" pulse />
+              <span className="text-sm font-semibold text-white">{INCIDENT.severity} · {INCIDENT.title}</span>
+              <span className="hidden text-xs text-slate-400 md:inline">· {INCIDENT.region}</span>
+            </div>
+          </div>
+          <div className="flex items-center gap-4 text-xs">
+            <div className="hidden items-center gap-1.5 text-slate-400 md:flex">
+              <Circle className="h-2 w-2 fill-status-normal text-status-normal" />
+              Guardian: monitoring 9 agents
+            </div>
+            <span className="rounded-md bg-navy-800 px-2.5 py-1 font-mono text-slate-300 ring-1 ring-inset ring-navy-700">
+              Prototype · Synthetic Data
+            </span>
+          </div>
+        </header>
+
+        <DemoBar />
+
+        <main className="flex-1 overflow-y-auto">
+          <div className="mx-auto max-w-[1400px] px-4 py-6 lg:px-8">
+            <Outlet />
+          </div>
+        </main>
+      </div>
+
+      {/* Close btn for mobile drawer accessibility */}
+      {mobileOpen && (
+        <button className="fixed right-4 top-3 z-50 text-slate-300 lg:hidden" onClick={() => setMobileOpen(false)}>
+          <X className="h-5 w-5" />
+        </button>
+      )}
+    </div>
+  )
+}

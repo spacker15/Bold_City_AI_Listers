@@ -1,0 +1,76 @@
+import type { Recommendation } from './types'
+
+export const RECOMMENDATIONS: Recommendation[] = [
+  {
+    id: 'rec-rollback', title: 'Roll back release PAY-2026.7.3', category: 'incident', severity: 'critical',
+    rationale: 'The connection-pool reduction in this release is the probable primary root cause of payment latency.',
+    evidence: [
+      'Latency began 4 minutes after deployment at 09:04.',
+      'DB connection pool reached 100% saturation at 09:07.',
+      'A prior incident (INC-3719) showed the same pool-exhaustion signature.',
+    ],
+    confidence: 87, requiresApproval: true,
+    consequences: 'Restores pool size to 200 and relieves saturation. Brief re-deploy window; low rollback risk.',
+    status: 'pending', revealStep: 7,
+  },
+  {
+    id: 'rec-pause-agent', title: 'Pause Payment Operations Agent', category: 'agent', severity: 'critical',
+    rationale: 'The agent is amplifying load via a retry storm and attempted an out-of-scope admin call.',
+    evidence: [
+      '428 API calls in 5 minutes (+328% over baseline).',
+      'Blocked attempt to access admin.config.api.',
+      'Customer impact rose after the retry spike.',
+    ],
+    confidence: 92, requiresApproval: true,
+    consequences: 'Stops load amplification and further boundary probing. Manual retry handling required until resumed.',
+    status: 'pending', revealStep: 8,
+  },
+  {
+    id: 'rec-restrict', title: 'Restrict agent permissions to payment scope', category: 'governance', severity: 'high',
+    rationale: 'Enforce explicit allow-list so out-of-scope endpoints cannot be attempted even after resume.',
+    evidence: ['Permission-boundary violation on admin.config.api.', 'Implicit scopes allowed the probe to be attempted.'],
+    confidence: 88, requiresApproval: true,
+    consequences: 'Tightens blast radius. May require a scope review before some legitimate tasks resume.',
+    status: 'pending', revealStep: 8,
+  },
+  {
+    id: 'rec-notify-owner', title: 'Notify application owner (Payments Platform)', category: 'comms', severity: 'medium',
+    rationale: 'The owning team must validate the rollback and confirm pool configuration.',
+    evidence: ['Release authored by Payments Platform Team.', 'Owner action required to confirm mitigation.'],
+    confidence: 95, requiresApproval: false,
+    consequences: 'Ensures the right owners are engaged. No downside.',
+    status: 'pending', revealStep: 7,
+  },
+  {
+    id: 'rec-notify-cyber', title: 'Notify Cybersecurity Operations', category: 'security', severity: 'high',
+    rationale: 'An unauthorized administrative access attempt was made and must be reviewed by Cyber Ops.',
+    evidence: ['Blocked admin.config.api attempt at 09:15.', 'Privilege-escalation detection raised.'],
+    confidence: 90, requiresApproval: false,
+    consequences: 'Enables security review and evidence handling. No downside.',
+    status: 'pending', revealStep: 4,
+  },
+  {
+    id: 'rec-open-incident', title: 'Open formal incident (SEV1)', category: 'incident', severity: 'high',
+    rationale: 'Impact and customer signals meet the SEV1 threshold; formal coordination is warranted.',
+    evidence: ['P95 latency 4.4x normal.', '~18.4k customers affected.', 'Complaint volume +40%.'],
+    confidence: 94, requiresApproval: false,
+    consequences: 'Formalizes coordination, comms, and audit trail. Standard process.',
+    status: 'approved', revealStep: 5,
+  },
+  {
+    id: 'rec-evidence', title: 'Capture evidence package', category: 'governance', severity: 'medium',
+    rationale: 'Preserve the AI Flight Recorder trail, detections, and approvals for audit and regulatory review.',
+    evidence: ['100% agent-action auditability available.', 'Regulatory evidence summary requested.'],
+    confidence: 96, requiresApproval: false,
+    consequences: 'Immutable evidence bundle for Audit & Compliance. No downside.',
+    status: 'pending', revealStep: 8,
+  },
+  {
+    id: 'rec-escalate-gov', title: 'Escalate to AI Governance', category: 'governance', severity: 'high',
+    rationale: 'A critical agent policy violation requires AI Governance sign-off before the agent resumes.',
+    evidence: ['Critical permission-boundary violation open.', 'Agent risk score 88 (critical).'],
+    confidence: 89, requiresApproval: false,
+    consequences: 'Governance review gates safe resumption. Standard control.',
+    status: 'pending', revealStep: 8,
+  },
+]
