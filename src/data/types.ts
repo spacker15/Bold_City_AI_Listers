@@ -181,6 +181,15 @@ export interface Agent {
   humanApprovals: { time: string; action: string; approver: string; decision: string }[]
   recommendedAction: string
   violations: PolicyViolation[]
+  // Optional explicit inputs for the AI System Risk Profile (derived otherwise).
+  riskInputs?: {
+    inherent: number
+    likelihood: number
+    businessImpact: number
+    controlEffectiveness: number
+    trend: number
+    trendLabel: string
+  }
 }
 
 export type DetectionType =

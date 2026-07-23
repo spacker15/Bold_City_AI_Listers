@@ -4,6 +4,7 @@ import {
   UserCheck, AlertOctagon, Sparkles, Video, ShieldCheck, ArrowLeft,
 } from 'lucide-react'
 import { Card, CardHeader, SectionHeading, StatusBadge, Gauge, KeyVal, ScoreBar } from '../components/ui'
+import { RiskProfile } from '../components/RiskProfile'
 import { getAgent } from '../data/agents'
 import { overallTrust } from '../data/agents'
 import { riskBreakdown } from '../lib/risk'
@@ -86,6 +87,9 @@ export default function AgentDetail() {
           </div>
         </Card>
       </div>
+
+      {/* AI System Risk Profile */}
+      <RiskProfile agent={agent} />
 
       {/* Behavior baseline vs current */}
       <div className="grid gap-4 lg:grid-cols-2">

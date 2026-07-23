@@ -34,3 +34,6 @@ pnpm-debug.log*
 
 # scratch
 _shots-tmp
+
+# TS build info
+tsconfig.tsbuildinfo

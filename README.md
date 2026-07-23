@@ -21,11 +21,12 @@ Sentinel AI gives a global financial institution **one place to understand what 
 7. [How to Run](#how-to-run)
 8. [Demo Scenario](#demo-scenario)
 9. [The Top 10 Trust Indicators](#the-top-10-trust-indicators)
-10. [Responsible AI Controls](#responsible-ai-controls)
-11. [Business Impact](#business-impact)
-12. [Limitations](#limitations)
-13. [Production Roadmap](#production-roadmap)
-14. [Additional Docs](#additional-docs)
+10. [Alignment with AI System Risk Scoring](#alignment-with-ai-system-risk-scoring)
+11. [Responsible AI Controls](#responsible-ai-controls)
+12. [Business Impact](#business-impact)
+13. [Limitations](#limitations)
+14. [Production Roadmap](#production-roadmap)
+15. [Additional Docs](#additional-docs)
 
 ---
 
@@ -179,6 +180,34 @@ Sentinel's core AI-governance model scores every agent 0–100 on ten dimensions
 
 Each indicator shows a score, status, plain-language explanation, and an improvement recommendation. Detailed writeup: [`docs/TRUST_INDICATORS.md`](docs/TRUST_INDICATORS.md).
 
+## Alignment with AI System Risk Scoring
+
+> **Sentinel AI aligns with established AI system risk-scoring practices by evaluating inherent system risk, observed runtime behavior, likelihood, business impact, control effectiveness, and residual risk.**
+
+Sentinel AI also **extends conventional AI system risk scoring into continuous runtime security:**
+
+> **Traditional assessments establish the risk profile of an AI system. Sentinel AI continuously recalculates that risk as the system or AI agent interacts with data, tools, APIs, users, and business services.**
+
+Each agent carries an **AI System Risk Profile** (Executive Overview and Agent Detail) using these labels:
+
+| Label | Meaning |
+|-------|---------|
+| **AI System Risk Profile** | The agent's overall, continuously-recalculated risk view |
+| **Inherent Risk** | Risk of the system by design, purpose, and scope of access |
+| **Runtime Threat Score** | Observed runtime behavior versus baseline and policy |
+| **Likelihood** | Probability of an adverse outcome given current behavior |
+| **Business Impact** | Magnitude of impact on customers and business services |
+| **Control Effectiveness** | How well runtime controls detect and contain the threat |
+| **Residual Risk** | Risk remaining after control effectiveness is applied |
+| **Risk Trend** | Direction of change (rising / falling / stable) |
+| **Risk-Based Response** | The recommended response tier for the current residual risk |
+
+An in-app information tooltip states:
+
+> *Aligned with AI system risk-scoring principles. Prototype thresholds and weightings are illustrative and require calibration to enterprise risk appetite and governance standards before production use.*
+
+**No certification, regulatory approval, industry-standard status, or implementation of any third-party proprietary methodology is claimed.** See [`docs/PLATFORM_GUIDE.md`](docs/PLATFORM_GUIDE.md) for the full model and the transparent residual-risk formula.
+
 ## Responsible AI Controls
 
 Human oversight · Explainability · Auditability · Data minimization · Permission boundaries · Confidence scoring · Policy enforcement · Role-based access · Secure logging · Transparent recommendations.
@@ -215,6 +244,7 @@ A prototype-to-production path is in [`docs/ROADMAP.md`](docs/ROADMAP.md). In br
 
 ## Additional Docs
 
+- [`docs/PLATFORM_GUIDE.md`](docs/PLATFORM_GUIDE.md) — platform guide, incl. the AI System Risk Scoring model
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — architecture diagram, data model, risk & correlation logic
 - [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) — step-by-step demo walk-through
 - [`docs/PRESENTATION_SCRIPT.md`](docs/PRESENTATION_SCRIPT.md) — five-minute judging script

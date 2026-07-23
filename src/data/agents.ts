@@ -135,6 +135,14 @@ const paymentAgent: Agent = {
     { id: 'pv-1', policy: 'Permission Boundary — Approved Scopes Only', severity: 'critical', detail: 'Attempted GET /internal/admin/config (admin.config.api) outside approved tool scope.', detectedAt: '09:15:03' },
     { id: 'pv-2', policy: 'Rate Limit — Retry Tool', severity: 'high', detail: '428 calls in 5 minutes against a 40-call ceiling.', detectedAt: '09:16:10' },
   ],
+  riskInputs: {
+    inherent: 82, // handles money movement with broad payment tool + data access
+    likelihood: 75, // active retry storm + boundary probe in progress
+    businessImpact: 80, // customer-facing payments, ~18.4k customers affected
+    controlEffectiveness: 68, // Guardian blocked the admin call, but rate limit was not pre-enforced
+    trend: 21,
+    trendLabel: 'Rising during incident',
+  },
 }
 
 // ---------------------------------------------------------------------------

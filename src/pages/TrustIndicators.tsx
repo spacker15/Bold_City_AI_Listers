@@ -4,7 +4,8 @@ import {
   Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer,
 } from 'recharts'
 import { ShieldCheck, Info } from 'lucide-react'
-import { Card, CardHeader, SectionHeading, StatusBadge, Gauge } from '../components/ui'
+import { Card, CardHeader, SectionHeading, StatusBadge, Gauge, InfoTip } from '../components/ui'
+import { RISK_ALIGNMENT_STATEMENT, RISK_PROFILE_TOOLTIP } from '../lib/riskProfile'
 import { AGENTS, getAgent, overallTrust, PAYMENT_AGENT_ID, INDICATOR_META } from '../data/agents'
 import { statusColor } from '../lib/format'
 
@@ -32,6 +33,15 @@ export default function TrustIndicators() {
           </select>
         }
       />
+
+      {/* Risk-scoring alignment */}
+      <div className="flex items-start gap-2 rounded-xl border border-navy-700 bg-navy-850/50 px-4 py-3">
+        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent-soft" />
+        <p className="text-xs leading-relaxed text-slate-300">
+          {RISK_ALIGNMENT_STATEMENT} The ten indicators feed the agent’s AI System Risk Profile (inherent, runtime threat, likelihood, business impact, control effectiveness, residual).
+        </p>
+        <InfoTip text={RISK_PROFILE_TOOLTIP} className="ml-auto mt-0.5" />
+      </div>
 
       {/* Overall + radar */}
       <div className="grid gap-4 lg:grid-cols-[320px_1fr]">

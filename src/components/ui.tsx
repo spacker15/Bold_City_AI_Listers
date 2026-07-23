@@ -1,6 +1,28 @@
 import type { ReactNode } from 'react'
+import { Info } from 'lucide-react'
 import type { Status, Severity } from '../data/types'
 import { statusBg, statusColor, statusDot } from '../lib/format'
+
+// ---- Info tooltip ----------------------------------------------------------
+export function InfoTip({ text, className = '' }: { text: string; className?: string }) {
+  return (
+    <span className={`group relative inline-flex align-middle ${className}`}>
+      <button
+        type="button"
+        aria-label="More information"
+        className="text-slate-500 transition-colors hover:text-slate-200 focus:text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+      >
+        <Info className="h-3.5 w-3.5" />
+      </button>
+      <span
+        role="tooltip"
+        className="pointer-events-none absolute right-0 top-full z-50 mt-2 w-72 rounded-lg border border-navy-600 bg-navy-850 px-3 py-2 text-[11px] leading-relaxed text-slate-200 opacity-0 shadow-card transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
+      >
+        {text}
+      </span>
+    </span>
+  )
+}
 
 // ---- Status / severity badge ----------------------------------------------
 export function StatusBadge({

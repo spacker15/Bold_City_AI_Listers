@@ -12,6 +12,7 @@ interface Slide {
   points: string[]
   accent: string
   stat?: { value: string; label: string }
+  note?: string
 }
 
 const SLIDES: Slide[] = [
@@ -97,13 +98,15 @@ const SLIDES: Slide[] = [
     stat: { value: '82%', label: 'reduction in triage time (illustrative)' },
   },
   {
-    n: '10', title: 'Responsible AI', icon: ShieldCheck, accent: 'text-status-normal',
+    n: '10', title: 'Responsible AI & Risk Alignment', icon: ShieldCheck, accent: 'text-status-normal',
     points: [
       'Human oversight, explainability, auditability, and data minimization by design.',
-      'Ten Trust Indicators score every agent; ten runtime detectors enforce policy.',
+      'Aligned with established AI system risk-scoring practices — evaluating inherent system risk, observed runtime behavior, likelihood, business impact, control effectiveness, and residual risk.',
+      'It extends conventional risk scoring into continuous runtime security: risk is recalculated as the AI agent interacts with data, tools, APIs, users, and business services.',
       'Sentinel AI gives enterprises one place to understand what happened, why it happened, what the AI did, and what should happen next.',
     ],
-    stat: { value: 'Top 10', label: 'Trust Indicators per agent' },
+    stat: { value: 'Residual', label: 'risk recalculated continuously at runtime' },
+    note: 'Aligned with AI system risk-scoring principles. Prototype thresholds and weightings are illustrative and require calibration to enterprise risk appetite and governance standards before production use. No certification, regulatory approval, or third-party methodology is claimed.',
   },
 ]
 
@@ -182,6 +185,9 @@ export default function Presentation() {
               <span className={`text-3xl font-bold ${slide.accent}`}>{slide.stat.value}</span>
               <span className="text-sm text-slate-400">{slide.stat.label}</span>
             </div>
+          )}
+          {slide.note && (
+            <p className="mt-6 max-w-3xl text-xs leading-relaxed text-slate-500">{slide.note}</p>
           )}
         </div>
       </div>

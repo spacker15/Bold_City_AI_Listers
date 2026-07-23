@@ -1,3 +1,5 @@
+import { RISK_ALIGNMENT_STATEMENT, RISK_EXTENSION_STATEMENT } from '../lib/riskProfile'
+
 export interface Briefing {
   id: string
   label: string
@@ -30,6 +32,7 @@ export const BRIEFINGS: Record<'executive' | 'technical' | 'regulatory', Briefin
       { heading: 'Failure mode', body: 'Pool saturation reached 100% at 09:07; query queueing drove Payment Service P95 to ~1840ms (4.4x normal).' },
       { heading: 'Amplification', body: 'Payment Operations Agent entered a timeout→immediate-retry loop: 428 calls / 5 min (+328%), sustaining pool pressure. Detections: excessive-api, repeated-failure, infinite-loop.' },
       { heading: 'Security event', body: 'Agent attempted GET /internal/admin/config (out-of-scope). Blocked at gateway; privilege-escalation + unauthorized-tool detections raised; evidence captured.' },
+      { heading: 'AI system risk profile', body: 'Inherent risk 82, runtime threat 88, likelihood 75, business impact 80, control effectiveness 68 → residual risk 63 (High). ' + RISK_EXTENSION_STATEMENT },
       { heading: 'Mitigation', body: 'Rollback to prior pool size (200); agent paused; retry tool rate-limited; permissions restricted to payment scope.' },
       { heading: 'Validation', body: 'Confirm pool restored, P95 < 420ms within 10 min, agent retry volume at zero.' },
     ],
@@ -44,6 +47,8 @@ export const BRIEFINGS: Record<'executive' | 'technical' | 'regulatory', Briefin
       { heading: 'Human oversight', body: 'Rollback and agent pause required and received documented human approval (Major Incident Manager; AI Governance Lead).' },
       { heading: 'Auditability', body: '100% of agent actions captured in the AI Flight Recorder with prompts, tools, data domains, decisions, policy checks, and approvals.' },
       { heading: 'Data handling', body: 'Data minimization enforced: agent denied access to non-payment data domains. No customer data exposed.' },
+      { heading: 'Risk-scoring alignment', body: RISK_ALIGNMENT_STATEMENT + ' ' + RISK_EXTENSION_STATEMENT },
+      { heading: 'Risk-scoring caveat', body: 'Prototype thresholds and weightings are illustrative and require calibration to enterprise risk appetite and governance standards before production use. No certification, regulatory approval, industry-standard status, or third-party proprietary methodology is claimed.' },
       { heading: 'Evidence package', body: 'Immutable bundle: timeline, detections, Flight Recorder trail, approvals, and root-cause analysis — available for examination.' },
     ],
   },

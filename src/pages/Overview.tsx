@@ -3,6 +3,7 @@ import {
   Activity, AppWindow, Server, Shield, Bot, Users, ArrowRight, TrendingDown, TrendingUp, ChevronRight,
 } from 'lucide-react'
 import { Card, CardHeader, Gauge, SectionHeading, StatusBadge, ScoreBar, Confidence, Dot } from '../components/ui'
+import { RiskProfileCompact } from '../components/RiskProfile'
 import { HEALTH_DOMAINS, INCIDENT, APPLICATIONS } from '../data/incident'
 import { fleetSummary, getAgent, PAYMENT_AGENT_ID } from '../data/agents'
 import { RECOMMENDATIONS } from '../data/recommendations'
@@ -82,6 +83,9 @@ export default function Overview() {
           })}
         </div>
       </div>
+
+      {/* AI System Risk Profile — highest-risk agent */}
+      <RiskProfileCompact agent={topAgent} />
 
       {/* Current incident + highest-risk agent + recommendations */}
       <div className="grid gap-4 lg:grid-cols-3">
