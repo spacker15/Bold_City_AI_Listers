@@ -14,6 +14,7 @@ interface Slide {
   accent: string
   stat?: { value: string; label: string }
   note?: string
+  closing?: boolean
 }
 
 const SLIDES: Slide[] = [
@@ -109,6 +110,12 @@ const SLIDES: Slide[] = [
     stat: { value: 'Residual', label: 'risk recalculated continuously at runtime' },
     note: 'Aligned with AI system risk-scoring principles. Prototype thresholds and weightings are illustrative and require calibration to enterprise risk appetite and governance standards before production use. No certification, regulatory approval, or third-party methodology is claimed.',
   },
+  {
+    n: '★', title: 'Thank You', icon: ShieldCheck, accent: 'text-accent-soft', closing: true,
+    points: [
+      'Sentinel AI gives enterprises one place to understand what happened, why it happened, what the AI did, and what should happen next.',
+    ],
+  },
 ]
 
 export default function Presentation() {
@@ -175,32 +182,51 @@ export default function Presentation() {
 
       {/* slide */}
       <div className="relative flex flex-1 items-center justify-center px-6">
-        <div key={slide.n} className="mx-auto max-w-4xl">
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-sm text-slate-500">{slide.n} / 10</span>
-            <span className={`flex h-11 w-11 items-center justify-center rounded-xl bg-navy-800 ring-1 ring-inset ring-navy-700 ${slide.accent}`}>
-              <Icon className="h-5 w-5" />
-            </span>
-          </div>
-          <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl">{slide.title}</h1>
-          <ul className="mt-7 space-y-4">
-            {slide.points.map((p, idx) => (
-              <li key={idx} className="flex gap-3 text-lg leading-relaxed text-slate-200">
-                <span className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${slide.accent.replace('text-', 'bg-')}`} />
-                {p}
-              </li>
-            ))}
-          </ul>
-          {slide.stat && (
-            <div className="mt-9 inline-flex items-baseline gap-3 rounded-xl border border-navy-700 bg-navy-800/70 px-5 py-3">
-              <span className={`text-3xl font-bold ${slide.accent}`}>{slide.stat.value}</span>
-              <span className="text-sm text-slate-400">{slide.stat.label}</span>
+        {slide.closing ? (
+          <div key={slide.n} className="mx-auto flex max-w-3xl flex-col items-center text-center">
+            {TEAM_LOGO_SRC && (
+              <div className="rounded-2xl bg-white/95 p-4 shadow-glow ring-1 ring-inset ring-navy-600">
+                <img src={TEAM_LOGO_SRC} alt={`${TEAM_NAME} logo`} className="h-auto w-full max-w-[320px] object-contain" />
+              </div>
+            )}
+            <h1 className="mt-8 text-4xl font-bold tracking-tight text-white sm:text-5xl">{PROJECT_TITLE}</h1>
+            <p className="mt-2 text-sm text-slate-400">{PROJECT_TAGLINE}</p>
+            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-slate-200">{slide.points[0]}</p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-2 text-xs">
+              <span className="rounded-md bg-accent/15 px-3 py-1.5 font-semibold text-accent-soft ring-1 ring-inset ring-accent/30">Team {TEAM_NAME}</span>
+              {SHOW_ANNIVERSARY && (
+                <span className="rounded-md bg-navy-800 px-3 py-1.5 font-semibold text-slate-300 ring-1 ring-inset ring-navy-700">{ANNIVERSARY_FULL}</span>
+              )}
             </div>
-          )}
-          {slide.note && (
-            <p className="mt-6 max-w-3xl text-xs leading-relaxed text-slate-500">{slide.note}</p>
-          )}
-        </div>
+          </div>
+        ) : (
+          <div key={slide.n} className="mx-auto max-w-4xl">
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-sm text-slate-500">{slide.n} / 10</span>
+              <span className={`flex h-11 w-11 items-center justify-center rounded-xl bg-navy-800 ring-1 ring-inset ring-navy-700 ${slide.accent}`}>
+                <Icon className="h-5 w-5" />
+              </span>
+            </div>
+            <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl">{slide.title}</h1>
+            <ul className="mt-7 space-y-4">
+              {slide.points.map((p, idx) => (
+                <li key={idx} className="flex gap-3 text-lg leading-relaxed text-slate-200">
+                  <span className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${slide.accent.replace('text-', 'bg-')}`} />
+                  {p}
+                </li>
+              ))}
+            </ul>
+            {slide.stat && (
+              <div className="mt-9 inline-flex items-baseline gap-3 rounded-xl border border-navy-700 bg-navy-800/70 px-5 py-3">
+                <span className={`text-3xl font-bold ${slide.accent}`}>{slide.stat.value}</span>
+                <span className="text-sm text-slate-400">{slide.stat.label}</span>
+              </div>
+            )}
+            {slide.note && (
+              <p className="mt-6 max-w-3xl text-xs leading-relaxed text-slate-500">{slide.note}</p>
+            )}
+          </div>
+        )}
       </div>
 
       {/* controls */}
