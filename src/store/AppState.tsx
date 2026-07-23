@@ -17,6 +17,7 @@ export const DEMO_STEPS: { step: number; label: string; detail: string }[] = [
 export const MAX_STEP = DEMO_STEPS.length // 10
 
 export type Decision = 'pending' | 'approved' | 'rejected' | 'info-requested'
+export type ScenarioId = 'payment' | 'rogue-dmz'
 
 interface AppStateValue {
   step: number
@@ -33,6 +34,8 @@ interface AppStateValue {
   addAudit: (entry: string) => void
   presentation: boolean
   setPresentation: (v: boolean) => void
+  scenario: ScenarioId
+  setScenario: (s: ScenarioId) => void
 }
 
 const AppStateContext = createContext<AppStateValue | null>(null)
@@ -51,6 +54,14 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     { time: '09:00:00', entry: 'Sentinel AI monitoring session started.' },
   ])
   const [presentation, setPresentation] = useState(false)
+  const [scenario, setScenarioRaw] = useState<ScenarioId>(() => {
+    try {
+      const s = window.localStorage.getItem('sentinel.scenario')
+      return s === 'rogue-dmz' || s === 'payment' ? s : 'payment'
+    } catch {
+      return 'payment'
+    }
+  })
   const timer = useRef<number | null>(null)
 
   const addAudit = useCallback((entry: string) => {
@@ -108,6 +119,27 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     [addAudit],
   )
 
+  const setScenario = useCallback(
+    (s: ScenarioId) => {
+      setScenarioRaw((prev) => {
+        if (prev === s) return prev
+        stopTimer()
+        setPlaying(false)
+        setStepRaw(0)
+        setDecisions({})
+        try {
+          window.localStorage.setItem('sentinel.scenario', s)
+        } catch {
+          /* localStorage may be unavailable (e.g. sandboxed iframe) — ignore */
+        }
+        const label = s === 'rogue-dmz' ? 'Rogue Agent → DMZ Egress' : 'Payment Service Latency — AI Amplifier'
+        setAuditLog([{ time: clock(), entry: `Scenario switched to: ${label}.` }])
+        return s
+      })
+    },
+    [stopTimer],
+  )
+
   // Auto-advance loop while playing
   useEffect(() => {
     if (!playing) return
@@ -130,8 +162,9 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     () => ({
       step, playing, play, pause, reset, stepForward, stepBack, setStep,
       decisions, decide, auditLog, addAudit, presentation, setPresentation,
+      scenario, setScenario,
     }),
-    [step, playing, play, pause, reset, stepForward, stepBack, setStep, decisions, decide, auditLog, addAudit, presentation],
+    [step, playing, play, pause, reset, stepForward, stepBack, setStep, decisions, decide, auditLog, addAudit, presentation, scenario, setScenario],
   )
 
   return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>

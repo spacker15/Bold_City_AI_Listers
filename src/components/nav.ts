@@ -11,6 +11,8 @@ import {
   CheckSquare,
   FileText,
   TrendingUp,
+  Workflow,
+  Waypoints,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -47,6 +49,13 @@ export const NAV: NavGroup[] = [
       { to: '/trust', label: 'Top 10 Trust Indicators', icon: ShieldCheck },
       { to: '/flight-recorder', label: 'AI Flight Recorder', icon: Video },
       { to: '/detections', label: 'Policy & Detection', icon: Radar, badge: 'critical' },
+    ],
+  },
+  {
+    title: 'Closed-Loop Control',
+    items: [
+      { to: '/control-loop', label: 'Control Loop', icon: Workflow, badge: 'critical' },
+      { to: '/network', label: 'Network & DMZ', icon: Waypoints },
     ],
   },
   {

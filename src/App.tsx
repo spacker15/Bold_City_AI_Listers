@@ -14,6 +14,8 @@ import Detections from './pages/Detections'
 import ActionCenter from './pages/ActionCenter'
 import Briefing from './pages/Briefing'
 import BusinessImpact from './pages/BusinessImpact'
+import ControlLoop from './pages/ControlLoop'
+import NetworkContainment from './pages/NetworkContainment'
 import Presentation from './pages/Presentation'
 
 export default function App() {
@@ -33,6 +35,8 @@ export default function App() {
           <Route path="/trust/:id" element={<TrustIndicators />} />
           <Route path="/flight-recorder" element={<FlightRecorder />} />
           <Route path="/detections" element={<Detections />} />
+          <Route path="/control-loop" element={<ControlLoop />} />
+          <Route path="/network" element={<NetworkContainment />} />
           <Route path="/actions" element={<ActionCenter />} />
           <Route path="/briefing" element={<Briefing />} />
           <Route path="/impact" element={<BusinessImpact />} />

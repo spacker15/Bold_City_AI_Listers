@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
-import { Radar, ShieldAlert, ArrowUpRight } from 'lucide-react'
-import { Card, CardHeader, SectionHeading, StatusBadge, Confidence } from '../components/ui'
-import { DETECTIONS, DETECTION_CATALOG } from '../data/detections'
+import { Radar, ShieldAlert, ArrowUpRight, Crosshair } from 'lucide-react'
+import { Card, CardHeader, SectionHeading, StatusBadge, Confidence, InfoTip } from '../components/ui'
+import { DETECTION_CATALOG } from '../data/detections'
+import { getScenario } from '../data/scenarios'
 import { useApp } from '../store/AppState'
 import { statusColor } from '../lib/format'
 
@@ -10,9 +11,13 @@ const STATUS_LABEL: Record<string, string> = {
 }
 
 export default function Detections() {
-  const { step } = useApp()
-  const visible = DETECTIONS.filter((d) => (step === 0 ? true : d.revealStep <= step))
-  const byType = new Map(DETECTIONS.map((d) => [d.type, d]))
+  const { step, scenario } = useApp()
+  const sc = getScenario(scenario)
+  const detections = sc.detections
+  const visible = detections.filter((d) => (step === 0 ? true : d.revealStep <= step))
+  const byType = new Map(detections.map((d) => [d.type, d]))
+  const visibleLabels = new Set(visible.map((d) => d.label))
+  const techniques = sc.techniques.filter((t) => step === 0 || visibleLabels.has(t.detectionLabel))
 
   const counts = {
     critical: visible.filter((d) => d.severity === 'critical').length,
@@ -25,8 +30,8 @@ export default function Detections() {
       <SectionHeading
         eyebrow="AI Guardian · Runtime Detection"
         title="Policy & Detection Center"
-        description="Runtime detections raised against enterprise AI agents. Ten detection classes are continuously evaluated; active detections carry evidence, confidence, and a recommended response."
-        right={<span className="text-xs text-slate-400">{visible.length} active detections</span>}
+        description="Runtime detections raised against enterprise AI agents. Detection classes are continuously evaluated; active detections carry evidence, confidence, and a recommended response."
+        right={<span className="text-xs text-slate-400">{sc.shortName} · {visible.length} active</span>}
       />
 
       {/* Summary */}
@@ -34,12 +39,12 @@ export default function Detections() {
         <Card className="p-4"><div className="stat-label">Critical</div><div className="mt-1 text-3xl font-bold text-status-critical">{counts.critical}</div></Card>
         <Card className="p-4"><div className="stat-label">High</div><div className="mt-1 text-3xl font-bold text-status-high">{counts.high}</div></Card>
         <Card className="p-4"><div className="stat-label">Open / Investigating</div><div className="mt-1 text-3xl font-bold text-status-warning">{counts.open}</div></Card>
-        <Card className="p-4"><div className="stat-label">Detection classes</div><div className="mt-1 text-3xl font-bold text-white">10</div></Card>
+        <Card className="p-4"><div className="stat-label">Detection classes</div><div className="mt-1 text-3xl font-bold text-white">{DETECTION_CATALOG.length}</div></Card>
       </div>
 
       {/* Detection class matrix */}
       <Card>
-        <CardHeader title="Detection Classes" subtitle="Ten runtime detectors — highlighted classes fired during this incident." icon={<Radar className="h-4 w-4" />} />
+        <CardHeader title="Detection Classes" subtitle="Runtime detectors — highlighted classes fired in this scenario." icon={<Radar className="h-4 w-4" />} />
         <div className="grid grid-cols-2 gap-2 p-5 sm:grid-cols-3 lg:grid-cols-5">
           {DETECTION_CATALOG.map((c) => {
             const det = byType.get(c.type)
@@ -54,6 +59,37 @@ export default function Detections() {
               </div>
             )
           })}
+        </div>
+      </Card>
+
+      {/* Adversary technique mapping */}
+      <Card>
+        <CardHeader
+          title={<span className="inline-flex items-center gap-1.5">Adversary Technique Mapping <InfoTip text="Illustrative, generic technique labels for the Cyber Ops audience. Not a certified mapping to any specific published framework." /></span>}
+          subtitle="Each detection related to a generic adversary tactic and technique."
+          icon={<Crosshair className="h-4 w-4" />}
+        />
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-navy-700 text-left text-[11px] uppercase tracking-wider text-slate-400">
+                <th className="px-5 py-2.5 font-semibold">Detection</th>
+                <th className="px-3 py-2.5 font-semibold">Tactic</th>
+                <th className="px-3 py-2.5 font-semibold">Technique</th>
+                <th className="px-5 py-2.5 font-semibold">Note</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-navy-700">
+              {techniques.map((t, i) => (
+                <tr key={i} className="hover:bg-navy-800">
+                  <td className="px-5 py-2.5 font-medium text-slate-100">{t.detectionLabel}</td>
+                  <td className="px-3 py-2.5"><span className="pill bg-navy-750 text-slate-200 ring-1 ring-inset ring-navy-600">{t.tactic}</span></td>
+                  <td className="px-3 py-2.5 text-slate-300">{t.technique}</td>
+                  <td className="px-5 py-2.5 text-xs text-slate-400">{t.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </Card>
 

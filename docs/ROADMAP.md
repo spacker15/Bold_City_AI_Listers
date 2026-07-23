@@ -29,7 +29,7 @@
 
 ## Phase 3 — Enforce (from advisory to control)
 
-**Goal:** close the loop safely.
+**Goal:** close the loop safely. *(The prototype now models this as the [Closed-Loop AI Security Control Architecture](CONTROL_LOOP.md): an out-of-band control plane running Detect → Decide → Revoke → Kill → Contain → Investigate → Recover, human-on-the-loop with break-glass. Production work below hardens it into real enforcement.)*
 
 - **Inline policy enforcement** at the agent gateway: token-bucket rate limits, scope allow-lists, deny-by-default data domains, auto-pause on drift thresholds — all with human-approval gates for high-impact actions.
 - **RBAC + SSO/OIDC**, mapping the represented roles (Incident Manager, SRE, Cyber, AI Governance, Exec, Audit) to real least-privilege permissions.

@@ -2,6 +2,7 @@ import { NavLink } from 'react-router-dom'
 import { ShieldHalf, Presentation } from 'lucide-react'
 import { NAV } from './nav'
 import { fleetSummary } from '../data/agents'
+import { PROJECT_TITLE, LOGO_SRC, TEAM_NAME, ANNIVERSARY_LABEL, SHOW_ANNIVERSARY } from '../data/branding'
 
 export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const fleet = fleetSummary()
@@ -9,12 +10,18 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
     <aside className="flex h-full w-64 shrink-0 flex-col border-r border-navy-700 bg-navy-900/80">
       {/* Brand */}
       <div className="flex items-center gap-3 border-b border-navy-700 px-5 py-4">
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent/20 ring-1 ring-inset ring-accent/40">
-          <ShieldHalf className="h-5 w-5 text-accent-soft" />
+        <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg bg-accent/20 ring-1 ring-inset ring-accent/40">
+          {LOGO_SRC ? (
+            <img src={LOGO_SRC} alt="Team logo" className="h-full w-full object-contain" />
+          ) : (
+            <ShieldHalf className="h-5 w-5 text-accent-soft" />
+          )}
         </div>
-        <div>
-          <div className="text-sm font-bold leading-tight text-white">Sentinel AI</div>
-          <div className="text-[10px] leading-tight text-slate-400">Operations &amp; Governance</div>
+        <div className="min-w-0">
+          <div className="text-sm font-bold leading-tight text-white">{PROJECT_TITLE}</div>
+          <div className="truncate text-[10px] leading-tight text-slate-400">
+            {SHOW_ANNIVERSARY && <span className="text-accent-soft">{ANNIVERSARY_LABEL} · </span>}Team {TEAM_NAME}
+          </div>
         </div>
       </div>
 

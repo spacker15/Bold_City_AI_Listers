@@ -8,6 +8,18 @@ Sentinel AI gives a global financial institution **one place to understand what 
 
 > ⚠️ **Prototype notice.** This is a hackathon prototype. **All data is synthetic.** No real companies, people, internal systems, or confidential information are represented. All business-value figures are **illustrative prototype estimates**, not measured production results.
 
+### Hackathon submission
+
+| Field | Value |
+|-------|-------|
+| **Project title** | Sentinel AI |
+| **Team** | _TBD (to be provided)_ |
+| **Occasion** | 🎉 10th Anniversary Hackathon |
+| **Target platform** | Cloud or on-premises (deployment-agnostic; cloud-native by default, on-prem option) |
+| **Headline capability** | Closed-Loop AI Security Control Architecture — out-of-band, human-on-the-loop |
+
+> _Team name + logo slot is wired in `src/data/branding.ts` — drop a logo into `/public`, set `LOGO_SRC` and `TEAM_NAME` to finalize._
+
 ---
 
 ## Table of Contents
@@ -22,11 +34,12 @@ Sentinel AI gives a global financial institution **one place to understand what 
 8. [Demo Scenario](#demo-scenario)
 9. [The Top 10 Trust Indicators](#the-top-10-trust-indicators)
 10. [Alignment with AI System Risk Scoring](#alignment-with-ai-system-risk-scoring)
-11. [Responsible AI Controls](#responsible-ai-controls)
-12. [Business Impact](#business-impact)
-13. [Limitations](#limitations)
-14. [Production Roadmap](#production-roadmap)
-15. [Additional Docs](#additional-docs)
+11. [Closed-Loop AI Security Control](#closed-loop-ai-security-control)
+12. [Responsible AI Controls](#responsible-ai-controls)
+13. [Business Impact](#business-impact)
+14. [Limitations](#limitations)
+15. [Production Roadmap](#production-roadmap)
+16. [Additional Docs](#additional-docs)
 
 ---
 
@@ -72,6 +85,8 @@ Crucially, **nothing high-impact is automated**: every recommendation shows its 
 | 8 | **Top 10 Trust Indicators** | Core AI-governance scoring model — radar profile + per-indicator scores, explanations, and recommendations |
 | 9 | **AI Flight Recorder** | Replayable, tamper-evident audit trail showing an agent going from a normal task to risky behavior |
 | 10 | **Policy & Detection Center** | Ten runtime detection classes with severity, evidence, confidence, and recommended response |
+| — | **Closed-Loop Control** | Out-of-band 7-stage response lifecycle (Detect→…→Recover) with a Kill-Switch / Enforcement console and human-on-the-loop approvals |
+| — | **Network & DMZ Containment** | Egress-path map showing the rogue agent blocked out-of-band at the perimeter firewall |
 | 11 | **Action Center** | Human-in-the-loop approvals (Approve / Reject / Request info) with a secure audit trail |
 | 12 | **Executive Briefing** | One-click Executive / Technical / Regulatory summaries, grounded in the evidence set |
 | — | **Business Impact** | Illustrative value metrics and the ten Responsible-AI controls |
@@ -208,6 +223,21 @@ An in-app information tooltip states:
 
 **No certification, regulatory approval, industry-standard status, or implementation of any third-party proprietary methodology is claimed.** See [`docs/PLATFORM_GUIDE.md`](docs/PLATFORM_GUIDE.md) for the full model and the transparent residual-risk formula.
 
+## Closed-Loop AI Security Control
+
+Sentinel AI runs an **out-of-band control plane** that prevents autonomous agents from breaching their boundaries — continuously monitoring, computing dynamic risk, and executing a near-real-time response lifecycle **without relying on the agent's own runtime**:
+
+**Detect → Decide → Revoke → Kill → Contain → Investigate → Recover**
+
+Enforcement happens through external control points (**identity provider, agent gateway kill-switch, network policy, evidence vault**), so a compromised agent cannot disable or evade it. It is **human-on-the-loop**: reversible, low-blast-radius stages (Revoke, Contain) run automatically; high-impact stages (Kill, Recover) are human-gated — or auto-fire under **break-glass** above the critical residual-risk threshold, with a human able to abort.
+
+Two built-in demo scenarios (switch in the demo bar):
+
+- **Scenario A — Payment Amplifier:** an agent amplifies an outage via a retry storm; the loop revokes scope, pauses (human-approved), contains, and recovers.
+- **Scenario B — Rogue Agent → DMZ Egress:** a **prompt-injected** market-data agent tries to exfiltrate PII to an external host beyond the DMZ; break-glass kills the session and **network policy blocks the egress at the perimeter — no data leaves**. See the **Network & DMZ Containment** map.
+
+Full detail: [`docs/CONTROL_LOOP.md`](docs/CONTROL_LOOP.md) and [`docs/SCENARIOS.md`](docs/SCENARIOS.md).
+
 ## Responsible AI Controls
 
 Human oversight · Explainability · Auditability · Data minimization · Permission boundaries · Confidence scoring · Policy enforcement · Role-based access · Secure logging · Transparent recommendations.
@@ -245,6 +275,8 @@ A prototype-to-production path is in [`docs/ROADMAP.md`](docs/ROADMAP.md). In br
 ## Additional Docs
 
 - [`docs/PLATFORM_GUIDE.md`](docs/PLATFORM_GUIDE.md) — platform guide, incl. the AI System Risk Scoring model
+- [`docs/CONTROL_LOOP.md`](docs/CONTROL_LOOP.md) — Closed-Loop AI Security Control Architecture (out-of-band, human-on-the-loop)
+- [`docs/SCENARIOS.md`](docs/SCENARIOS.md) — the two demo scenarios (Payment Amplifier · Rogue / DMZ Egress)
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — architecture diagram, data model, risk & correlation logic
 - [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) — step-by-step demo walk-through
 - [`docs/PRESENTATION_SCRIPT.md`](docs/PRESENTATION_SCRIPT.md) — five-minute judging script

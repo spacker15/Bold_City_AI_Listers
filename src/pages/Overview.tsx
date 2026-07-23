@@ -2,8 +2,10 @@ import { Link } from 'react-router-dom'
 import {
   Activity, AppWindow, Server, Shield, Bot, Users, ArrowRight, TrendingDown, TrendingUp, ChevronRight,
 } from 'lucide-react'
+import { Workflow } from 'lucide-react'
 import { Card, CardHeader, Gauge, SectionHeading, StatusBadge, ScoreBar, Confidence, Dot } from '../components/ui'
 import { RiskProfileCompact } from '../components/RiskProfile'
+import { getScenario } from '../data/scenarios'
 import { HEALTH_DOMAINS, INCIDENT, APPLICATIONS } from '../data/incident'
 import { fleetSummary, getAgent, PAYMENT_AGENT_ID } from '../data/agents'
 import { RECOMMENDATIONS } from '../data/recommendations'
@@ -21,7 +23,8 @@ export default function Overview() {
   const topAgent = getAgent(PAYMENT_AGENT_ID)!
   const enterprise = HEALTH_DOMAINS[0]
   const domains = HEALTH_DOMAINS.slice(1)
-  const { step } = useApp()
+  const { step, scenario } = useApp()
+  const sc = getScenario(scenario)
   const topRecs = RECOMMENDATIONS.filter((r) => r.requiresApproval).slice(0, 3)
 
   return (
@@ -83,6 +86,26 @@ export default function Overview() {
           })}
         </div>
       </div>
+
+      {/* Closed-loop control status */}
+      <Card className="border-accent/25">
+        <div className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center">
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent/15 ring-1 ring-inset ring-accent/40">
+              <Workflow className="h-5 w-5 text-accent-soft" />
+            </div>
+            <div>
+              <div className="text-sm font-semibold text-white">Closed-Loop Control — {sc.shortName}</div>
+              <div className="text-xs text-slate-400">Out-of-band · Detect → Decide → Revoke → Kill → Contain → Investigate → Recover</div>
+            </div>
+          </div>
+          <div className="flex flex-1 flex-wrap items-center gap-2 sm:justify-end">
+            <StatusBadge status={sc.status} label={sc.loopState} />
+            <span className="pill bg-navy-750 text-slate-300 ring-1 ring-inset ring-navy-600">{sc.containmentTime}</span>
+            <Link to="/control-loop" className="btn-ghost text-xs">Open Control Loop <ArrowRight className="h-3.5 w-3.5" /></Link>
+          </div>
+        </div>
+      </Card>
 
       {/* AI System Risk Profile — highest-risk agent */}
       <RiskProfileCompact agent={topAgent} />

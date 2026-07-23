@@ -1,12 +1,23 @@
 import { Link } from 'react-router-dom'
-import { Bot, ArrowUpRight } from 'lucide-react'
-import { Card, CardHeader, SectionHeading, StatusBadge, ScoreBar } from '../components/ui'
+import { Bot, ArrowUpRight, Grid3x3 } from 'lucide-react'
+import { Card, CardHeader, SectionHeading, StatusBadge, ScoreBar, InfoTip } from '../components/ui'
 import { AGENTS, fleetSummary } from '../data/agents'
-import { statusColor, riskLevel } from '../lib/format'
+import { statusColor, riskLevel, statusBg } from '../lib/format'
+import { computeRiskProfile, RISK_PROFILE_TOOLTIP } from '../lib/riskProfile'
+
+const HEAT_DIMS = [
+  { key: 'inherent', label: 'Inherent' },
+  { key: 'runtime', label: 'Runtime' },
+  { key: 'likelihood', label: 'Likely' },
+  { key: 'impact', label: 'Impact' },
+  { key: 'control', label: 'Control' },
+  { key: 'residual', label: 'Residual' },
+] as const
 
 export default function AgentFleet() {
   const fleet = fleetSummary()
   const sorted = [...AGENTS].sort((a, b) => b.riskScore - a.riskScore)
+  const heat = sorted.map((a) => ({ agent: a, profile: computeRiskProfile(a) }))
 
   return (
     <div className="space-y-6">
@@ -23,6 +34,49 @@ export default function AgentFleet() {
         <Card className="p-4"><div className="stat-label">Warning</div><div className="mt-1 text-3xl font-bold text-status-warning">{fleet.warning}</div></Card>
         <Card className="p-4"><div className="stat-label">Critical</div><div className="mt-1 text-3xl font-bold text-status-critical">{fleet.critical}</div></Card>
       </div>
+
+      {/* Fleet risk heatmap */}
+      <Card>
+        <CardHeader
+          title={<span className="inline-flex items-center gap-1.5">Fleet Risk Heatmap <InfoTip text={RISK_PROFILE_TOOLTIP} /></span>}
+          subtitle="AI System Risk Profile across the fleet — rogue/critical agents stand out at a glance."
+          icon={<Grid3x3 className="h-4 w-4" />}
+        />
+        <div className="overflow-x-auto p-5">
+          <table className="w-full min-w-[640px] border-separate border-spacing-1 text-sm">
+            <thead>
+              <tr className="text-[10px] uppercase tracking-wider text-slate-500">
+                <th className="px-2 py-1 text-left font-semibold">Agent</th>
+                {HEAT_DIMS.map((d) => <th key={d.key} className="px-2 py-1 text-center font-semibold">{d.label}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {heat.map(({ agent, profile }) => (
+                <tr key={agent.id}>
+                  <td className="max-w-[180px] truncate px-2 py-1">
+                    <Link to={`/agents/${agent.id}`} className="text-xs font-medium text-slate-200 hover:text-accent-soft">{agent.name}</Link>
+                  </td>
+                  {profile.dimensions.map((dim) => (
+                    <td key={dim.key} className="px-1 py-1">
+                      <div className={`flex h-9 items-center justify-center rounded-md text-xs font-bold ${statusBg(dim.status)}`} title={`${dim.label}: ${dim.value}`}>
+                        {dim.value}
+                      </div>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="mt-3 flex flex-wrap items-center gap-3 text-[11px] text-slate-400">
+            <span>Scale:</span>
+            <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded bg-status-normal" /> low</span>
+            <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded bg-status-warning" /> warning</span>
+            <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded bg-status-high" /> high</span>
+            <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded bg-status-critical" /> critical</span>
+            <span className="text-slate-500">· Control Effectiveness is higher-is-better.</span>
+          </div>
+        </div>
+      </Card>
 
       <Card>
         <CardHeader title="Fleet Register" subtitle={`${AGENTS.length} agents under Guardian monitoring`} icon={<Bot className="h-4 w-4" />} />

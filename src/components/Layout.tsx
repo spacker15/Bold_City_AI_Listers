@@ -1,13 +1,18 @@
 import { useState } from 'react'
 import { Outlet } from 'react-router-dom'
-import { Menu, X, Circle } from 'lucide-react'
+import { Menu, X, Circle, PartyPopper } from 'lucide-react'
 import { Sidebar } from './Sidebar'
 import { DemoBar } from './DemoBar'
-import { INCIDENT } from '../data/incident'
 import { Dot } from './ui'
+import { fleetSummary } from '../data/agents'
+import { getScenario } from '../data/scenarios'
+import { useApp } from '../store/AppState'
+import { ANNIVERSARY_FULL, SHOW_ANNIVERSARY } from '../data/branding'
 
 export function Layout() {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const { scenario } = useApp()
+  const sc = getScenario(scenario)
 
   return (
     <div className="flex h-screen overflow-hidden">
@@ -35,16 +40,20 @@ export function Layout() {
               <Menu className="h-4 w-4" />
             </button>
             <div className="hidden items-center gap-2 sm:flex">
-              <Dot status="critical" pulse />
-              <span className="text-sm font-semibold text-white">{INCIDENT.severity} · {INCIDENT.title}</span>
-              <span className="hidden text-xs text-slate-400 md:inline">· {INCIDENT.region}</span>
+              <Dot status={sc.status} pulse />
+              <span className="text-sm font-semibold text-white">{sc.badge} · {sc.name}</span>
             </div>
           </div>
-          <div className="flex items-center gap-4 text-xs">
+          <div className="flex items-center gap-3 text-xs">
             <div className="hidden items-center gap-1.5 text-slate-400 md:flex">
               <Circle className="h-2 w-2 fill-status-normal text-status-normal" />
-              Guardian: monitoring 9 agents
+              Guardian: monitoring {fleetSummary().total} agents
             </div>
+            {SHOW_ANNIVERSARY && (
+              <span className="hidden items-center gap-1.5 rounded-md bg-accent/15 px-2.5 py-1 font-semibold text-accent-soft ring-1 ring-inset ring-accent/30 sm:inline-flex">
+                <PartyPopper className="h-3.5 w-3.5" /> {ANNIVERSARY_FULL}
+              </span>
+            )}
             <span className="rounded-md bg-navy-800 px-2.5 py-1 font-mono text-slate-300 ring-1 ring-inset ring-navy-700">
               Prototype · Synthetic Data
             </span>

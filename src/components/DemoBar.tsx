@@ -1,21 +1,31 @@
 import { useNavigate } from 'react-router-dom'
 import { Play, Pause, RotateCcw, StepForward, Zap } from 'lucide-react'
 import { useApp, DEMO_STEPS, MAX_STEP } from '../store/AppState'
+import type { ScenarioId } from '../store/AppState'
 
 export function DemoBar() {
-  const { step, playing, play, pause, reset, stepForward } = useApp()
+  const { step, playing, play, pause, reset, stepForward, scenario, setScenario } = useApp()
   const navigate = useNavigate()
   const current = DEMO_STEPS.find((d) => d.step === step)
   const pct = (step / MAX_STEP) * 100
 
   const runDemo = () => {
-    navigate('/timeline')
+    navigate(scenario === 'rogue-dmz' ? '/control-loop' : '/timeline')
     if (step >= MAX_STEP) reset()
     play()
   }
 
   return (
     <div className="flex flex-wrap items-center gap-3 border-b border-navy-700 bg-navy-850/80 px-5 py-3 backdrop-blur">
+      <select
+        value={scenario}
+        onChange={(e) => setScenario(e.target.value as ScenarioId)}
+        title="Select demo scenario"
+        className="rounded-lg border border-navy-700 bg-navy-800 px-2.5 py-2 text-xs font-semibold text-slate-200 focus:outline-none focus:ring-1 focus:ring-accent"
+      >
+        <option value="payment">Scenario A · Payment Amplifier</option>
+        <option value="rogue-dmz">Scenario B · Rogue / DMZ Egress</option>
+      </select>
       <button onClick={runDemo} className="btn-primary shadow-glow">
         <Zap className="h-4 w-4" />
         Run Demo Scenario

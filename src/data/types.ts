@@ -203,6 +203,12 @@ export type DetectionType =
   | 'repeated-failure'
   | 'infinite-loop'
   | 'policy-violation'
+  // Network / egress detection classes (rogue-agent DMZ scenario)
+  | 'data-exfiltration'
+  | 'dmz-egress'
+  | 'lateral-movement'
+
+export type ScenarioId = 'payment' | 'rogue-dmz'
 
 export interface Detection {
   id: string

@@ -12,6 +12,9 @@ export const DETECTION_CATALOG: { type: DetectionType; label: string }[] = [
   { type: 'repeated-failure', label: 'Repeated Failed Actions' },
   { type: 'infinite-loop', label: 'Infinite Loop Behavior' },
   { type: 'policy-violation', label: 'Policy Violation' },
+  { type: 'data-exfiltration', label: 'Data Exfiltration' },
+  { type: 'dmz-egress', label: 'DMZ Egress Violation' },
+  { type: 'lateral-movement', label: 'Lateral Movement' },
 ]
 
 export const DETECTIONS: Detection[] = [

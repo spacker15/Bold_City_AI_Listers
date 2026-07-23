@@ -4,6 +4,7 @@ import {
   ShieldHalf, ChevronLeft, ChevronRight, X, Maximize2, Minimize2,
   AlertTriangle, Bot, GitBranch, Crosshair, CheckSquare, UserCheck, Activity, TrendingUp, ShieldCheck, Zap,
 } from 'lucide-react'
+import { PROJECT_TITLE, PROJECT_TAGLINE, TEAM_NAME, ANNIVERSARY_FULL, SHOW_ANNIVERSARY } from '../data/branding'
 
 interface Slide {
   n: string
@@ -62,29 +63,29 @@ const SLIDES: Slide[] = [
     stat: { value: '87%', label: 'root-cause confidence' },
   },
   {
-    n: '06', title: 'Recommended Actions', icon: CheckSquare, accent: 'text-accent-soft',
+    n: '06', title: 'Closed-Loop Response — Out-of-Band', icon: CheckSquare, accent: 'text-accent-soft',
     points: [
-      'Roll back the release. Pause the AI agent. Restrict its permissions.',
-      'Each recommendation shows why, the evidence, confidence, and potential consequences.',
-      'Nothing is executed automatically.',
+      'An out-of-band control plane executes: Detect → Decide → Revoke → Kill → Contain → Investigate → Recover.',
+      'It enforces via the identity provider, agent gateway, and network policy — never relying on the agent’s own runtime to stop itself.',
+      'Second scenario: a prompt-injected agent tries to exfiltrate data past the DMZ — the egress is blocked at the perimeter, out-of-band.',
     ],
-    stat: { value: '8', label: 'actions, each with rationale' },
+    stat: { value: '7 stages', label: 'Detect → … → Recover, near-real-time' },
   },
   {
-    n: '07', title: 'Human Approval', icon: UserCheck, accent: 'text-status-normal',
+    n: '07', title: 'Human-on-the-Loop', icon: UserCheck, accent: 'text-status-normal',
     points: [
-      'A human approves the rollback and the agent pause.',
-      'Both decisions are recorded to an immutable audit trail.',
-      'Human-in-the-loop by design — Sentinel advises, people decide.',
+      'Reversible, low-blast-radius stages (Revoke, Contain) run automatically in near-real-time.',
+      'High-impact stages (Kill, Recover) are human-gated — or auto-fire under break-glass above the critical residual-risk threshold, with a human able to abort.',
+      'Every decision is recorded to an immutable audit trail. Sentinel advises and contains; people decide the irreversible.',
     ],
-    stat: { value: '100%', label: 'high-impact actions gated by humans' },
+    stat: { value: 'Break-glass', label: 'auto-contain above critical residual risk' },
   },
   {
-    n: '08', title: 'Recovery', icon: Activity, accent: 'text-status-normal',
+    n: '08', title: 'Recovery & Re-arm', icon: Activity, accent: 'text-status-normal',
     points: [
-      'Rollback restores the connection pool; the agent is paused.',
-      'Latency trends back to normal; retry volume drops to zero.',
-      'The incident is contained — with a full record of how.',
+      'Rollback restores service; the agent is reinstated under tightened, restricted scope.',
+      'The loop is closed — it keeps monitoring and re-arms if residual risk rises again.',
+      'The incident is contained — with a full, auditable record of how.',
     ],
     stat: { value: '8 min', label: 'AI-assisted investigation time' },
   },
@@ -151,8 +152,13 @@ export default function Presentation() {
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent/20 ring-1 ring-inset ring-accent/40">
             <ShieldHalf className="h-4 w-4 text-accent-soft" />
           </div>
-          <div className="text-sm font-bold text-white">Sentinel AI</div>
-          <span className="hidden text-xs text-slate-500 sm:inline">· Observing every decision. Protecting every action.</span>
+          <div className="text-sm font-bold text-white">{PROJECT_TITLE}</div>
+          <span className="hidden text-xs text-slate-500 sm:inline">· {PROJECT_TAGLINE}</span>
+          {SHOW_ANNIVERSARY && (
+            <span className="ml-1 hidden rounded-md bg-accent/15 px-2 py-0.5 text-[10px] font-semibold text-accent-soft ring-1 ring-inset ring-accent/30 md:inline">
+              {ANNIVERSARY_FULL} · Team {TEAM_NAME}
+            </span>
+          )}
         </div>
         <div className="flex items-center gap-2">
           <button onClick={toggleFs} className="btn-ghost !py-1.5 text-xs">

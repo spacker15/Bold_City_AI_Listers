@@ -106,9 +106,9 @@ export default function ActionCenter() {
             </div>
           </Card>
           <Card className="border-accent/30 bg-accent/[0.06] p-4">
-            <div className="flex items-center gap-2 text-sm font-semibold text-accent-soft"><Sparkles className="h-4 w-4" /> Responsible AI</div>
+            <div className="flex items-center gap-2 text-sm font-semibold text-accent-soft"><Sparkles className="h-4 w-4" /> Human-on-the-loop</div>
             <p className="mt-2 text-xs leading-relaxed text-slate-300">
-              Recommendations are advisory. Sentinel never rolls back a release or pauses an agent on its own — a human approves, and the action and its rationale are recorded for Audit &amp; Compliance.
+              The closed loop runs reversible, low-blast-radius containment (revoke scope, block egress) automatically out-of-band. High-impact actions — rollback, kill, recover — stay human-gated, or auto-fire under break-glass above the critical residual-risk threshold with a human able to abort. Every decision is recorded for Audit &amp; Compliance.
             </p>
           </Card>
         </div>
