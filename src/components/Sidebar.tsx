@@ -2,7 +2,7 @@ import { NavLink } from 'react-router-dom'
 import { ShieldHalf, Presentation } from 'lucide-react'
 import { NAV } from './nav'
 import { fleetSummary } from '../data/agents'
-import { PROJECT_TITLE, LOGO_SRC, TEAM_NAME, ANNIVERSARY_LABEL, SHOW_ANNIVERSARY } from '../data/branding'
+import { PROJECT_TITLE, LOGO_SRC, TEAM_NAME, TEAM_LOGO_SRC, ANNIVERSARY_LABEL, SHOW_ANNIVERSARY } from '../data/branding'
 
 export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const fleet = fleetSummary()
@@ -57,6 +57,14 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
 
       {/* Fleet mini-status + presentation link */}
       <div className="border-t border-navy-700 p-3">
+        {TEAM_LOGO_SRC && (
+          <div className="mb-3">
+            <div className="stat-label mb-1.5 px-1">Team</div>
+            <div className="rounded-lg bg-white/95 p-2 ring-1 ring-inset ring-navy-600">
+              <img src={TEAM_LOGO_SRC} alt={`${TEAM_NAME} logo`} className="mx-auto h-auto w-full max-w-[190px] object-contain" />
+            </div>
+          </div>
+        )}
         <div className="mb-2 flex items-center justify-between rounded-lg bg-navy-850 px-3 py-2">
           <span className="stat-label">AI Fleet</span>
           <div className="flex items-center gap-2 text-xs font-semibold">

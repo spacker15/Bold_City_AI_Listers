@@ -1,24 +1,22 @@
+import { TEAM_LOGO } from './teamLogo'
+
 // ---------------------------------------------------------------------------
-// Submission / team branding.
-//
-// The user will supply the real TEAM_NAME and a logo file. Until then this
-// renders a tasteful placeholder + the 10th-anniversary badge. To finalize:
-//   1. Drop the logo into /public (e.g. /public/team-logo.svg or .png)
-//   2. Set LOGO_SRC to its path (e.g. '/team-logo.svg') or a data: URI
-//   3. Set TEAM_NAME
+// Submission / team branding — Bold City AI-Listers, 10th Anniversary Hackathon.
+// The team logo is embedded as a data URI (src/data/teamLogo.ts) so it renders
+// in both the Vite app and the self-contained artifact build.
 // ---------------------------------------------------------------------------
 
 export const PROJECT_TITLE = 'Sentinel AI'
 export const PROJECT_TAGLINE = 'Observing every decision. Protecting every action.'
 
-/** Team name — replace the placeholder when provided. */
-export const TEAM_NAME = 'TBD'
+/** Team name. */
+export const TEAM_NAME = 'Bold City AI-Listers'
 
-/**
- * Logo image source. Leave empty to fall back to the built-in ShieldHalf mark.
- * Set to a /public path or a data: URI once a logo file is supplied.
- */
+/** Product mark slot (top of sidebar). Empty = built-in ShieldHalf. */
 export const LOGO_SRC = ''
+
+/** Team logo banner (data URI). */
+export const TEAM_LOGO_SRC = TEAM_LOGO
 
 // 10-year anniversary of the hackathon.
 export const ANNIVERSARY_LABEL = '10th Anniversary'

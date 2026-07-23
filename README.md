@@ -13,12 +13,12 @@ Sentinel AI gives a global financial institution **one place to understand what 
 | Field | Value |
 |-------|-------|
 | **Project title** | Sentinel AI |
-| **Team** | _TBD (to be provided)_ |
+| **Team** | Bold City AI-Listers |
 | **Occasion** | 🎉 10th Anniversary Hackathon |
 | **Target platform** | Cloud or on-premises (deployment-agnostic; cloud-native by default, on-prem option) |
 | **Headline capability** | Closed-Loop AI Security Control Architecture — out-of-band, human-on-the-loop |
 
-> _Team name + logo slot is wired in `src/data/branding.ts` — drop a logo into `/public`, set `LOGO_SRC` and `TEAM_NAME` to finalize._
+> _Team name + logo are wired in `src/data/branding.ts` (logo embedded as a data URI in `src/data/teamLogo.ts`), shown in the sidebar and presentation._
 
 ---
 

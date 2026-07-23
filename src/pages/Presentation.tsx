@@ -4,7 +4,7 @@ import {
   ShieldHalf, ChevronLeft, ChevronRight, X, Maximize2, Minimize2,
   AlertTriangle, Bot, GitBranch, Crosshair, CheckSquare, UserCheck, Activity, TrendingUp, ShieldCheck, Zap,
 } from 'lucide-react'
-import { PROJECT_TITLE, PROJECT_TAGLINE, TEAM_NAME, ANNIVERSARY_FULL, SHOW_ANNIVERSARY } from '../data/branding'
+import { PROJECT_TITLE, PROJECT_TAGLINE, TEAM_NAME, TEAM_LOGO_SRC, ANNIVERSARY_FULL, SHOW_ANNIVERSARY } from '../data/branding'
 
 interface Slide {
   n: string
@@ -161,6 +161,11 @@ export default function Presentation() {
           )}
         </div>
         <div className="flex items-center gap-2">
+          {TEAM_LOGO_SRC && (
+            <div className="mr-1 hidden rounded-md bg-white/95 p-1 ring-1 ring-inset ring-navy-600 sm:block">
+              <img src={TEAM_LOGO_SRC} alt={`${TEAM_NAME} logo`} className="h-8 w-auto object-contain" />
+            </div>
+          )}
           <button onClick={toggleFs} className="btn-ghost !py-1.5 text-xs">
             {fs ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />} {fs ? 'Exit full screen' : 'Full screen'}
           </button>
