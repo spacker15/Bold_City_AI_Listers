@@ -20,5 +20,6 @@ export const TEAM_LOGO_SRC = TEAM_LOGO
 
 // 10-year anniversary of the hackathon.
 export const ANNIVERSARY_LABEL = '10th Anniversary'
-export const ANNIVERSARY_FULL = '10th Anniversary Hackathon'
+export const ANNIVERSARY_FULL = '10th Anniversary Global Hackathon'
+export const ANNIVERSARY_PROTOTYPE = '10th Anniversary Prototype'
 export const SHOW_ANNIVERSARY = true

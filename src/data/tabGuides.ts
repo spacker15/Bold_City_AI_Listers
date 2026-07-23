@@ -88,6 +88,26 @@ export const TAB_GUIDES: Record<string, TabGuide> = {
     learn: 'Illustrative business value — investigation time, MTTR, reporting effort, auditability — plus the ten Responsible-AI controls. All clearly labeled prototype estimates.',
     present: 'Illustrative impact: 45 minutes to 8, 82% less triage time, 100% agent auditability — with responsible-AI controls throughout.',
   },
+  '/ticketing': {
+    title: 'Ticketing Integration',
+    learn: 'A vendor-agnostic ticketing layer. One TicketConnector interface backs ServiceNow, Jira, or PagerDuty — the platform opens a ticket automatically, syncs its lifecycle, and attaches evidence, approvals, and report links.',
+    present: 'The incident writes itself into the system of record — ServiceNow, Jira, or PagerDuty — with evidence and reports attached, and closes on recovery.',
+  },
+  '/reports': {
+    title: 'Automated Reporting',
+    learn: 'One evidence set generates six audience-specific reports — Technical, Executive, Board, Regulator-ready draft, Client, and Lessons Learned. Sensitive reports require approval before release; export to PDF, HTML, Markdown, or JSON.',
+    present: 'One click, one evidence set, six audiences — from an exec summary to a regulator-ready draft — each approved before it goes out.',
+  },
+  '/roadmap': {
+    title: 'Roadmap',
+    learn: 'What the prototype delivers today versus the enterprise vision — Phases 2–5 covering live integrations, AI governance, predictive intelligence, and enterprise resilience. Everything beyond Phase 1 is clearly a roadmap item.',
+    present: 'This is the Phase-1 prototype. Here’s how it grows into a full enterprise AI resilience platform.',
+  },
+  '/guide': {
+    title: 'Platform Guide',
+    learn: 'The in-app standard operating guide — what each page does, who it is for, the key data, the available actions, and how the guided demo scenario flows end to end.',
+    present: 'A built-in guide so anyone can navigate the platform and run the demo without a manual.',
+  },
 }
 
 /** Resolve the guide for a route path (handles the /agents/:id detail route). */

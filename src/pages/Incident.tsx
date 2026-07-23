@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { Clock, MapPin, Users, Sparkles, Crosshair, GitBranch, AppWindow } from 'lucide-react'
 import { Card, CardHeader, SectionHeading, StatusBadge, KeyVal, Confidence } from '../components/ui'
 import { ScenarioNote } from '../components/ScenarioNote'
+import { TicketStatusCard } from '../components/TicketStatus'
 import { INCIDENT, APPLICATIONS } from '../data/incident'
 import { statusColor } from '../lib/format'
 
@@ -71,6 +72,8 @@ export default function Incident() {
               ))}
             </div>
           </Card>
+
+          <TicketStatusCard />
         </div>
       </div>
 

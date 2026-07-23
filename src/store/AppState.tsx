@@ -1,5 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
+import { DEFAULT_VENDOR, TICKET_CREATE_STEP } from '../data/ticketing'
+import type { TicketVendor } from '../data/ticketing'
 
 export const DEMO_STEPS: { step: number; label: string; detail: string }[] = [
   { step: 1, label: 'Release deployed', detail: 'PAY-2026.7.3 ships a DB connection-pool change.' },
@@ -38,6 +40,12 @@ interface AppStateValue {
   setScenario: (s: ScenarioId) => void
   learnMode: boolean
   toggleLearnMode: () => void
+  ticketVendor: TicketVendor
+  setTicketVendor: (v: TicketVendor) => void
+  ticketCreated: boolean
+  createTicket: () => void
+  reportApprovals: Record<string, boolean>
+  approveReport: (id: string) => void
 }
 
 const AppStateContext = createContext<AppStateValue | null>(null)
@@ -71,6 +79,9 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       return 'payment'
     }
   })
+  const [ticketVendor, setTicketVendorRaw] = useState<TicketVendor>(DEFAULT_VENDOR)
+  const [ticketCreated, setTicketCreated] = useState(false)
+  const [reportApprovals, setReportApprovals] = useState<Record<string, boolean>>({})
   const timer = useRef<number | null>(null)
 
   const addAudit = useCallback((entry: string) => {
@@ -117,8 +128,27 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     setPlaying(false)
     setStepRaw(0)
     setDecisions({})
+    setTicketCreated(false)
+    setReportApprovals({})
     setAuditLog([{ time: clock(), entry: 'Demo reset — monitoring session restarted.' }])
   }, [stopTimer])
+
+  const setTicketVendor = useCallback((v: TicketVendor) => {
+    setTicketVendorRaw(v)
+    addAudit(`Ticketing connector switched to ${v}.`)
+  }, [addAudit])
+
+  const createTicket = useCallback(() => {
+    setTicketCreated((c) => {
+      if (!c) addAudit('Ticket opened in the active ITSM connector for INC-4021.')
+      return true
+    })
+  }, [addAudit])
+
+  const approveReport = useCallback((id: string) => {
+    setReportApprovals((r) => ({ ...r, [id]: true }))
+    addAudit(`Report approved for distribution: ${id}.`)
+  }, [addAudit])
 
   const decide = useCallback(
     (id: string, decision: Decision) => {
@@ -161,6 +191,11 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     [stopTimer],
   )
 
+  // Ticket auto-opens when the incident is formally declared in the demo.
+  useEffect(() => {
+    if (step >= TICKET_CREATE_STEP && !ticketCreated) setTicketCreated(true)
+  }, [step, ticketCreated])
+
   // Auto-advance loop while playing
   useEffect(() => {
     if (!playing) return
@@ -184,8 +219,10 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       step, playing, play, pause, reset, stepForward, stepBack, setStep,
       decisions, decide, auditLog, addAudit, presentation, setPresentation,
       scenario, setScenario, learnMode, toggleLearnMode,
+      ticketVendor, setTicketVendor, ticketCreated, createTicket,
+      reportApprovals, approveReport,
     }),
-    [step, playing, play, pause, reset, stepForward, stepBack, setStep, decisions, decide, auditLog, addAudit, presentation, scenario, setScenario, learnMode, toggleLearnMode],
+    [step, playing, play, pause, reset, stepForward, stepBack, setStep, decisions, decide, auditLog, addAudit, presentation, scenario, setScenario, learnMode, toggleLearnMode, ticketVendor, setTicketVendor, ticketCreated, createTicket, reportApprovals, approveReport],
   )
 
   return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>

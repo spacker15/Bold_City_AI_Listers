@@ -12,6 +12,9 @@ import {
   FileText,
   TrendingUp,
   Workflow,
+  Ticket,
+  Map,
+  BookOpen,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -36,7 +39,10 @@ export const MORE_ITEMS: NavItem[] = [
   { to: '/flight-recorder', label: 'AI Flight Recorder', icon: Video },
   { to: '/detections', label: 'Policy & Detection', icon: Radar, badge: 'critical' },
   { to: '/control-loop', label: 'Closed-Loop Control', icon: Workflow, badge: 'critical' },
-  { to: '/actions', label: 'Action Center', icon: CheckSquare, badge: 'warning' },
-  { to: '/briefing', label: 'Executive Briefing', icon: FileText },
+  { to: '/actions', label: 'Response Center', icon: CheckSquare, badge: 'warning' },
   { to: '/impact', label: 'Business Impact', icon: TrendingUp },
+  { to: '/ticketing', label: 'Ticketing', icon: Ticket },
+  { to: '/reports', label: 'Reports', icon: FileText },
+  { to: '/roadmap', label: 'Roadmap', icon: Map },
+  { to: '/guide', label: 'Platform Guide', icon: BookOpen },
 ]

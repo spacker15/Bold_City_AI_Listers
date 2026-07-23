@@ -5,6 +5,9 @@ import {
 import { Workflow } from 'lucide-react'
 import { Card, CardHeader, Gauge, SectionHeading, StatusBadge, ScoreBar, Confidence, Dot } from '../components/ui'
 import { RiskProfileCompact } from '../components/RiskProfile'
+import { TicketStatusCard } from '../components/TicketStatus'
+import { REPORTS, REPORT_TRIGGERS } from '../data/reports'
+import { FileText } from 'lucide-react'
 import { getScenario } from '../data/scenarios'
 import { HEALTH_DOMAINS, INCIDENT, APPLICATIONS } from '../data/incident'
 import { fleetSummary, getAgent, PAYMENT_AGENT_ID } from '../data/agents'
@@ -148,6 +151,39 @@ export default function Overview() {
           </div>
           <div className="border-t border-navy-700 p-3">
             <Link to="/actions" className="btn-ghost w-full text-xs">Open Action Center</Link>
+          </div>
+        </Card>
+      </div>
+
+      {/* Ticket status + report readiness */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <TicketStatusCard />
+
+        <Card>
+          <CardHeader
+            title="Report Readiness"
+            icon={<FileText className="h-4 w-4" />}
+            action={<Link to="/reports" className="text-xs font-semibold text-accent-soft hover:text-accent">Open Reports</Link>}
+          />
+          <div className="p-5">
+            <div className="grid grid-cols-2 gap-2">
+              {REPORTS.map((r) => {
+                const ready = REPORT_TRIGGERS.some((t) => t.reports.includes(r.id) && step >= t.revealStep)
+                return (
+                  <Link
+                    key={r.id}
+                    to="/reports"
+                    className="flex items-center justify-between gap-2 rounded-lg bg-navy-850/60 px-3 py-2 text-xs transition-colors hover:bg-navy-800"
+                  >
+                    <span className="truncate text-slate-200">{r.label}</span>
+                    <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${ready ? 'bg-status-normal' : 'bg-slate-600'}`} />
+                  </Link>
+                )
+              })}
+            </div>
+            <p className="mt-3 text-[11px] text-slate-400">
+              Six audience reports from one evidence set. Green = auto-triggered by the current incident stage.
+            </p>
           </div>
         </Card>
       </div>
