@@ -1,5 +1,6 @@
 import { Crosshair, Sparkles, CheckCircle2, FlaskConical, ListChecks, Layers } from 'lucide-react'
 import { Card, CardHeader, SectionHeading, Confidence, Gauge } from '../components/ui'
+import { ScenarioNote } from '../components/ScenarioNote'
 import { ROOT_CAUSE } from '../data/rootcause'
 import { CORRELATION_RULES, RELATIONSHIP_META } from '../lib/correlation'
 
@@ -12,6 +13,8 @@ export default function RootCause() {
         description="Transparent, rule-based correlation. Every conclusion is backed by evidence and a confidence score — no black box."
         right={<Confidence value={ROOT_CAUSE.primary.confidence} />}
       />
+
+      <ScenarioNote />
 
       <div className="grid gap-4 lg:grid-cols-3">
         {/* Primary + contributing */}

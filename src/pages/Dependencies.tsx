@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Network, ArrowRight } from 'lucide-react'
 import { Card, CardHeader, SectionHeading, StatusBadge, Dot } from '../components/ui'
+import { ScenarioNote } from '../components/ScenarioNote'
 import { DEP_NODES, DEP_EDGES, NODE_KIND_LABEL } from '../data/dependency'
 import { STATUS_HEX } from '../lib/format'
 
@@ -24,6 +25,8 @@ export default function Dependencies() {
         description="How the impact propagates across services, data, infrastructure, and the AI agent. Red nodes are affected; arrows show the direction of impact."
         right={<span className="text-xs text-slate-400">Synthetic topology</span>}
       />
+
+      <ScenarioNote />
 
       <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
         {/* Graph */}

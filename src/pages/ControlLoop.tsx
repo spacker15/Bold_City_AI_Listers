@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import {
-  Workflow, ShieldAlert, Cpu, Power, Check, Ban, Lock, Activity, Zap, ArrowRight, Waypoints, UserCheck,
+  Workflow, ShieldAlert, Cpu, Power, Check, Ban, Lock, Activity, Zap, ArrowRight, UserCheck,
 } from 'lucide-react'
 import { Card, CardHeader, SectionHeading, StatusBadge, Dot, Metric, InfoTip } from '../components/ui'
+import NetworkContainment from './NetworkContainment'
 import { useApp } from '../store/AppState'
 import { getScenario } from '../data/scenarios'
 import { getAgent } from '../data/agents'
@@ -193,6 +194,9 @@ export default function ControlLoop() {
         </div>
       </Card>
 
+      {/* Network / DMZ containment (Contain stage) — folded in from the former Network tab */}
+      {sc.network && <NetworkContainment embedded />}
+
       {/* Kill-switch / enforcement console + human-on-the-loop */}
       <div className="grid gap-4 lg:grid-cols-[1.3fr_1fr]">
         <Card>
@@ -232,8 +236,7 @@ export default function ControlLoop() {
                 <div className="text-slate-400">Kill · Recover (or break-glass)</div>
               </div>
             </div>
-            <Link to="/actions" className="btn-ghost w-full text-xs">Open Action Center audit trail <ArrowRight className="h-3.5 w-3.5" /></Link>
-            {sc.network && <Link to="/network" className="btn-ghost w-full text-xs"><Waypoints className="h-4 w-4" /> View DMZ containment</Link>}
+            <Link to="/actions" className="btn-ghost w-full text-xs">Action Center — approval ledger &amp; audit trail <ArrowRight className="h-3.5 w-3.5" /></Link>
           </div>
         </Card>
       </div>

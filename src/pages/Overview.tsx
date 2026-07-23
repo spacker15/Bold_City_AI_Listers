@@ -10,7 +10,6 @@ import { HEALTH_DOMAINS, INCIDENT, APPLICATIONS } from '../data/incident'
 import { fleetSummary, getAgent, PAYMENT_AGENT_ID } from '../data/agents'
 import { RECOMMENDATIONS } from '../data/recommendations'
 import { statusColor } from '../lib/format'
-import { riskLevel } from '../lib/format'
 import { useApp } from '../store/AppState'
 
 const ICONS: Record<string, typeof Activity> = {
@@ -110,10 +109,10 @@ export default function Overview() {
       {/* AI System Risk Profile — highest-risk agent */}
       <RiskProfileCompact agent={topAgent} />
 
-      {/* Current incident + highest-risk agent + recommendations */}
-      <div className="grid gap-4 lg:grid-cols-3">
+      {/* Current incident + recommendations (highest-risk agent is covered by the Risk Profile card above) */}
+      <div className="grid gap-4 lg:grid-cols-2">
         {/* Current incident */}
-        <Card className="lg:col-span-1">
+        <Card>
           <CardHeader title="Current Incident" icon={<Activity className="h-4 w-4" />} action={<StatusBadge status="critical" label={INCIDENT.severity} />} />
           <div className="space-y-3 p-5">
             <div>
@@ -129,30 +128,6 @@ export default function Overview() {
                 Open <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
-          </div>
-        </Card>
-
-        {/* Highest-risk agent */}
-        <Card>
-          <CardHeader title="Highest-Risk AI Agent" icon={<Bot className="h-4 w-4" />} action={<StatusBadge status="critical" label={riskLevel(topAgent.riskScore).label} />} />
-          <div className="space-y-3 p-5">
-            <div className="flex items-center gap-4">
-              <Gauge value={topAgent.riskScore} size={96} label="Risk" invert />
-              <div>
-                <Link to={`/agents/${topAgent.id}`} className="text-base font-semibold text-white hover:text-accent-soft">
-                  {topAgent.name}
-                </Link>
-                <div className="mt-0.5 text-xs text-slate-400">{topAgent.owner}</div>
-                <div className="mt-2 text-xs text-slate-300">
-                  <span className="font-semibold text-status-critical">{topAgent.actionsToday}</span> actions today
-                  <span className="text-slate-500"> · baseline {topAgent.baselineActions}</span>
-                </div>
-              </div>
-            </div>
-            <p className="border-t border-navy-700 pt-3 text-xs leading-relaxed text-slate-300">{topAgent.riskExplanation}</p>
-            <Link to={`/agents/${topAgent.id}`} className="inline-flex items-center gap-1 text-xs font-semibold text-accent-soft hover:text-accent">
-              Investigate agent <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
           </div>
         </Card>
 

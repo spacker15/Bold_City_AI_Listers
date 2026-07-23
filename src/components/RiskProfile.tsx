@@ -79,8 +79,15 @@ export function RiskProfile({ agent }: { agent: Agent }) {
 
         {/* Extension into continuous runtime security */}
         <div className="mt-4 rounded-lg border border-accent/30 bg-accent/[0.06] p-3">
-          <div className="stat-label text-accent-soft">Extends into continuous runtime security</div>
-          <p className="mt-1 text-xs leading-relaxed text-slate-300">{RISK_EXTENSION_STATEMENT}</p>
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <div className="stat-label text-accent-soft">Extends into continuous runtime security</div>
+              <p className="mt-1 text-xs leading-relaxed text-slate-300">{RISK_EXTENSION_STATEMENT}</p>
+            </div>
+            <Link to="/trust" className="mt-0.5 inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-semibold text-accent-soft hover:text-accent">
+              Trust Indicators <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </div>
       </div>
     </Card>

@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useParams, Link } from 'react-router-dom'
 import {
   Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer,
 } from 'recharts'
-import { ShieldCheck, Info } from 'lucide-react'
+import { ShieldCheck, Info, ArrowRight } from 'lucide-react'
 import { Card, CardHeader, SectionHeading, StatusBadge, Gauge, InfoTip } from '../components/ui'
 import { RISK_ALIGNMENT_STATEMENT, RISK_PROFILE_TOOLTIP } from '../lib/riskProfile'
 import { AGENTS, getAgent, overallTrust, PAYMENT_AGENT_ID, INDICATOR_META } from '../data/agents'
@@ -35,12 +35,17 @@ export default function TrustIndicators() {
       />
 
       {/* Risk-scoring alignment */}
-      <div className="flex items-start gap-2 rounded-xl border border-navy-700 bg-navy-850/50 px-4 py-3">
+      <div className="flex flex-wrap items-start gap-2 rounded-xl border border-navy-700 bg-navy-850/50 px-4 py-3">
         <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent-soft" />
-        <p className="text-xs leading-relaxed text-slate-300">
-          {RISK_ALIGNMENT_STATEMENT} The ten indicators feed the agent’s AI System Risk Profile (inherent, runtime threat, likelihood, business impact, control effectiveness, residual).
+        <p className="min-w-[240px] flex-1 text-xs leading-relaxed text-slate-300">
+          {RISK_ALIGNMENT_STATEMENT} The ten indicators (higher = better) are the same evidence as the agent’s <span className="text-slate-100">AI System Risk Profile</span> (higher = worse) — two lenses on one behavior.
         </p>
-        <InfoTip text={RISK_PROFILE_TOOLTIP} className="ml-auto mt-0.5" />
+        <div className="flex items-center gap-2">
+          <Link to={`/agents/${agent.id}`} className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-accent-soft hover:text-accent">
+            See full Risk Profile <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+          <InfoTip text={RISK_PROFILE_TOOLTIP} className="mt-0.5" />
+        </div>
       </div>
 
       {/* Overall + radar */}

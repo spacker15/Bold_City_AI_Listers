@@ -1,4 +1,5 @@
-import { CheckSquare, Check, X, HelpCircle, ScrollText, Sparkles, ShieldCheck } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { CheckSquare, Check, X, HelpCircle, ScrollText, Sparkles, ShieldCheck, Workflow, ArrowRight } from 'lucide-react'
 import { Card, CardHeader, SectionHeading, StatusBadge, Confidence } from '../components/ui'
 import { RECOMMENDATIONS } from '../data/recommendations'
 import { useApp } from '../store/AppState'
@@ -21,11 +22,20 @@ export default function ActionCenter() {
   return (
     <div className="space-y-6">
       <SectionHeading
-        eyebrow="Human-in-the-Loop"
+        eyebrow="Human-in-the-Loop · Approval Ledger"
         title="Action Center"
-        description="No high-impact action is automated. Every AI recommendation shows why it was generated, its evidence, confidence, required approval, and potential consequences — then waits for a human decision."
+        description="The approval ledger for the closed loop: every recommendation shows why it was generated, its evidence, confidence, required approval, and potential consequences — then waits for a human decision. The live response executes on the Control Loop."
         right={<StatusBadge status={pending.length ? 'warning' : 'normal'} label={`${pending.length} awaiting approval`} />}
       />
+
+      {/* Cross-link: Action Center (ledger) ↔ Control Loop (live response) */}
+      <div className="flex flex-wrap items-center gap-2 rounded-xl border border-navy-700 bg-navy-850/50 px-4 py-2.5 text-xs text-slate-300">
+        <Workflow className="h-4 w-4 shrink-0 text-accent-soft" />
+        <span>This is the <span className="font-semibold text-slate-100">approval ledger</span>. The out-of-band <span className="font-semibold text-slate-100">Control Loop</span> is where Revoke / Kill / Contain / Recover actually execute — approvals here and there share one audit trail.</span>
+        <Link to="/control-loop" className="ml-auto inline-flex items-center gap-1 font-semibold text-accent-soft hover:text-accent">
+          Open Control Loop <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
+      </div>
 
       <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
         {/* Recommendations */}

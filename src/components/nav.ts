@@ -12,7 +12,6 @@ import {
   FileText,
   TrendingUp,
   Workflow,
-  Waypoints,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -55,7 +54,6 @@ export const NAV: NavGroup[] = [
     title: 'Closed-Loop Control',
     items: [
       { to: '/control-loop', label: 'Control Loop', icon: Workflow, badge: 'critical' },
-      { to: '/network', label: 'Network & DMZ', icon: Waypoints },
     ],
   },
   {

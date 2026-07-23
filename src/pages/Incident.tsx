@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Clock, MapPin, Users, Sparkles, Crosshair, GitBranch, AppWindow } from 'lucide-react'
 import { Card, CardHeader, SectionHeading, StatusBadge, KeyVal, Confidence } from '../components/ui'
+import { ScenarioNote } from '../components/ScenarioNote'
 import { INCIDENT, APPLICATIONS } from '../data/incident'
 import { statusColor } from '../lib/format'
 
@@ -20,6 +21,8 @@ export default function Incident() {
           </div>
         }
       />
+
+      <ScenarioNote />
 
       <div className="grid gap-4 lg:grid-cols-3">
         {/* Facts */}
