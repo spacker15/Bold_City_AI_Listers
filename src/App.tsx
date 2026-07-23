@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import { AppStateProvider } from './store/AppState'
 import { Layout } from './components/Layout'
 import Overview from './pages/Overview'
@@ -24,7 +24,9 @@ export default function App() {
       <Routes>
         <Route path="/present" element={<Presentation />} />
         <Route element={<Layout />}>
-          <Route path="/" element={<Overview />} />
+          {/* Agent Fleet is the default landing tab */}
+          <Route path="/" element={<Navigate to="/agents" replace />} />
+          <Route path="/overview" element={<Overview />} />
           <Route path="/incident" element={<Incident />} />
           <Route path="/timeline" element={<Timeline />} />
           <Route path="/root-cause" element={<RootCause />} />

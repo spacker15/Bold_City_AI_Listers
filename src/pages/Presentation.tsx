@@ -139,7 +139,7 @@ export default function Presentation() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'ArrowRight' || e.key === ' ') next()
       else if (e.key === 'ArrowLeft') prev()
-      else if (e.key === 'Escape' && !document.fullscreenElement) navigate('/')
+      else if (e.key === 'Escape' && !document.fullscreenElement) navigate('/agents')
       else if (e.key.toLowerCase() === 'f') toggleFs()
     }
     window.addEventListener('keydown', onKey)
@@ -176,7 +176,7 @@ export default function Presentation() {
           <button onClick={toggleFs} className="btn-ghost !py-1.5 text-xs">
             {fs ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />} {fs ? 'Exit full screen' : 'Full screen'}
           </button>
-          <button onClick={() => navigate('/')} className="btn-ghost !py-1.5 text-xs"><X className="h-3.5 w-3.5" /> Exit</button>
+          <button onClick={() => navigate('/agents')} className="btn-ghost !py-1.5 text-xs"><X className="h-3.5 w-3.5" /> Exit</button>
         </div>
       </div>
 

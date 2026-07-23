@@ -1,11 +1,33 @@
-import { NavLink } from 'react-router-dom'
-import { ShieldHalf, Presentation } from 'lucide-react'
-import { NAV } from './nav'
+import { useState } from 'react'
+import { NavLink, useLocation } from 'react-router-dom'
+import { ShieldHalf, Presentation, ChevronDown, LayoutGrid } from 'lucide-react'
+import { AGENT_FLEET_ITEM, MORE_ITEMS } from './nav'
+import type { NavItem } from './nav'
 import { fleetSummary } from '../data/agents'
 import { PROJECT_TITLE, LOGO_SRC, TEAM_NAME, TEAM_LOGO_SRC, ANNIVERSARY_LABEL, SHOW_ANNIVERSARY } from '../data/branding'
 
+function NavRow({ item, onNavigate, indent = false }: { item: NavItem; onNavigate?: () => void; indent?: boolean }) {
+  return (
+    <NavLink
+      to={item.to}
+      onClick={onNavigate}
+      className={({ isActive }) => `nav-link ${indent ? 'pl-4' : ''} ${isActive ? 'nav-link-active' : ''}`}
+    >
+      <item.icon className="h-4 w-4 shrink-0" />
+      <span className="flex-1 truncate">{item.label}</span>
+      {item.badge && (
+        <span className={`h-1.5 w-1.5 rounded-full ${item.badge === 'critical' ? 'bg-status-critical' : 'bg-status-warning'}`} />
+      )}
+    </NavLink>
+  )
+}
+
 export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const fleet = fleetSummary()
+  const { pathname } = useLocation()
+  const inDropdown = MORE_ITEMS.some((i) => pathname === i.to || pathname.startsWith(i.to + '/'))
+  // Collapsed on Agent Fleet; auto-open when a dropdown route is active so the active item is visible.
+  const [open, setOpen] = useState(inDropdown)
   return (
     <aside className="flex h-full w-64 shrink-0 flex-col border-r border-navy-700 bg-navy-900/80">
       {/* Brand */}
@@ -25,34 +47,30 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         </div>
       </div>
 
-      {/* Nav */}
-      <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
-        {NAV.map((group) => (
-          <div key={group.title}>
-            <div className="stat-label px-3 pb-1.5">{group.title}</div>
-            <div className="space-y-0.5">
-              {group.items.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.to === '/'}
-                  onClick={onNavigate}
-                  className={({ isActive }) => `nav-link ${isActive ? 'nav-link-active' : ''}`}
-                >
-                  <item.icon className="h-4 w-4 shrink-0" />
-                  <span className="flex-1 truncate">{item.label}</span>
-                  {item.badge && (
-                    <span
-                      className={`h-1.5 w-1.5 rounded-full ${
-                        item.badge === 'critical' ? 'bg-status-critical' : 'bg-status-warning'
-                      }`}
-                    />
-                  )}
-                </NavLink>
-              ))}
-            </div>
+      {/* Nav — two entries: Agent Fleet (default) + a dropdown with the rest */}
+      <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
+        <NavRow item={AGENT_FLEET_ITEM} onNavigate={onNavigate} />
+
+        {/* Dropdown */}
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          className={`nav-link w-full ${inDropdown ? 'text-accent-soft' : ''}`}
+        >
+          <LayoutGrid className="h-4 w-4 shrink-0" />
+          <span className="flex-1 truncate text-left">All Views</span>
+          {inDropdown && !open && <span className="h-1.5 w-1.5 rounded-full bg-accent" />}
+          <ChevronDown className={`h-4 w-4 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
+        </button>
+
+        {open && (
+          <div className="space-y-0.5 border-l border-navy-700 pl-1.5 animate-fade-in">
+            {MORE_ITEMS.map((item) => (
+              <NavRow key={item.to} item={item} onNavigate={onNavigate} indent />
+            ))}
           </div>
-        ))}
+        )}
       </nav>
 
       {/* Fleet mini-status + presentation link */}

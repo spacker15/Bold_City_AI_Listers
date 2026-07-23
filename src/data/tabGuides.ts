@@ -13,7 +13,7 @@ export interface TabGuide {
 }
 
 export const TAB_GUIDES: Record<string, TabGuide> = {
-  '/': {
+  '/overview': {
     title: 'Executive Overview',
     learn: 'The command dashboard. Enterprise and domain health, live agent counts, the active incident, the closed-loop status, and the highest-risk agent — one at-a-glance operating picture that summarizes every other tab.',
     present: 'We open on one screen: the health of the whole environment AND the behavior of every AI agent inside it.',
