@@ -10,7 +10,7 @@ Sentinel AI continuously monitors enterprise AI agents, **correlates their behav
 
 > If an AI agent behaves unexpectedly, what does it mean for the business, and what should happen next?
 
-Sentinel AI does not stop at "428 API calls." It translates technical AI-agent behavior into **financial exposure, client impact, operational disruption, regulatory exposure, reputational risk, and a recommended response.**
+Sentinel AI does not stop at "an agent tried to upload a file." It translates technical AI-agent behavior into **financial exposure, client impact, operational disruption, regulatory exposure, reputational risk, and a recommended response.**
 
 > ⚠️ **Prototype notice.** This is a hackathon prototype optimized for a short technical-executive demonstration. **All data is synthetic.** No real companies, people, internal systems, or confidential information are represented. All business-value figures are **illustrative prototype estimates**, not measured production results.
 
@@ -73,7 +73,7 @@ Enterprises now run **two things that can break at once**: their technology esta
 3. **What did the AI do?**
 4. **What should happen next?**
 
-Today those answers live across a dozen disconnected tools. Correlating them by hand takes **~45 minutes just to triage**, and AI-agent behavior is often a blind spot — invisible until it has already amplified the damage.
+Today those answers live across a dozen disconnected tools. Correlating them by hand takes **~45 minutes just to triage**, and AI-agent behavior is often a blind spot — invisible until it has already caused the damage.
 
 ## Solution
 
@@ -182,15 +182,15 @@ npm run preview   # serve the production build
 
 Click **Run Demo Scenario** (top bar) — the app jumps to the Unified Timeline and progressively reveals the incident. Use **Play / Pause / Step Forward / Reset**.
 
-**The story:** A payment service begins experiencing elevated latency. At almost the same time, a recent release changed a database connection-pool setting, and a payment-processing AI agent starts retrying failed calls — **428 calls in five minutes (328% over baseline)** — then attempts an **out-of-scope administrative endpoint**, which is blocked. Customer impact rises.
+**The story:** A **Client Reporting Agent** — normally internal-only, with zero external egress — ingests a client document that hides a **prompt injection**. The injection hijacks the agent's goal: it stages a file of **12,400 client records (PII)**, invokes an **unapproved external file-upload tool**, and attempts to upload the file to an **offshore host in the Cayman Islands (store-8842.ky)** that routes onward to **a restricted / sanctioned jurisdiction**. The out-of-band control plane **blocks the egress at the perimeter firewall — no data leaves** — and break-glass kills the session.
 
 Sentinel AI correlates it all and concludes:
 
-- **Primary cause:** the database connection-pool configuration from the latest release (**87% confidence**)
-- The AI agent **did not create** the incident — it **amplified** the impact via a retry storm and separately attempted an **unauthorized action**
-- **Recommended:** roll back the release **and** pause the agent pending review — both gated by **human approval**
+- **Primary cause:** the prompt injection hidden in the ingested client document (**96% confidence**)
+- The AI agent **was hijacked** — a compromised vector, not malicious by design; **over-broad tool & egress permissions** were the contributing control gap
+- **Recommended:** **block egress + break-glass kill the session**, then **reinstate the agent under egress-deny** after Compliance sign-off — high-impact stages gated by **human approval**
 
-As the scenario advances, Sentinel AI **auto-opens a ticket** (INC-4021) in the active ITSM connector, attaches evidence and approvals, and **generates the audience reports** — then closes the ticket on recovery. The ten guided steps are: release deployed → DB latency rises → payment alert → agent API spike → unauthorized-endpoint attempt → customer impact → root cause & contributing factor → business risk calculated → human approval → recovery & reports completed.
+As the scenario advances, Sentinel AI **auto-opens a ticket** (INC-4102) in the active ITSM connector, attaches evidence and approvals, and **generates the audience reports** — then closes the ticket on recovery. The ten guided steps are: client document ingested → prompt injection detected → sensitive file staged (12,400 records) → unapproved upload tool invoked → egress attempt to offshore host → restricted destination detected → egress blocked out-of-band → business risk calculated (Critical) → break-glass kill + human approval → recovery & reports completed.
 
 Full walk-through: [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md).
 
@@ -245,7 +245,7 @@ The **primary differentiator**. For each incident, Sentinel AI calculates and di
 
 Every AI agent is mapped to its **business context** — business service, business owner, technical owner, client-facing status, transaction volume, data sensitivity, geographic reach, legal entities, regulatory relevance, dependency graph, financial authority, and action reversibility — so a technical signal becomes a business consequence.
 
-> It does not stop at **428 API calls**. It translates that into **potential payment delays, increased failed transactions, client complaints, operational remediation, and possible regulatory reporting.**
+> It does not stop at **a blocked file upload**. It translates that into **sanctions and regulatory exposure, a data-sovereignty and privacy breach of client PII, client-confidentiality impact, operational remediation, and mandatory regulatory reporting.**
 
 Full model: [`docs/RISK_MODEL.md`](docs/RISK_MODEL.md).
 
@@ -259,7 +259,7 @@ Enforcement happens through external control points (**identity provider, agent 
 
 Two built-in demo scenarios (switch in the demo bar):
 
-- **Scenario A — Payment Amplifier:** an agent amplifies an outage via a retry storm; the loop revokes scope, pauses (human-approved), contains, and recovers.
+- **Scenario A — Sanctioned Exfiltration:** a **prompt-injected** Client Reporting Agent is hijacked into exporting 12,400 client records and attempting to upload them to an offshore host that routes to a restricted / sanctioned jurisdiction; the loop revokes tokens, blocks egress, break-glass kills the session (human-abortable), contains, and recovers under egress-deny — **no data leaves**.
 - **Scenario B — Rogue Agent → DMZ Egress:** a **prompt-injected** market-data agent tries to exfiltrate PII to an external host beyond the DMZ; break-glass kills the session and **network policy blocks the egress at the perimeter — no data leaves**. See the **Network & DMZ Containment** map.
 
 The UI uses the shorter operational sequence **Detect → Correlate → Assess → Decide → Contain → Recover**. Enforcement points are mocked/abstracted for IAM, API gateway, network controls, secrets manager, container platform, orchestration, service mesh, SIEM/SOAR, and ticketing. Low-risk actions (increase logging/monitoring, rate-limit, block one endpoint, disable one tool, collect evidence, alert) run automatically; high-impact actions (pause agent, revoke privileged access, roll back a change, isolate a workflow) require human approval; emergency actions fire only under break-glass (Critical risk + high confidence + predefined policy + business thresholds exceeded) with immediate human notification and post-action review.
@@ -318,7 +318,7 @@ Shown in-app on the **Roadmap** page (`/roadmap`) and in [`docs/ROADMAP.md`](doc
 - [`docs/REPORTING_MODEL.md`](docs/REPORTING_MODEL.md) — **reporting model**: one evidence set, six audience reports, approval & export
 - [`docs/PLATFORM_GUIDE.md`](docs/PLATFORM_GUIDE.md) — platform guide, incl. the AI System Risk Scoring model
 - [`docs/CONTROL_LOOP.md`](docs/CONTROL_LOOP.md) — Closed-Loop AI Security Control Architecture (out-of-band, human-on-the-loop)
-- [`docs/SCENARIOS.md`](docs/SCENARIOS.md) — the two demo scenarios (Payment Amplifier · Rogue / DMZ Egress)
+- [`docs/SCENARIOS.md`](docs/SCENARIOS.md) — the two demo scenarios (Sanctioned Exfiltration · Rogue / DMZ Egress)
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — architecture diagram, data model, risk & correlation logic
 - [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) — step-by-step demo walk-through
 - [`docs/PRESENTATION_SCRIPT.md`](docs/PRESENTATION_SCRIPT.md) — five-minute judging script

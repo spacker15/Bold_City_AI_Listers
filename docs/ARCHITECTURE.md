@@ -104,7 +104,7 @@ Each factor contributes **bounded points** (`min(points, max)`); the sum is clam
 | 60–79 | High |
 | 80–100 | Critical |
 
-The Payment Operations Agent scores **88 (Critical)**; the Agent Detail page renders the full contribution breakdown.
+The Client Reporting Agent scores **88 (Critical)**; the Agent Detail page renders the full contribution breakdown.
 
 ## 6. Incident-correlation logic (`src/lib/correlation.ts`)
 
@@ -112,14 +112,14 @@ Deterministic rules assign each event a **relationship** and contribute weight t
 
 | Rule | Outcome |
 |------|---------|
-| Latency increases within 10 min of a release | Increase release-causation confidence (**primary cause**) |
-| A similar prior incident exists | Increase root-cause confidence (**primary cause**) |
-| Agent API calls exceed baseline by 300% | Flag behavior drift (**contributing amplifier**) |
-| Agent accesses an unapproved endpoint | Create a critical policy violation (**contributing**) |
-| Customer impact rises after the retry spike | Classify agent as impact amplifier (**contributing**) |
-| Agent drift begins *after* latency | Rule the agent out as **primary cause** |
+| Injection-like content in an ingested document precedes the goal change | Increase prompt-injection-causation confidence (**primary cause**) |
+| A similar prior injection incident exists | Increase root-cause confidence (**primary cause**) |
+| Agent invokes a tool outside its approved set | Create a critical policy violation (**contributing control gap**) |
+| Agent attempts external egress from a zero-egress baseline | Flag data-exfiltration behavior (**contributing**) |
+| Destination routes to a restricted / sanctioned jurisdiction | Escalate business exposure (**contributing**) |
+| Agent behavior changes only *after* the injected document is ingested | Classify the agent as a **hijacked vector**, not the origin |
 
-Events are classified as **primary cause / contributing factor / correlated event / response** (and unrelated). Confidence = sum of applied rule weights, capped at 100 → **87%** for this incident.
+Events are classified as **primary cause / contributing factor / correlated event / response** (and unrelated). Confidence = sum of applied rule weights, capped at 100 → **96%** for this incident.
 
 ## 7. AI abstraction layer (`src/lib/ai.ts`)
 

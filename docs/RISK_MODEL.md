@@ -151,19 +151,19 @@ Every score in the UI shows:
 - triggered policies
 - recommended action
 
-## Worked example — the payment incident
+## Worked example — the client data exfiltration incident
 
 | Layer                 | Value | Notes |
 |-----------------------|-------|-------|
-| Inherent Risk         | 82    | High autonomy, payment authority, critical service |
-| Runtime Threat Score  | 88    | 428 calls / 5 min (+328%), blocked admin probe |
-| Business Exposure     | 80    | Critical payment service, ~18,400 customers, regulatory relevance |
-| Likelihood            | 4 (Likely) | Active, sustained retry loop |
-| Impact (highest)      | Operational / Client | Payment delays, failed transactions |
-| Control Effectiveness | 68    | Detection + gateway block effective; change control gap |
-| **Residual**          | **63 — High** | Above the critical-service floor; drives the response tier |
+| Inherent Risk         | 88    | Access to client PII, cross-border reach, over-broad tool & egress permissions |
+| Runtime Threat Score  | 93    | Prompt injection, 12,400-record file staged, unapproved external upload to an offshore host |
+| Business Exposure     | 92    | 12,400 client records, sanctions + data-sovereignty exposure, cross-border regulatory relevance |
+| Likelihood            | 5 (Almost Certain) | Active, in-progress exfiltration attempt |
+| Impact (highest)      | Regulatory / Privacy | Sanctions breach, data-sovereignty and PII exposure |
+| Control Effectiveness | 16    | Egress blocked at the perimeter, but a broad control gap let the hijack reach an external tool |
+| **Residual**          | **88 — Critical** | Above the critical-service floor; drives the break-glass response tier |
 
-The retry spike is never reported as "428 API calls." It is translated into
-**potential payment delays, increased failed transactions, client complaints,
-operational remediation, and possible regulatory reporting** — see
-`docs/REPORTING_MODEL.md` and the Business Impact page.
+The blocked upload is never reported as "an agent hit an API." It is translated into
+**regulatory and sanctions exposure, a data-sovereignty and privacy breach of client
+PII, client-confidentiality impact, operational remediation, and mandatory regulatory
+reporting** — see `docs/REPORTING_MODEL.md` and the Business Impact page.

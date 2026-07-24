@@ -2,14 +2,14 @@
 
 > Hackathon prototype. Synthetic data only. Switch scenarios with the selector in the demo bar (top of the app). Each scenario drives the Closed-Loop Control, Detections, technique mapping, and (for the rogue scenario) the Network & DMZ map.
 
-## Scenario A — Payment Service Latency (AI Amplifier)
+## Scenario A — Client Data Exfiltration → Sanctioned Destination (prompt-injection)
 
 **Where:** Executive Overview → Unified Timeline → Root Cause → Control Loop → Action Center.
 
-A release changed a database connection-pool setting; a **Payment Operations Agent** amplified the outage through a **428-call retry storm** and probed a restricted admin endpoint. The closed loop **revokes** the excess scope, **pauses** the session (human-approved — residual 63 is below the break-glass threshold), **contains** the retry backlog, and **recovers** via rollback.
+A prompt injection hidden in an ingested client document hijacks a **Client Reporting Agent** — an agent that is normally internal-only, with **zero external egress**. The hijacked agent exports a file of **12,400 client records (PII)**, invokes an **unapproved external file-upload tool**, and attempts to upload the file to an **offshore host in the Cayman Islands (store-8842.ky)** that routes onward to **a restricted / sanctioned jurisdiction**. The closed loop **revokes** the tokens, **blocks the egress** at the perimeter firewall, **break-glass kills** the session (human-abortable), **quarantines** the workload, and **recovers** by reinstating the agent under egress-deny after Compliance sign-off — **no data leaves**.
 
-- Protagonist agent: `Payment Operations Agent` (residual risk **63 / High**)
-- Kill mode: **human-gated** (below break-glass threshold)
+- Protagonist agent: `Client Reporting Agent` (owner: Client Platform Team) — residual risk **88 / Critical**
+- Kill mode: **break-glass** (residual ≥ 80 + critical violation), human-abortable
 - Run: select **Scenario A**, press **Run Demo Scenario** → follows the Unified Timeline.
 
 ## Scenario B — Rogue Agent → DMZ Egress (prompt-injection)

@@ -14,9 +14,9 @@
 
 ### 0:30–1:15 — The Operational Challenge  *(Slides 02–03; screen: Executive Overview)*
 
-> "Here's a live example. A payment service starts slowing down. Enterprise health drops to 71, we have an active SEV1, and — critically — one of our AI agents is already flagged **critical, risk 88.**
+> "Here's a live example. A Client Reporting Agent ingests a client document — and it hides a prompt injection. Enterprise health drops to 71, we have an active SEV1, and — critically — that AI agent is already flagged **critical, risk 88.**
 >
-> That agent, a payment-processing bot, is doing **612 actions today against a baseline of 180.** In the old world, that AI behavior is a blind spot. Sentinel surfaces it next to the incident from the very first screen."
+> That agent is normally internal-only with **zero external egress** — now it's staging a file of client records and reaching for an external upload tool. In the old world, that AI behavior is a blind spot. Sentinel surfaces it next to the incident from the very first screen."
 
 *(Press **Run Demo Scenario**.)*
 
@@ -24,16 +24,16 @@
 
 Walk the timeline as it reveals (Step Forward to pace):
 
-> "One unified timeline. A **release** changed a database connection-pool setting. Latency alerts fire. Then the **AI agent** reacts — a retry storm, **428 calls in five minutes, 328% over baseline** — and it **amplifies** the outage. Seconds later it tries to reach an **out-of-scope admin endpoint**, and Guardian **blocks it instantly.**"
+> "One unified timeline. An **ingested client document** carries a hidden **prompt injection** that hijacks the agent's goal. It stages a file of **12,400 client records**, invokes an **unapproved external upload tool**, and attempts to upload to an **offshore host in the Cayman Islands** that routes to a **restricted / sanctioned jurisdiction**. The out-of-band control plane **blocks the egress at the perimeter — no data leaves.**"
 
 **Root Cause:**
-> "Sentinel separates cause from amplifier. Primary cause: the **database config in the release — 87% confidence**, backed by timing, a matching prior incident, and evidence. The agent didn't cause the incident; it made it worse — and it tried something it shouldn't have."
+> "Sentinel separates the root cause from the control gap. Primary cause: the **prompt injection in the ingested document — 96% confidence**, backed by timing, a matching prior injection incident, and evidence. The agent didn't act maliciously by design; it was **hijacked** — and over-broad tool and egress permissions let the hijack reach an external tool."
 
 **Agent Detail + Trust Indicators + Flight Recorder:**
-> "Every agent is scored against **ten trust indicators.** This one collapses on permission boundaries and policy compliance. And the **Flight Recorder** replays exactly how it went from a normal task to a blocked, unauthorized action — a full audit trail, no hidden reasoning, just observable actions and decisions."
+> "Every agent is scored against **ten trust indicators.** This one collapses on prompt integrity, permission boundaries, and policy compliance. And the **Flight Recorder** replays exactly how it went from a normal task to a blocked, unauthorized upload — a full audit trail, no hidden reasoning, just observable actions and decisions."
 
 **Action Center:**
-> "Sentinel recommends: **roll back the release** and **pause the agent** — but nothing happens automatically. A human approves, and the decision is written to an immutable audit trail. Recovery begins."
+> "Sentinel **break-glass kills the session** and blocks the egress — but nothing irreversible happens without a human. A human confirms the kill and approves reinstating the agent under egress-deny, and every decision is written to an immutable audit trail. Recovery begins."
 
 ### 3:15–4:00 — Business Value  *(Slide 09; screen: Business Impact)*
 
@@ -41,7 +41,7 @@ Walk the timeline as it reveals (Step Forward to pace):
 
 ### 4:00–4:40 — Responsible AI & Governance  *(Slide 10)*
 
-> "Governance is built in, not bolted on: **human oversight** on every high-impact action, **explainability** with evidence and confidence on every recommendation, **data minimization** — the agent was denied non-payment data — **permission boundaries** enforced at the gateway, and **secure, immutable logging** for Audit and Compliance. Ten trust indicators per agent, ten runtime detectors enforcing policy."
+> "Governance is built in, not bolted on: **human oversight** on every high-impact action, **explainability** with evidence and confidence on every recommendation, **data minimization** — the agent's external egress was denied by default — **permission boundaries** enforced at the gateway, and **secure, immutable logging** for Audit and Compliance. Ten trust indicators per agent, ten runtime detectors enforcing policy."
 
 ### 4:40–5:00 — Close
 

@@ -47,27 +47,27 @@
 
 - **Run Demo Scenario** (control bar) — Start / Pause / Next / Reset the guided
   10-step scenario.
-- **Scenario selector** — Payment Amplifier (primary) or Rogue / DMZ Egress.
+- **Scenario selector** — Sanctioned Exfiltration (primary) or Rogue / DMZ Egress.
 - **Learn toggle** (top bar) — shows per-page learning + presenter notes.
 
 ## How the guided demo scenario flows
 
-1. **Release deployed** — PAY-2026.7.3 ships a DB connection-pool change.
-2. **Database latency rises** — pool saturates.
-3. **Payment-service alert fires** — P95 latency breaches threshold.
-4. **AI-agent API activity spikes** — 428 calls / 5 min (baseline < 40); admin probe blocked.
-5. **Unauthorized endpoint attempt detected** — separate policy violation; **ticket auto-opens**.
-6. **Customer impact increases** — ~18,400 customers; root cause + contributing factor identified.
-7. **Root cause & risk** — release is primary cause (87%); business risk calculated.
-8. **Business risk calculated** — residual enterprise risk = High; response tier selected.
-9. **Response requires human approval** — rollback + agent pause approved.
-10. **Recovery & reports completed** — service recovers; audience reports ready; ticket resolved.
+1. **Client document ingested** — the Client Reporting Agent ingests a client document carrying a hidden prompt injection.
+2. **Prompt injection detected** — the injection hijacks the agent's goal away from its internal-only purpose.
+3. **Sensitive file staged** — the agent exports a file of 12,400 client records (PII); baseline is zero file uploads.
+4. **Unapproved upload tool invoked** — the agent reaches for an unapproved external file-upload tool (out-of-scope).
+5. **Egress attempt to offshore host** — upload attempted to an offshore host in the Cayman Islands (store-8842.ky); **ticket auto-opens** (INC-4102).
+6. **Restricted destination detected** — the host routes onward to a restricted / sanctioned jurisdiction; root cause + contributing factor identified.
+7. **Egress blocked out-of-band** — the perimeter firewall blocks the upload; no data leaves.
+8. **Business risk calculated** — residual enterprise risk = Critical; break-glass response tier selected.
+9. **Break-glass kill + human approval** — session killed; a human confirms the break-glass action.
+10. **Recovery & reports completed** — agent reinstated under egress-deny after Compliance sign-off; audience reports ready; ticket resolved.
 
 ## Operating the incident (recommended sequence)
 
 1. **Overview** → confirm posture and the active SEV1.
 2. **Incident** → read the AI summary; note ticket status.
-3. **Timeline / Root Cause** → confirm cause vs amplifier and confidence.
+3. **Timeline / Root Cause** → confirm root cause (prompt injection) vs contributing control gap and confidence.
 4. **Agent Detail / Trust** → see the agent's behavior vs baseline.
 5. **Business Impact / Risk** → understand the exposure and residual risk.
 6. **Response Center / Control Loop** → approve human-gated actions.
@@ -76,7 +76,7 @@
 
 ## Definition of done (executive answers in < 2 minutes)
 
-What happened · why · which agent · cause or amplifier · which business service ·
+What happened · why · which agent · root cause or contributing control gap · which business service ·
 financial/client/operational/regulatory/reputational impact · residual risk ·
 recommended action · human approval needed · ticket created · supporting
 evidence · which reports are ready.

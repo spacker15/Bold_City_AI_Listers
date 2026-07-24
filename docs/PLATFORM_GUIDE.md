@@ -54,18 +54,18 @@ gross    = 0.40·RuntimeThreat + 0.30·Inherent + 0.15·Likelihood + 0.15·Busin
 residual = round( gross × (1 − 0.35 × ControlEffectiveness/100) )   // clamped 0–100
 ```
 
-**Worked example — Payment Operations Agent (demo incident):**
+**Worked example — Client Reporting Agent (demo incident):**
 
 | Input | Value |
 |-------|-------|
-| Inherent Risk | 82 |
-| Runtime Threat Score | 88 |
-| Likelihood | 75 |
-| Business Impact | 80 |
-| Control Effectiveness | 68 |
-| **Residual Risk** | **63 (High)** |
-| Risk Trend | Rising during incident (+21) |
-| Risk-Based Response | Pause agent, restrict to approved scope, escalate to AI Governance |
+| Inherent Risk | 88 |
+| Runtime Threat Score | 93 |
+| Likelihood | 92 |
+| Business Impact | 92 |
+| Control Effectiveness | 16 |
+| **Residual Risk** | **88 (Critical)** |
+| Risk Trend | Rising during incident (+40) |
+| Risk-Based Response | Break-glass kill session, block egress, reinstate under egress-deny after Compliance sign-off |
 
 ### 3.3 Risk-Based Response tiers
 

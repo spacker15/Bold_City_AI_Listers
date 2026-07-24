@@ -11,7 +11,7 @@ Captured from the running prototype (1440×900). All data is synthetic.
 | `rootcause.png` | Root Cause & Correlation |
 | `dependencies.png` | Dependency & Impact Map |
 | `agents.png` | AI Agent Fleet |
-| `agent-detail.png` | AI Agent Detail (Payment Operations Agent) |
+| `agent-detail.png` | AI Agent Detail (Client Reporting Agent) |
 | `trust.png` | Top 10 Trust Indicators (radar + cards) |
 | `flight.png` | AI Flight Recorder |
 | `detections.png` | Policy & Detection Center |

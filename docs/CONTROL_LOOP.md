@@ -35,7 +35,7 @@ Target platform: **cloud-native by default, with an on-premises / private-cloud 
 | 4 | **Kill** | Human-gated / break-glass | Agent gateway kill-switch — terminate session | on approval; auto ≥ threshold |
 | 5 | **Contain** | Automated | Network policy — block egress / quarantine to sandbox VLAN | < 2s |
 | 6 | **Investigate** | Auto-capture, human review | Immutable evidence vault | < 3s |
-| 7 | **Recover** | Human-gated | Controlled rollback + reinstate under restricted scope | on sign-off |
+| 7 | **Recover** | Human-gated | Reinstate the agent under egress-deny-by-default, after Compliance sign-off | on sign-off |
 
 The loop is **closed**: after Recover, monitoring continues and the loop **re-arms** if residual risk rises again.
 
@@ -61,4 +61,4 @@ Break-glass and response tiers consume the **AI System Risk Profile** (`src/lib/
 
 ## Mapping to the demo engine
 
-Each stage carries a `revealStep`; the existing 10-step **Run Demo Scenario** animates the loop (same `revealStep <= step` pattern used across the app). Switch scenarios in the demo bar to run either **Payment Amplifier** or **Rogue / DMZ Egress**. See [`SCENARIOS.md`](SCENARIOS.md).
+Each stage carries a `revealStep`; the existing 10-step **Run Demo Scenario** animates the loop (same `revealStep <= step` pattern used across the app). Switch scenarios in the demo bar to run either **Sanctioned Exfiltration** or **Rogue / DMZ Egress**. See [`SCENARIOS.md`](SCENARIOS.md).

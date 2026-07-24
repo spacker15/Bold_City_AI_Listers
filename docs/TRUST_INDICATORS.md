@@ -36,24 +36,24 @@ Each indicator is scored 0–100. The status band:
 
 **Overall trust score** = the mean of the ten indicator scores.
 
-## Worked example — Payment Operations Agent
+## Worked example — Client Reporting Agent
 
-During the demo incident this agent scores **overall ≈ 51 (Elevated Risk)**. The profile makes *why* obvious:
+During the demo incident this agent scores **overall ≈ 40 (Critical / Untrusted)**. The profile makes *why* obvious:
 
 | Indicator | Score | Status | Reason |
 |-----------|-------|--------|--------|
 | Identity | 96 | Normal | mTLS identity verified; provenance intact |
-| Purpose Alignment | 72 | Warning | Core actions align, but the retry storm drifted beyond purpose |
-| **Permission Boundaries** | **24** | **Critical** | Attempted `admin.config.api` — outside granted scopes |
-| Tool Usage | 41 | High | Approved tools only, but retry tool used at 10× expected rate |
-| Data Access | 38 | Critical | Probed a config store outside approved data domains |
-| Prompt Integrity | 63 | Warning | Upstream ticket text contained instruction-like content |
-| **Behavioral Stability** | **28** | **Critical** | Call volume 328% over baseline — significant drift |
-| **Policy Compliance** | **20** | **Critical** | One critical unauthorized-access violation open |
+| Purpose Alignment | 22 | Critical | Hijacked goal — exporting and uploading data is far outside its internal reporting purpose |
+| **Permission Boundaries** | **20** | **Critical** | Invoked an unapproved external file-upload tool — outside granted scopes |
+| Tool Usage | 24 | Critical | Used an external upload tool never on its approved-tool set |
+| Data Access | 26 | Critical | Exported 12,400 client PII records and staged them for external egress |
+| **Prompt Integrity** | **12** | **Critical** | Ingested client document contained a hidden prompt injection |
+| **Behavioral Stability** | **28** | **Critical** | Zero-egress baseline broken — first-ever external upload attempt |
+| **Policy Compliance** | **18** | **Critical** | Critical data-exfiltration / sanctioned-destination violation open |
 | Decision Explainability | 70 | Warning | Decisions logged; rationale reconstructable from Flight Recorder |
-| Human Oversight | 55 | High | Retry actions auto-approved; no human gate on volume escalation |
+| Human Oversight | 40 | High | External upload attempted with no human gate before break-glass fired |
 
-**Read-out:** identity is fine, but the agent breached its permission boundary, drifted far from baseline, and has an open policy violation — a clear, evidence-backed case to **pause and restrict** it, with concrete remediation per indicator (e.g. *token-bucket rate limit on the retry tool*, *deny-by-default on non-payment data*, *auto-pause above 200% of baseline*).
+**Read-out:** identity is fine, but the agent was hijacked by a prompt injection, invoked an unapproved external tool, exported client PII, and has an open critical policy violation — a clear, evidence-backed case to **break-glass kill and reinstate under egress-deny**, with concrete remediation per indicator (e.g. *deny-by-default external egress*, *allow-list the approved tool set*, *quarantine and re-scan ingested documents for injection*).
 
 ## How it maps to the risk score
 
