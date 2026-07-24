@@ -78,7 +78,7 @@ export default function Ticketing() {
         <Card>
           <CardHeader
             title={created ? `${connector.fields.recordType} ${id}` : 'No active ticket'}
-            subtitle={created ? 'Payment Service Latency — SEV1' : 'Awaiting incident declaration'}
+            subtitle={created ? 'Client Data Exfiltration Attempt — SEV1' : 'Awaiting incident declaration'}
             icon={<Ticket className="h-4 w-4" />}
             action={created && <StatusBadge status={stateStatus(state)} label={connector.fields.stateLabels[state]} />}
           />
@@ -98,7 +98,7 @@ export default function Ticketing() {
                 <Field k="Priority" v={connector.fields.priorityLabel} />
                 <Field k="State" v={connector.fields.stateLabels[state]} />
                 <Field k="Assignment" v="Major Incident Manager" />
-                <Field k="Service" v="Payment Service (critical)" />
+                <Field k="Service" v="Client Reporting Service (critical)" />
                 <Field k="Source" v="Sentinel AI (automated)" />
               </dl>
 

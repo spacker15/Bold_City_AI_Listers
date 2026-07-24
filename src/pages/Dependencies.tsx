@@ -129,10 +129,10 @@ export default function Dependencies() {
           </Card>
 
           <Card className="p-4">
-            <div className="stat-label mb-2">Impact path</div>
+            <div className="stat-label mb-2">Exfiltration path</div>
             <p className="text-xs leading-relaxed text-slate-300">
-              Release → <span className="text-status-critical">Payments Database</span> (pool saturation) → <span className="text-status-critical">Payment Service</span> → Payment API → Customer Portal.
-              The <span className="text-status-critical">AI Payment Agent</span> feeds additional retry load into the API, amplifying the path.
+              <span className="text-status-critical">Client Data Store</span> → <span className="text-status-critical">Client Reporting Agent</span> → Agent Gateway → DMZ Egress Proxy → <span className="text-status-critical">Perimeter Firewall (BLOCKED)</span> → offshore host → restricted jurisdiction.
+              The upload was denied out-of-band at the perimeter — no client data crossed the boundary.
             </p>
           </Card>
         </div>

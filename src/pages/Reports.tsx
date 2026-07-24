@@ -36,7 +36,7 @@ function download(name: string, text: string, mime: string) {
 
 function exportReport(r: ReportDef, fmt: ExportFormat) {
   const { text, mime, ext } = exportContent(r, fmt)
-  const base = `${r.id}-report-INC-4021`
+  const base = `${r.id}-report-INC-4102`
   if (fmt === 'pdf') {
     // Mocked PDF export: open the print-ready HTML and invoke the browser print dialog.
     const w = window.open('', '_blank', 'width=820,height=1000')

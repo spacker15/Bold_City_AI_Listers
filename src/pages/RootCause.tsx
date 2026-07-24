@@ -35,7 +35,7 @@ export default function RootCause() {
             <CardHeader
               title="Contributing Factor"
               icon={<Layers className="h-4 w-4 text-status-high" />}
-              action={<span className="pill bg-status-high/15 text-status-high ring-1 ring-inset ring-status-high/30">Amplifier</span>}
+              action={<span className="pill bg-status-high/15 text-status-high ring-1 ring-inset ring-status-high/30">Control Gap</span>}
             />
             <div className="p-5">
               <h3 className="text-base font-semibold text-white">{ROOT_CAUSE.contributing.title}</h3>

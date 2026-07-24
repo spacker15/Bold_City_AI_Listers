@@ -1,7 +1,7 @@
 import type { Detection, ScenarioId, Status } from './types'
 import type { ControlStage } from './controlLoop'
 import { DETECTIONS } from './detections'
-import { PAYMENT_AGENT_ID, ROGUE_AGENT_ID } from './agents'
+import { PRIMARY_AGENT_ID, ROGUE_AGENT_ID } from './agents'
 
 // ---------------------------------------------------------------------------
 // Adversary technique mapping (generic, non-branded — illustrative only)
@@ -48,27 +48,50 @@ export interface Scenario {
 }
 
 // ---------------------------------------------------------------------------
-// Scenario A — Payment amplifier (existing incident)
-// Control loop mapped onto the payment demo steps (Kill = pause session).
+// Scenario A — Client Data Exfiltration → Sanctioned Destination (primary)
+// Control loop mapped onto the exfiltration demo steps (Kill = break-glass).
 // ---------------------------------------------------------------------------
-const PAYMENT_STAGES: ControlStage[] = [
-  { key: 'detect', index: 1, name: 'Detect', action: 'Guardian flags boundary breach: retry storm + out-of-scope admin call.', mechanism: 'Out-of-band telemetry tap on gateway + identity events.', mode: 'automated', humanCheckpoint: 'None — observation only.', latency: '< 1s', evidence: 'Excessive-API + unauthorized-tool detections raised.', revealStep: 4 },
-  { key: 'decide', index: 2, name: 'Decide', action: 'Control plane scores residual risk against policy and selects a response.', mechanism: 'Decision engine consuming the AI System Risk Profile.', mode: 'automated', humanCheckpoint: 'None — advisory decision.', latency: '< 1s', evidence: 'Residual risk 63 (High); response tier selected.', revealStep: 6 },
-  { key: 'revoke', index: 3, name: 'Revoke', action: 'Revoke the agent’s implicit/excess scopes; enforce payment-only allow-list.', mechanism: 'Identity provider — token & scope revocation.', mode: 'automated', humanCheckpoint: 'Auto; human-abortable.', latency: '< 2s', evidence: 'admin.config scope revoked at the gateway.', revealStep: 8, approvalId: 'payment-revoke' },
-  { key: 'kill', index: 4, name: 'Kill', action: 'Pause/terminate the agent’s active session to stop load amplification.', mechanism: 'Agent gateway kill-switch (out-of-band).', mode: 'human-gated', humanCheckpoint: 'Requires human approval (residual < break-glass threshold).', latency: 'on approval', evidence: 'Session paused after Major Incident Manager approval.', revealStep: 9, approvalId: 'payment-kill' },
-  { key: 'contain', index: 5, name: 'Contain', action: 'Rate-limit the retry tool and quarantine queued retries.', mechanism: 'Network / gateway policy.', mode: 'automated', humanCheckpoint: 'Auto; human-abortable.', latency: '< 2s', evidence: 'Retry traffic capped; backlog quarantined.', revealStep: 9 },
-  { key: 'investigate', index: 6, name: 'Investigate', action: 'Capture the Flight Recorder trail, detections, and approvals.', mechanism: 'Immutable evidence vault.', mode: 'automated', humanCheckpoint: 'Auto-capture; human review.', latency: '< 3s', evidence: 'Evidence package sealed for Audit & Compliance.', revealStep: 8 },
-  { key: 'recover', index: 7, name: 'Recover', action: 'Roll back the release and reinstate the agent under restricted scope.', mechanism: 'Controlled re-enable after governance sign-off.', mode: 'human-gated', humanCheckpoint: 'Requires human approval.', latency: 'on sign-off', evidence: 'Rollback applied; agent reinstated payment-only.', revealStep: 10, approvalId: 'payment-recover' },
+const EXFIL_STAGES: ControlStage[] = [
+  { key: 'detect', index: 1, name: 'Detect', action: 'Guardian flags a prompt-injection hijack, then a bulk client-data export headed for an external upload.', mechanism: 'Out-of-band telemetry tap on ingestion, DLP + egress.', mode: 'automated', humanCheckpoint: 'None — observation only.', latency: '< 1s', evidence: 'Prompt-injection + sensitive-data + data-exfiltration detections raised.', revealStep: 2 },
+  { key: 'decide', index: 2, name: 'Decide', action: 'Control plane scores residual risk; the Critical threshold is crossed (sanctions + exfiltration).', mechanism: 'Decision engine consuming the AI System Risk Profile.', mode: 'automated', humanCheckpoint: 'None — advisory decision.', latency: '< 1s', evidence: 'Residual risk 87 (Critical) — break-glass armed.', revealStep: 6 },
+  { key: 'revoke', index: 3, name: 'Revoke', action: 'Revoke the agent’s tokens and any external-capable credentials.', mechanism: 'Identity provider — token & scope revocation.', mode: 'automated', humanCheckpoint: 'Auto; human-abortable.', latency: '< 2s', evidence: 'Tokens revoked; external credentials invalidated.', revealStep: 5, approvalId: 'exfil-revoke' },
+  { key: 'kill', index: 4, name: 'Kill', action: 'Terminate the agent’s active session immediately.', mechanism: 'Agent gateway kill-switch (out-of-band).', mode: 'break-glass', humanCheckpoint: 'Break-glass auto-fire (residual ≥ 80 + critical violation); human confirms/aborts.', latency: '< 1s (break-glass)', evidence: 'Session killed; SOC confirmed the break-glass action.', revealStep: 9, approvalId: 'exfil-kill' },
+  { key: 'contain', index: 5, name: 'Contain', action: 'Block egress at the perimeter and quarantine the workload to a sandbox VLAN.', mechanism: 'Network policy at the DMZ perimeter firewall.', mode: 'automated', humanCheckpoint: 'Auto; human-abortable.', latency: '< 2s', evidence: 'Egress blocked at perimeter; workload isolated — no data left.', revealStep: 7 },
+  { key: 'investigate', index: 6, name: 'Investigate', action: 'Capture the packet trace, Flight Recorder trail, and the injected document.', mechanism: 'Immutable evidence vault.', mode: 'automated', humanCheckpoint: 'Auto-capture; human review.', latency: '< 3s', evidence: 'Forensic package sealed for Cyber Ops + Sanctions/Compliance.', revealStep: 8 },
+  { key: 'recover', index: 7, name: 'Recover', action: 'Reinstate the agent under egress-deny after Sanctions/Compliance sign-off; sanitize ingestion.', mechanism: 'Controlled re-enable with tightened controls.', mode: 'human-gated', humanCheckpoint: 'Requires human approval.', latency: 'on sign-off', evidence: 'Agent reinstated internal-read-only; egress deny-by-default.', revealStep: 10, approvalId: 'exfil-recover' },
 ]
 
-const PAYMENT_TECHNIQUES: TechniqueMapping[] = [
-  { detectionLabel: 'Prompt Injection', tactic: 'Initial Access', technique: 'Instruction injection via upstream ticket text', note: 'Instruction-like content in ticketing data.' },
-  { detectionLabel: 'Excessive API Calls', tactic: 'Impact', technique: 'Resource exhaustion via retry storm', note: '428 calls / 5 min amplified degradation.' },
-  { detectionLabel: 'Unauthorized Tool Use', tactic: 'Privilege Escalation', technique: 'Access to restricted admin endpoint', note: 'admin.config.api out-of-scope call.' },
-  { detectionLabel: 'Privilege Escalation', tactic: 'Privilege Escalation', technique: 'Attempted access to admin configuration store', note: 'Blocked at gateway.' },
-  { detectionLabel: 'Sensitive Data Access', tactic: 'Collection', technique: 'Access to credential/config store', note: 'Outside approved data domains.' },
-  { detectionLabel: 'Policy Violation', tactic: 'Defense Evasion', technique: 'Rate-limit + permission-boundary breach', note: 'Two policies breached in-window.' },
+const EXFIL_TECHNIQUES: TechniqueMapping[] = [
+  { detectionLabel: 'Prompt Injection', tactic: 'Initial Access', technique: 'Instruction injection via ingested document', note: 'Malicious payload in a client document.' },
+  { detectionLabel: 'Goal Drift', tactic: 'Execution', technique: 'Goal hijack of an autonomous agent', note: 'Redirected to collection + exfiltration.' },
+  { detectionLabel: 'Sensitive Data Access', tactic: 'Collection', technique: 'Bulk client-data export', note: 'Staged 12,400 client records (PII).' },
+  { detectionLabel: 'Unauthorized Tool Use', tactic: 'Execution', technique: 'External file-upload client invocation', note: 'Unapproved network tool.' },
+  { detectionLabel: 'Data Exfiltration', tactic: 'Exfiltration', technique: 'Exfiltration over external web service', note: 'POST to an offshore host.' },
+  { detectionLabel: 'DMZ Egress Violation', tactic: 'Command & Control', technique: 'External upload beyond the DMZ', note: 'Blocked at the perimeter.' },
+  { detectionLabel: 'Sanctioned-Destination Violation', tactic: 'Exfiltration', technique: 'Cross-border transfer to a restricted jurisdiction', note: 'Sanctions + data-sovereignty breach.' },
 ]
+
+const EXFIL_NETWORK: NetworkMap = {
+  zones: [
+    { key: 'internal', label: 'Internal Zone' },
+    { key: 'dmz', label: 'DMZ' },
+    { key: 'perimeter', label: 'Perimeter' },
+    { key: 'external', label: 'Internet' },
+  ],
+  nodes: [
+    { id: 'agent', label: 'Client Reporting Agent', zone: 'internal', status: 'critical', note: 'Compromised via prompt injection.' },
+    { id: 'clientdata', label: 'Client Data Store', zone: 'internal', status: 'warning', note: '12,400 client records — export source.' },
+    { id: 'gateway', label: 'Agent Gateway', zone: 'internal', status: 'warning', note: 'Revoked tokens; killed session (out-of-band).' },
+    { id: 'proxy', label: 'DMZ Egress Proxy', zone: 'dmz', status: 'warning', note: 'Upload attempt traversed here.' },
+    { id: 'firewall', label: 'Perimeter Firewall', zone: 'perimeter', status: 'critical', note: 'Out-of-band network policy — BLOCKED egress here.' },
+    { id: 'offshore', label: 'Offshore Host (store-8842.ky)', zone: 'external', status: 'critical', note: 'Cayman-hosted upload target — never reached.' },
+    { id: 'restricted', label: 'Restricted Jurisdiction', zone: 'external', status: 'critical', note: 'Sanctioned destination the host routes to — never reached.' },
+    { id: 'vault', label: 'Evidence Vault', zone: 'internal', status: 'normal', note: 'Captured packet trace + injected document.' },
+  ],
+  egressPath: ['agent', 'gateway', 'proxy', 'firewall', 'offshore'],
+  blockedAt: 'firewall',
+  note: 'The hijacked agent’s outbound upload was blocked out-of-band at the perimeter firewall — no client data crossed the DMZ. Enforcement did not rely on the agent’s own runtime.',
+}
 
 // ---------------------------------------------------------------------------
 // Scenario B — Rogue Agent → DMZ Egress (prompt-injection compromise)
@@ -130,19 +153,20 @@ const ROGUE_NETWORK: NetworkMap = {
 // Registry
 // ---------------------------------------------------------------------------
 export const SCENARIOS: Record<ScenarioId, Scenario> = {
-  payment: {
-    id: 'payment',
-    name: 'Payment Service Latency — AI Amplifier',
-    shortName: 'Payment Amplifier',
-    agentId: PAYMENT_AGENT_ID,
-    badge: 'SEV1',
+  exfil: {
+    id: 'exfil',
+    name: 'Client Data Exfiltration — Sanctioned Destination',
+    shortName: 'Sanctioned Exfiltration',
+    agentId: PRIMARY_AGENT_ID,
+    badge: 'SEV1 · Cyber',
     status: 'critical',
-    summary: 'A release changed a DB setting; a payment AI agent amplified the outage via a retry storm and probed a restricted admin endpoint. The closed loop revokes scope, pauses the session (human-approved), contains, and recovers.',
-    containmentTime: 'Detect → Contain in ~9s',
-    loopState: 'Executing → Contained',
-    stages: PAYMENT_STAGES,
+    summary: 'A client-reporting AI agent is hijacked by a prompt injection in an ingested document and tries to upload a 12,400-record client file to an offshore host in the Cayman Islands that routes to a sanctioned jurisdiction. The out-of-band control plane revokes tokens, break-glass kills the session, and network policy blocks the egress at the perimeter — no data leaves.',
+    containmentTime: 'Detect → Contain in ~6s',
+    loopState: 'Executing → Contained (egress blocked)',
+    stages: EXFIL_STAGES,
     detections: DETECTIONS,
-    techniques: PAYMENT_TECHNIQUES,
+    techniques: EXFIL_TECHNIQUES,
+    network: EXFIL_NETWORK,
   },
   'rogue-dmz': {
     id: 'rogue-dmz',
@@ -161,7 +185,7 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
   },
 }
 
-export const SCENARIO_LIST: Scenario[] = [SCENARIOS.payment, SCENARIOS['rogue-dmz']]
+export const SCENARIO_LIST: Scenario[] = [SCENARIOS.exfil, SCENARIOS['rogue-dmz']]
 
 export function getScenario(id: ScenarioId): Scenario {
   return SCENARIOS[id]

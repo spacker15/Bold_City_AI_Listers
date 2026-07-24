@@ -127,7 +127,7 @@ const VENDOR_FIELDS: Record<TicketVendor, TicketFieldMap> = {
 
 // Canonical ticket number used across the demo, per vendor.
 const VENDOR_TICKET_NUMBER: Record<TicketVendor, string> = {
-  servicenow: 'INC-4021',
+  servicenow: 'INC-4102',
   jira: 'OPS-2041',
   pagerduty: 'PD-9F42',
 }
@@ -193,7 +193,7 @@ export const CONNECTOR_LIST: TicketConnector[] = [
 export const DEFAULT_VENDOR: TicketVendor = 'servicenow'
 
 // ---------------------------------------------------------------------------
-// Demo ticket content — the single INC-4021 payment incident, mapped onto the
+// Demo ticket content — the single INC-4102 exfiltration incident, mapped onto the
 // 10-step demo. Timeline/attachments/approvals reveal as the scenario advances.
 // ---------------------------------------------------------------------------
 
@@ -201,25 +201,26 @@ export const DEFAULT_VENDOR: TicketVendor = 'servicenow'
 export const TICKET_CREATE_STEP = 5
 
 export const TICKET_TIMELINE: TicketTimelineEntry[] = [
-  { time: '09:13', entry: 'Ticket opened automatically by Sentinel AI — SEV1 payment latency.', revealStep: 5, kind: 'status' },
-  { time: '09:13', entry: 'Assigned to Major Incident Manager; Payments Platform + Cyber Ops + AI Governance engaged.', revealStep: 5, kind: 'note' },
-  { time: '09:14', entry: 'Root-cause hypothesis attached: release PAY-2026.7.3 (87% confidence).', revealStep: 6, kind: 'evidence' },
-  { time: '09:15', entry: 'AI Flight Recorder trail + Guardian detections attached as evidence.', revealStep: 6, kind: 'evidence' },
-  { time: '09:16', entry: 'Recommended actions attached: rollback release, pause agent, restrict scope.', revealStep: 7, kind: 'note' },
-  { time: '09:18', entry: 'Human approval recorded: rollback + agent pause (Major Incident Manager, AI Governance).', revealStep: 9, kind: 'approval' },
-  { time: '09:19', entry: 'Status → Mitigating: rollback applied, agent paused, retries rate-limited.', revealStep: 9, kind: 'status' },
-  { time: '09:24', entry: 'Report links attached: Executive, Technical, Board, Regulator drafts.', revealStep: 10, kind: 'report' },
-  { time: '09:26', entry: 'Recovery confirmed — latency normal, agent isolated. Ticket resolved.', revealStep: 10, kind: 'status' },
+  { time: '14:08', entry: 'Security incident opened automatically by Sentinel AI — SEV1 client-data exfiltration attempt.', revealStep: 5, kind: 'status' },
+  { time: '14:08', entry: 'Assigned to the Cyber Incident Commander; Cyber Ops + Client Platform + Sanctions & Compliance + AI Governance engaged.', revealStep: 5, kind: 'note' },
+  { time: '14:08', entry: 'Root-cause hypothesis attached: prompt-injection hijack via ingested document (96% confidence).', revealStep: 6, kind: 'evidence' },
+  { time: '14:08', entry: 'Packet trace + injected document + AI Flight Recorder trail attached as evidence.', revealStep: 6, kind: 'evidence' },
+  { time: '14:08', entry: 'Recommended actions attached: block egress, revoke tokens, break-glass kill, quarantine.', revealStep: 7, kind: 'note' },
+  { time: '14:08', entry: 'Break-glass kill confirmed by Cyber Ops; tokens revoked; workload quarantined.', revealStep: 9, kind: 'approval' },
+  { time: '14:09', entry: 'Status → Mitigating: egress blocked at perimeter, session killed, no data left.', revealStep: 9, kind: 'status' },
+  { time: '14:13', entry: 'Report links attached: Executive, Technical, Board, Regulator/sanctions drafts.', revealStep: 10, kind: 'report' },
+  { time: '14:14', entry: 'Recovery confirmed — workload quarantined, agent reinstated egress-deny. Ticket resolved.', revealStep: 10, kind: 'status' },
 ]
 
 export const TICKET_ATTACHMENTS: TicketAttachment[] = [
-  { label: 'Unified incident timeline', kind: 'timeline', detail: 'Correlated release, infra, cyber, AI-agent, and business events.', revealStep: 5 },
-  { label: 'Root-cause analysis', kind: 'evidence', detail: 'Primary cause: DB connection-pool change (87%).', revealStep: 6 },
-  { label: 'AI Flight Recorder trail', kind: 'evidence', detail: 'Full prompt/tool/API/decision trail for the payment agent.', revealStep: 6 },
-  { label: 'Guardian detections', kind: 'evidence', detail: 'Excessive-API, unauthorized-tool, privilege-escalation.', revealStep: 6 },
-  { label: 'Recommended actions', kind: 'evidence', detail: 'Rollback, agent pause, scope restriction, evidence capture.', revealStep: 7 },
-  { label: 'Human approval record', kind: 'approval', detail: 'Rollback + pause approved by MIM and AI Governance.', revealStep: 9 },
-  { label: 'Audience reports (4)', kind: 'report', detail: 'Executive, Technical, Board, Regulator-ready drafts.', revealStep: 10 },
+  { label: 'Unified incident timeline', kind: 'timeline', detail: 'Correlated ingestion, agent, cyber, egress, and business events.', revealStep: 5 },
+  { label: 'Root-cause analysis', kind: 'evidence', detail: 'Primary cause: prompt-injection hijack via ingested document (96%).', revealStep: 6 },
+  { label: 'AI Flight Recorder trail', kind: 'evidence', detail: 'Full prompt/tool/API/decision trail for the client-reporting agent.', revealStep: 6 },
+  { label: 'Injected document + packet trace', kind: 'evidence', detail: 'Forensic capture of the injection vector and the blocked egress.', revealStep: 6 },
+  { label: 'Guardian detections', kind: 'evidence', detail: 'Prompt-injection, data-exfiltration, DMZ-egress, sanctioned-destination.', revealStep: 6 },
+  { label: 'Recommended actions', kind: 'evidence', detail: 'Block egress, revoke tokens, break-glass kill, quarantine, preserve evidence.', revealStep: 7 },
+  { label: 'Break-glass approval record', kind: 'approval', detail: 'Session kill confirmed by Cyber Ops; reinstate pending Compliance.', revealStep: 9 },
+  { label: 'Audience reports (4)', kind: 'report', detail: 'Executive, Technical, Board, Regulator/sanctions drafts.', revealStep: 10 },
 ]
 
 /** Canonical lifecycle state for the demo ticket at a given demo step. */

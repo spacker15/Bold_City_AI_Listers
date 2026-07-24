@@ -6,13 +6,13 @@ import {
 import { ShieldCheck, Info, ArrowRight } from 'lucide-react'
 import { Card, CardHeader, SectionHeading, StatusBadge, Gauge, InfoTip } from '../components/ui'
 import { RISK_ALIGNMENT_STATEMENT, RISK_PROFILE_TOOLTIP } from '../lib/riskProfile'
-import { AGENTS, getAgent, overallTrust, PAYMENT_AGENT_ID, INDICATOR_META } from '../data/agents'
+import { AGENTS, getAgent, overallTrust, PRIMARY_AGENT_ID, INDICATOR_META } from '../data/agents'
 import { statusColor } from '../lib/format'
 
 export default function TrustIndicators() {
   const { id } = useParams()
-  const [selectedId, setSelectedId] = useState(id ?? PAYMENT_AGENT_ID)
-  const agent = getAgent(selectedId) ?? getAgent(PAYMENT_AGENT_ID)!
+  const [selectedId, setSelectedId] = useState(id ?? PRIMARY_AGENT_ID)
+  const agent = getAgent(selectedId) ?? getAgent(PRIMARY_AGENT_ID)!
   const overall = overallTrust(agent.trust)
 
   const radarData = agent.trust.map((t) => ({ indicator: t.label.split(' ')[0], score: t.score, full: 100 }))

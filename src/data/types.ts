@@ -206,9 +206,10 @@ export type DetectionType =
   // Network / egress detection classes (rogue-agent DMZ scenario)
   | 'data-exfiltration'
   | 'dmz-egress'
+  | 'sanctions-violation'
   | 'lateral-movement'
 
-export type ScenarioId = 'payment' | 'rogue-dmz'
+export type ScenarioId = 'exfil' | 'rogue-dmz'
 
 export interface Detection {
   id: string

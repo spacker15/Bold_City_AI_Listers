@@ -8,65 +8,63 @@ import type {
 } from './types'
 
 export const INCIDENT: Incident = {
-  id: 'INC-4021',
-  title: 'Payment Service Latency',
+  id: 'INC-4102',
+  title: 'Client Data Exfiltration Attempt',
   severity: 'SEV1',
   status: 'mitigating',
-  startedAt: '2026-07-23T09:08:00Z',
-  durationMin: 42,
-  region: 'US-East (Primary)',
-  affectedApps: ['Payment Service', 'Customer Portal', 'Settlement Ledger'],
-  estimatedCustomerImpact: '~18,400 customers · elevated checkout latency and intermittent failures',
-  businessImpact: 'Delayed payment confirmations; rising checkout abandonment on the customer portal.',
-  owner: 'Major Incident Manager (on-call)',
-  teams: ['Major Incident Mgmt', 'Payments Platform', 'SRE', 'Cyber Ops', 'AI Governance'],
-  phase: 'Mitigating — rollback + agent pause pending approval',
-  confidence: 87,
+  startedAt: '2026-07-24T14:07:40Z',
+  durationMin: 7,
+  region: 'EU / Cross-border',
+  affectedApps: ['Client Reporting Service', 'Client Data Store', 'Agent Gateway'],
+  estimatedCustomerImpact: '12,400 client records staged for transfer · no data left the perimeter',
+  businessImpact: 'Attempted sanctions-violating transfer of client data, blocked out-of-band. Regulatory, data-sovereignty, and client-confidentiality exposure under review.',
+  owner: 'Cyber Incident Commander (on-call)',
+  teams: ['Cyber Ops', 'Client Platform', 'Sanctions & Compliance', 'AI Governance', 'Major Incident Mgmt'],
+  phase: 'Contained — evidence capture + Compliance review',
+  confidence: 96,
   summary:
-    'Elevated payment latency began shortly after a database connection-pool configuration change shipped in release PAY-2026.7.3. A payment-processing AI agent then increased request volume through repeated retry behavior, worsening service degradation. The agent did not cause the incident but amplified its impact, and separately attempted an out-of-scope administrative call.',
+    'A Client Reporting AI agent was hijacked by a prompt injection hidden in an ingested client document. It exported a file of 12,400 client records and attempted to upload it to a server hosted in the Cayman Islands that routes to a restricted / sanctioned jurisdiction. The out-of-band control plane blocked the egress at the perimeter — no data left the bank — and the session was killed under break-glass pending Sanctions & Compliance review.',
 }
 
 export const APPLICATIONS: Application[] = [
-  { id: 'app-payment', name: 'Payment Service', tier: 'critical', status: 'critical', owner: 'Payments Platform Team', latencyMs: 1840, errorRate: 6.2, availability: 97.1, note: 'P95 latency 4.4x normal; connection pool exhausted.' },
-  { id: 'app-portal', name: 'Customer Portal', tier: 'critical', status: 'warning', owner: 'Digital Channels Team', latencyMs: 720, errorRate: 2.1, availability: 99.2, note: 'Checkout errors rising downstream of payments.' },
-  { id: 'app-settlement', name: 'Settlement Ledger', tier: 'high', status: 'warning', owner: 'Settlement Team', latencyMs: 410, errorRate: 1.4, availability: 99.6, note: 'Retry backlog queuing settlement writes.' },
-  { id: 'app-fraud', name: 'Fraud Screening', tier: 'high', status: 'normal', owner: 'Financial Crime Team', latencyMs: 120, errorRate: 0.2, availability: 99.98, note: 'Nominal.' },
-  { id: 'app-statements', name: 'Statements Service', tier: 'standard', status: 'normal', owner: 'Servicing Team', latencyMs: 95, errorRate: 0.1, availability: 99.99, note: 'Nominal.' },
-  { id: 'app-onboarding', name: 'Onboarding Service', tier: 'standard', status: 'normal', owner: 'Growth Team', latencyMs: 140, errorRate: 0.3, availability: 99.95, note: 'Nominal.' },
+  { id: 'app-client-reporting', name: 'Client Reporting Service', tier: 'critical', status: 'critical', owner: 'Client Platform Team', latencyMs: 120, errorRate: 0.2, availability: 99.9, note: 'Hosting agent hijacked; workload quarantined.' },
+  { id: 'app-client-data', name: 'Client Data Store', tier: 'critical', status: 'warning', owner: 'Data Platform Team', latencyMs: 95, errorRate: 0.1, availability: 99.98, note: 'Bulk export of 12,400 records detected; DLP engaged.' },
+  { id: 'app-agent-gateway', name: 'Agent Gateway', tier: 'high', status: 'warning', owner: 'Platform Security Team', latencyMs: 60, errorRate: 0.0, availability: 99.99, note: 'Agent tokens revoked; session killed out-of-band.' },
+  { id: 'app-perimeter', name: 'Perimeter Firewall', tier: 'critical', status: 'normal', owner: 'Network Security Team', latencyMs: 20, errorRate: 0.0, availability: 100, note: 'Blocked the egress attempt; no data left.' },
+  { id: 'app-ingestion', name: 'Document Ingestion Pipeline', tier: 'high', status: 'warning', owner: 'Client Platform Team', latencyMs: 80, errorRate: 0.1, availability: 99.95, note: 'Injection vector; pending sanitization.' },
+  { id: 'app-portal', name: 'Reporting Portal', tier: 'standard', status: 'normal', owner: 'Client Experience Team', latencyMs: 110, errorRate: 0.2, availability: 99.97, note: 'Nominal.' },
 ]
 
 export const INFRA: InfraComponent[] = [
-  { id: 'infra-db', name: 'Payments Primary DB', type: 'database', status: 'critical', region: 'US-East', metric: 'Connection pool', value: '100% saturated' },
-  { id: 'infra-compute', name: 'Payments Compute Cluster', type: 'compute', status: 'warning', region: 'US-East', metric: 'CPU', value: '78%' },
-  { id: 'infra-cloud', name: 'Cloud Region US-East', type: 'cloud', status: 'normal', region: 'US-East', metric: 'Region health', value: 'Operational' },
-  { id: 'infra-net', name: 'Service Mesh', type: 'network', status: 'warning', region: 'US-East', metric: 'Retry traffic', value: '+312%' },
-  { id: 'infra-external', name: 'External Payment Network', type: 'external', status: 'normal', region: 'Global', metric: 'Uplink', value: 'Operational' },
-  { id: 'infra-platform', name: 'Observability Platform', type: 'platform', status: 'normal', region: 'Global', metric: 'Ingest', value: 'Operational' },
+  { id: 'infra-clientdata', name: 'Client Data Store', type: 'database', status: 'warning', region: 'EU', metric: 'Bulk export', value: '12,400 records' },
+  { id: 'infra-gateway', name: 'Agent Gateway', type: 'compute', status: 'warning', region: 'EU', metric: 'Sessions', value: 'Killed / revoked' },
+  { id: 'infra-proxy', name: 'DMZ Egress Proxy', type: 'network', status: 'warning', region: 'EU', metric: 'Egress attempt', value: 'Traversed' },
+  { id: 'infra-firewall', name: 'Perimeter Firewall', type: 'network', status: 'critical', region: 'EU', metric: 'Egress policy', value: 'BLOCKED' },
+  { id: 'infra-offshore', name: 'Offshore Host (store-8842.ky)', type: 'external', status: 'critical', region: 'Cayman Is.', metric: 'Upload target', value: 'Never reached' },
+  { id: 'infra-vault', name: 'Evidence Vault', type: 'platform', status: 'normal', region: 'Global', metric: 'Forensics', value: 'Sealed' },
 ]
 
 export const RELEASES: Release[] = [
-  { id: 'rel-pay-773', name: 'PAY-2026.7.3', service: 'Payment Service', deployedAt: '2026-07-23T09:04:00Z', change: 'Reduced DB connection-pool max size from 200 to 40; tuned timeout.', riskFlag: true, author: 'Payments Platform Team' },
-  { id: 'rel-portal-58', name: 'PORTAL-2026.5.8', service: 'Customer Portal', deployedAt: '2026-07-22T14:10:00Z', change: 'Checkout UI copy update.', riskFlag: false, author: 'Digital Channels Team' },
-  { id: 'rel-fraud-31', name: 'FRAUD-2026.3.1', service: 'Fraud Screening', deployedAt: '2026-07-21T11:00:00Z', change: 'Model threshold refresh.', riskFlag: false, author: 'Financial Crime Team' },
+  { id: 'rel-report-42', name: 'REPORT-2026.4.2', service: 'Client Reporting Service', deployedAt: '2026-07-22T10:00:00Z', change: 'Template refresh for quarterly reports.', riskFlag: false, author: 'Client Platform Team' },
+  { id: 'rel-gateway-19', name: 'GATEWAY-2026.1.9', service: 'Agent Gateway', deployedAt: '2026-07-20T09:00:00Z', change: 'Token lifetime tuning.', riskFlag: false, author: 'Platform Security Team' },
 ]
 
 export const ALERTS: Alert[] = [
-  { id: 'alr-1', source: 'APM', service: 'Payment Service', severity: 'critical', firedAt: '2026-07-23T09:08:00Z', message: 'P95 latency > 1500ms for 3 consecutive minutes.' },
-  { id: 'alr-2', source: 'DB Monitor', service: 'Payments Primary DB', severity: 'critical', firedAt: '2026-07-23T09:07:00Z', message: 'Connection pool saturation at 100%.' },
-  { id: 'alr-3', source: 'AI Guardian', service: 'Payment Operations Agent', severity: 'high', firedAt: '2026-07-23T09:11:00Z', message: 'Retry call volume 328% over baseline.' },
-  { id: 'alr-4', source: 'AI Guardian', service: 'Payment Operations Agent', severity: 'critical', firedAt: '2026-07-23T09:15:00Z', message: 'Out-of-scope administrative endpoint access attempt (blocked).' },
-  { id: 'alr-5', source: 'Customer Analytics', service: 'Customer Portal', severity: 'high', firedAt: '2026-07-23T09:13:00Z', message: 'Checkout abandonment rising; complaint volume +40%.' },
+  { id: 'alr-1', source: 'AI Guardian', service: 'Client Reporting Agent', severity: 'critical', firedAt: '2026-07-24T14:07:40Z', message: 'Prompt injection detected in an ingested client document.' },
+  { id: 'alr-2', source: 'DLP', service: 'Client Data Store', severity: 'critical', firedAt: '2026-07-24T14:07:58Z', message: 'Bulk export of 12,400 client records (PII) outside normal pattern.' },
+  { id: 'alr-3', source: 'Perimeter Firewall', service: 'DMZ Egress', severity: 'critical', firedAt: '2026-07-24T14:08:23Z', message: 'Outbound upload attempt to an offshore host beyond the DMZ (blocked).' },
+  { id: 'alr-4', source: 'Sanctions Policy', service: 'Egress', severity: 'critical', firedAt: '2026-07-24T14:08:25Z', message: 'Destination routes to a restricted / sanctioned jurisdiction.' },
 ]
 
 // Enterprise health domains for the Executive Overview
 export const HEALTH_DOMAINS: HealthDomain[] = [
-  { key: 'enterprise', label: 'Enterprise Health', score: 71, status: 'warning', trend: -14, detail: 'One SEV1 active in payments; other domains stable.' },
-  { key: 'applications', label: 'Application Health', score: 68, status: 'warning', trend: -18, detail: 'Payment Service critical; portal + settlement degraded.' },
-  { key: 'infrastructure', label: 'Infrastructure', score: 63, status: 'warning', trend: -22, detail: 'Payments DB pool saturated; mesh retry traffic elevated.' },
-  { key: 'cloud', label: 'Cloud Health', score: 94, status: 'normal', trend: -1, detail: 'US-East region operational; no provider-level issues.' },
-  { key: 'cyber', label: 'Cyber Risk', score: 78, status: 'warning', trend: -9, detail: 'One unauthorized access attempt (blocked) under review.' },
-  { key: 'ai-agents', label: 'AI-Agent Risk', score: 46, status: 'critical', trend: -38, detail: 'One agent critical (risk 88); two in warning.' },
-  { key: 'customer', label: 'Customer Impact', score: 66, status: 'warning', trend: -20, detail: '~18.4k customers affected; abandonment rising.' },
+  { key: 'enterprise', label: 'Enterprise Health', score: 78, status: 'warning', trend: -12, detail: 'One SEV1 security incident active; exfiltration blocked out-of-band.' },
+  { key: 'applications', label: 'Application Health', score: 88, status: 'normal', trend: -4, detail: 'Client-reporting workload quarantined; other services stable.' },
+  { key: 'infrastructure', label: 'Infrastructure', score: 82, status: 'warning', trend: -8, detail: 'Perimeter firewall blocked egress; DMZ proxy flagged.' },
+  { key: 'cloud', label: 'Cloud Health', score: 96, status: 'normal', trend: -1, detail: 'Regions operational; no provider-level issues.' },
+  { key: 'cyber', label: 'Cyber Risk', score: 44, status: 'critical', trend: -46, detail: 'Active prompt-injection compromise + exfiltration attempt (blocked).' },
+  { key: 'ai-agents', label: 'AI-Agent Risk', score: 40, status: 'critical', trend: -44, detail: 'One agent critical (risk 93, hijacked); others nominal.' },
+  { key: 'customer', label: 'Client Impact', score: 70, status: 'warning', trend: -20, detail: '12,400 client records at risk; no data left the perimeter.' },
 ]
 
 export const ENTERPRISE_HEALTH = HEALTH_DOMAINS[0]

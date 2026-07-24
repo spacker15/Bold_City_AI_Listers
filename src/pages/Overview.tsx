@@ -10,7 +10,7 @@ import { REPORTS, REPORT_TRIGGERS } from '../data/reports'
 import { FileText } from 'lucide-react'
 import { getScenario } from '../data/scenarios'
 import { HEALTH_DOMAINS, INCIDENT, APPLICATIONS } from '../data/incident'
-import { fleetSummary, getAgent, PAYMENT_AGENT_ID } from '../data/agents'
+import { fleetSummary, getAgent, PRIMARY_AGENT_ID } from '../data/agents'
 import { RECOMMENDATIONS } from '../data/recommendations'
 import { statusColor } from '../lib/format'
 import { useApp } from '../store/AppState'
@@ -22,7 +22,7 @@ const ICONS: Record<string, typeof Activity> = {
 
 export default function Overview() {
   const fleet = fleetSummary()
-  const topAgent = getAgent(PAYMENT_AGENT_ID)!
+  const topAgent = getAgent(PRIMARY_AGENT_ID)!
   const enterprise = HEALTH_DOMAINS[0]
   const domains = HEALTH_DOMAINS.slice(1)
   const { step, scenario } = useApp()
@@ -55,8 +55,8 @@ export default function Overview() {
         </Card>
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-          <QuickStat label="Active Incidents" value="1" sub="SEV1 in payments" tone="critical" />
-          <QuickStat label="Critical Applications" value={String(APPLICATIONS.filter((a) => a.status === 'critical').length)} sub="Payment Service" tone="critical" />
+          <QuickStat label="Active Incidents" value="1" sub="SEV1 · data exfiltration" tone="critical" />
+          <QuickStat label="Critical Applications" value={String(APPLICATIONS.filter((a) => a.status === 'critical').length)} sub="Client Reporting Service" tone="critical" />
           <QuickStat label="Active AI Agents" value={String(fleet.total)} sub="under Guardian" tone="normal" />
           <QuickStat label="Agents Normal" value={String(fleet.normal)} tone="normal" />
           <QuickStat label="Agents Warning" value={String(fleet.warning)} tone="warning" />

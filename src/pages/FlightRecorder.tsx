@@ -41,7 +41,7 @@ export default function FlightRecorder() {
       <SectionHeading
         eyebrow="AI Guardian · Audit"
         title="AI Flight Recorder"
-        description="A replayable, tamper-evident audit trail of the Payment Operations Agent — watch it progress from a normal task to risky behavior. Observable actions and concise decision summaries only."
+        description="A replayable, tamper-evident audit trail of the Client Reporting Agent — watch it progress from a normal task to a blocked exfiltration attempt. Observable actions and concise decision summaries only."
         right={
           <div className="flex items-center gap-1.5">
             <button onClick={() => setPlaying((p) => !p)} className="btn-primary">

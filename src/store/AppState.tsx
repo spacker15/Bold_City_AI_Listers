@@ -4,22 +4,22 @@ import { DEFAULT_VENDOR, TICKET_CREATE_STEP } from '../data/ticketing'
 import type { TicketVendor } from '../data/ticketing'
 
 export const DEMO_STEPS: { step: number; label: string; detail: string }[] = [
-  { step: 1, label: 'Release deployed', detail: 'PAY-2026.7.3 ships a DB connection-pool change.' },
-  { step: 2, label: 'Latency alert appears', detail: 'Payment Service P95 latency breaches threshold.' },
-  { step: 3, label: 'AI-agent retry spike detected', detail: 'Payment agent retries surge 328% over baseline.' },
-  { step: 4, label: 'Unauthorized access attempt detected', detail: 'Agent probes an out-of-scope admin endpoint (blocked).' },
-  { step: 5, label: 'Incident severity increases', detail: 'INC-4021 declared SEV1; teams engaged.' },
-  { step: 6, label: 'Root-cause hypothesis generated', detail: 'Config change identified as primary cause (87%).' },
-  { step: 7, label: 'Rollback recommended', detail: 'Sentinel recommends rolling back the release.' },
-  { step: 8, label: 'Agent pause recommended', detail: 'Guardian recommends pausing the payment agent.' },
-  { step: 9, label: 'Human approval requested', detail: 'Responders approve rollback + agent pause.' },
-  { step: 10, label: 'Recovery confirmed', detail: 'Rollback applied, agent paused, latency recovering.' },
+  { step: 1, label: 'Client document ingested', detail: 'The Client Reporting Agent ingests a client document.' },
+  { step: 2, label: 'Prompt injection detected', detail: 'A hidden instruction hijacks the agent’s goal.' },
+  { step: 3, label: 'Sensitive file staged', detail: 'The agent exports 12,400 client records.' },
+  { step: 4, label: 'Unapproved upload tool invoked', detail: 'An external file-upload client (not in scope) is called.' },
+  { step: 5, label: 'Egress attempt to offshore host', detail: 'Targets a Cayman Islands server; INC-4102 declared SEV1.' },
+  { step: 6, label: 'Restricted destination detected', detail: 'Offshore host routes to a sanctioned jurisdiction.' },
+  { step: 7, label: 'Egress blocked out-of-band', detail: 'Perimeter firewall denies the upload — no data leaves.' },
+  { step: 8, label: 'Business risk calculated', detail: 'Sanctions + data-sovereignty exposure; residual Critical.' },
+  { step: 9, label: 'Break-glass kill + approval', detail: 'Session killed, tokens revoked; Compliance notified.' },
+  { step: 10, label: 'Recovery & reports completed', detail: 'Workload quarantined, agent reinstated egress-deny; reports ready.' },
 ]
 
 export const MAX_STEP = DEMO_STEPS.length // 10
 
 export type Decision = 'pending' | 'approved' | 'rejected' | 'info-requested'
-export type ScenarioId = 'payment' | 'rogue-dmz'
+export type ScenarioId = 'exfil' | 'rogue-dmz'
 
 interface AppStateValue {
   step: number
@@ -74,9 +74,9 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [scenario, setScenarioRaw] = useState<ScenarioId>(() => {
     try {
       const s = window.localStorage.getItem('sentinel.scenario')
-      return s === 'rogue-dmz' || s === 'payment' ? s : 'payment'
+      return s === 'rogue-dmz' || s === 'exfil' ? s : 'exfil'
     } catch {
-      return 'payment'
+      return 'exfil'
     }
   })
   const [ticketVendor, setTicketVendorRaw] = useState<TicketVendor>(DEFAULT_VENDOR)
@@ -140,7 +140,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 
   const createTicket = useCallback(() => {
     setTicketCreated((c) => {
-      if (!c) addAudit('Ticket opened in the active ITSM connector for INC-4021.')
+      if (!c) addAudit('Ticket opened in the active ITSM connector for INC-4102.')
       return true
     })
   }, [addAudit])
@@ -183,7 +183,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         } catch {
           /* localStorage may be unavailable (e.g. sandboxed iframe) — ignore */
         }
-        const label = s === 'rogue-dmz' ? 'Rogue Agent → DMZ Egress' : 'Payment Service Latency — AI Amplifier'
+        const label = s === 'rogue-dmz' ? 'Rogue Agent → DMZ Egress' : 'Client Data Exfiltration — Sanctioned Destination'
         setAuditLog([{ time: clock(), entry: `Scenario switched to: ${label}.` }])
         return s
       })

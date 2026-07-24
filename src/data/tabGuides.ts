@@ -21,17 +21,17 @@ export const TAB_GUIDES: Record<string, TabGuide> = {
   '/incident': {
     title: 'Active Incident',
     learn: 'The full record of the active major incident — severity, timing, affected services, an AI-written summary, and the teams engaged.',
-    present: 'Here’s the SEV1: elevated payment latency, ~18,400 customers affected, with an AI summary of what happened.',
+    present: 'Here’s the SEV1: a client-data exfiltration attempt, 12,400 records staged, blocked at the perimeter — with an AI summary of what happened.',
   },
   '/timeline': {
     title: 'Unified Timeline',
-    learn: 'Every signal — releases, infrastructure, cyber, AI-agent, and business impact — correlated on one timeline and color-coded by its relationship to the incident (cause / contributing / correlated / response).',
-    present: 'One timeline unifies it all — the release, the latency, then the agent’s retry storm. Cause vs. amplifier, clearly separated.',
+    learn: 'Every signal — ingestion, AI-agent, cyber, egress, and business impact — correlated on one timeline and color-coded by its relationship to the incident (cause / contributing / correlated / response).',
+    present: 'One timeline unifies it all — the injected document, the goal hijack, then the blocked upload. Cause vs. contributing factor, clearly separated.',
   },
   '/root-cause': {
     title: 'Root Cause & Correlation',
     learn: 'The probable primary cause with a confidence score, contributing factors, supporting evidence, alternative hypotheses, and the transparent rules used to reach the conclusion.',
-    present: 'Primary cause: the database config in the release — 87% confidence. The agent amplified the impact; it didn’t cause it.',
+    present: 'Primary cause: a prompt injection in the ingested document — 96% confidence. The agent was hijacked; over-broad egress permissions let it try.',
   },
   '/dependencies': {
     title: 'Dependency Graph',
@@ -41,12 +41,12 @@ export const TAB_GUIDES: Record<string, TabGuide> = {
   '/agents': {
     title: 'AI Agent Fleet',
     learn: 'The register of every enterprise AI agent — risk, activity vs. baseline, policy, and drift — plus a risk heatmap so the riskiest agents stand out. Click any agent to drill in.',
-    present: 'We monitor the whole fleet. The heatmap makes the rogue and payment agents jump out instantly.',
+    present: 'We monitor the whole fleet. The heatmap makes the hijacked client-reporting agent jump out instantly.',
   },
   '/agents/:id': {
     title: 'AI Agent Detail',
     learn: 'A deep profile of one agent — identity, approved tools and data, baseline vs. current behavior, a transparent risk breakdown, its AI System Risk Profile, tool calls, prompts, outputs, and violations.',
-    present: 'This agent normally does under 40 calls in five minutes and touches only payment APIs — it did 428 and reached for a restricted admin endpoint.',
+    present: 'This agent normally stays internal with zero external egress — it exported 12,400 client records and tried to upload them to an offshore host.',
   },
   '/trust': {
     title: 'Top 10 Trust Indicators',

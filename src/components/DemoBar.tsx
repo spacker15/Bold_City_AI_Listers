@@ -23,7 +23,7 @@ export function DemoBar() {
         title="Select demo scenario"
         className="rounded-lg border border-navy-700 bg-navy-800 px-2.5 py-2 text-xs font-semibold text-slate-200 focus:outline-none focus:ring-1 focus:ring-accent"
       >
-        <option value="payment">Scenario A · Payment Amplifier</option>
+        <option value="exfil">Scenario A · Sanctioned Exfiltration</option>
         <option value="rogue-dmz">Scenario B · Rogue / DMZ Egress</option>
       </select>
       <button onClick={runDemo} className="btn-primary shadow-glow">

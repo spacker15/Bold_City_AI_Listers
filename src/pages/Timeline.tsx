@@ -102,7 +102,7 @@ export default function Timeline() {
 
       <div className="flex items-center gap-2 text-xs text-slate-500">
         <GitBranch className="h-3.5 w-3.5" />
-        Correlation distinguishes primary cause (release/config), contributing amplifier (AI agent), and correlated signals (customer impact).
+        Correlation distinguishes primary cause (the prompt injection), contributing factors (goal hijack, egress permissions), and correlated signals.
       </div>
     </div>
   )

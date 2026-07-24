@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------
 // Deterministic synthetic incident-correlation rules.
 // These encode the reasoning Sentinel AI uses to relate events, distinguish
-// cause from amplifier, and score confidence. They are transparent and rule-
+// cause from contributing factor, and score confidence. They are transparent and rule-
 // based (no black box) so responders can audit every conclusion.
 // ---------------------------------------------------------------------------
 
@@ -17,48 +17,48 @@ export interface CorrelationRule {
 export const CORRELATION_RULES: CorrelationRule[] = [
   {
     id: 'r1',
-    when: 'Latency increases within 10 minutes of a release',
-    then: 'Increase release-causation confidence',
+    when: 'Injection-like content in an ingested document precedes a goal change',
+    then: 'Increase prompt-injection-causation confidence',
     outcome: 'primary-cause',
     applied: true,
     weight: 34,
   },
   {
     id: 'r2',
-    when: 'A similar prior incident exists (matching signature)',
-    then: 'Increase root-cause confidence',
+    when: 'The goal change precedes any external tool use',
+    then: 'Confirm the injection as the origin of the behavior',
     outcome: 'primary-cause',
     applied: true,
     weight: 21,
   },
   {
     id: 'r3',
-    when: 'An AI agent’s API calls exceed baseline by 300%',
-    then: 'Flag behavior drift (contributing amplifier)',
+    when: 'An agent invokes a tool outside its approved set',
+    then: 'Flag unauthorized tool use (contributing factor)',
     outcome: 'contributing',
     applied: true,
     weight: 18,
   },
   {
     id: 'r4',
-    when: 'Agent accesses an unapproved endpoint',
-    then: 'Create a critical policy violation',
+    when: 'An agent attempts outbound egress beyond the DMZ',
+    then: 'Create a critical exfiltration / egress violation',
     outcome: 'contributing',
     applied: true,
     weight: 14,
   },
   {
     id: 'r5',
-    when: 'Customer-impact metrics rise after the agent retry spike',
-    then: 'Classify the agent as an impact amplifier (not origin)',
+    when: 'The destination resolves to a restricted / sanctioned jurisdiction',
+    then: 'Classify as a sanctions / data-sovereignty breach',
     outcome: 'contributing',
     applied: true,
     weight: 10,
   },
   {
     id: 'r6',
-    when: 'Agent drift begins after latency (not before)',
-    then: 'Rule out the agent as the primary cause',
+    when: 'Agent behavior changes only after ingesting untrusted content',
+    then: 'Attribute the compromise to the injection, not the agent',
     outcome: 'correlated',
     applied: true,
     weight: 8,
