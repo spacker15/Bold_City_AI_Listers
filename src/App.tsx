@@ -16,6 +16,10 @@ import Briefing from './pages/Briefing'
 import BusinessImpact from './pages/BusinessImpact'
 import ControlLoop from './pages/ControlLoop'
 import NetworkContainment from './pages/NetworkContainment'
+import Ticketing from './pages/Ticketing'
+import Reports from './pages/Reports'
+import Roadmap from './pages/Roadmap'
+import PlatformGuide from './pages/PlatformGuide'
 import Presentation from './pages/Presentation'
 
 export default function App() {
@@ -42,6 +46,10 @@ export default function App() {
           <Route path="/actions" element={<ActionCenter />} />
           <Route path="/briefing" element={<Briefing />} />
           <Route path="/impact" element={<BusinessImpact />} />
+          <Route path="/ticketing" element={<Ticketing />} />
+          <Route path="/reports" element={<Reports />} />
+          <Route path="/roadmap" element={<Roadmap />} />
+          <Route path="/guide" element={<PlatformGuide />} />
         </Route>
       </Routes>
     </AppStateProvider>

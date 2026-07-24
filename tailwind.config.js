@@ -4,6 +4,11 @@ export default {
   safelist: [
     'bg-accent',
     'bg-accent-soft',
+    'bg-gold',
+    'bg-gold-soft',
+    'text-gold',
+    'text-gold-soft',
+    'ring-gold',
     'bg-status-normal',
     'bg-status-warning',
     'bg-status-high',
@@ -36,6 +41,11 @@ export default {
         accent: {
           DEFAULT: '#3b82f6',
           soft: '#60a5fa',
+        },
+        gold: {
+          DEFAULT: '#d4a537',
+          soft: '#e8c56b',
+          deep: '#a67c1f',
         },
       },
       fontFamily: {

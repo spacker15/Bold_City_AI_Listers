@@ -2,9 +2,9 @@ import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   ShieldHalf, ChevronLeft, ChevronRight, X, Maximize2, Minimize2,
-  AlertTriangle, Bot, GitBranch, Crosshair, CheckSquare, UserCheck, Activity, TrendingUp, ShieldCheck, Zap,
+  AlertTriangle, Bot, Crosshair, UserCheck, TrendingUp, ShieldCheck, Zap, Ticket, FileText, Map,
 } from 'lucide-react'
-import { PROJECT_TITLE, PROJECT_TAGLINE, TEAM_NAME, TEAM_LOGO_SRC, ANNIVERSARY_FULL, SHOW_ANNIVERSARY } from '../data/branding'
+import { PROJECT_TITLE, PROJECT_TAGLINE, TEAM_NAME, TEAM_LOGO_SRC, ANNIVERSARY_FULL, ANNIVERSARY_PROTOTYPE, SHOW_ANNIVERSARY } from '../data/branding'
 
 interface Slide {
   n: string
@@ -15,108 +15,107 @@ interface Slide {
   stat?: { value: string; label: string }
   note?: string
   closing?: boolean
+  opening?: boolean
 }
 
 const SLIDES: Slide[] = [
   {
-    n: '01', title: 'The Problem', icon: Zap, accent: 'text-accent-soft',
+    n: '01', title: 'Sentinel AI', icon: ShieldHalf, accent: 'text-accent-soft', opening: true,
+    points: [
+      'Bold City AI-Listers presents Sentinel AI, an enterprise AI runtime security and operational resilience prototype created for the 10th Anniversary Global Hackathon.',
+    ],
+  },
+  {
+    n: '02', title: 'The Problem', icon: Zap, accent: 'text-accent-soft',
     points: [
       'Enterprises now run technology environments AND fleets of autonomous AI agents.',
-      'When something breaks, teams must answer four questions at once: what happened, why, what did the AI do, and what next?',
+      'When an agent behaves unexpectedly, leaders must answer at once: what does it mean for the business, and what should happen next?',
       'Today that lives across a dozen tools and takes ~45 minutes just to triage.',
     ],
     stat: { value: '45 min', label: 'to triage a major incident today' },
   },
   {
-    n: '02', title: 'Incident Detection', icon: AlertTriangle, accent: 'text-status-critical',
+    n: '03', title: 'The Payment Incident', icon: AlertTriangle, accent: 'text-status-critical',
     points: [
-      'A payment service begins experiencing elevated latency.',
+      'A payment service begins experiencing elevated latency and rising failed transactions.',
       'Minutes earlier, release PAY-2026.7.3 changed a database connection-pool setting.',
-      'Sentinel correlates release → DB saturation → latency alert automatically.',
+      'Sentinel correlates release → DB saturation → latency alert automatically — the release is the primary cause.',
     ],
     stat: { value: 'SEV1', label: 'Payment Service Latency · US-East' },
   },
   {
-    n: '03', title: 'AI-Agent Detection', icon: Bot, accent: 'text-status-high',
+    n: '04', title: 'Rogue-Agent Behavior', icon: Bot, accent: 'text-status-high',
     points: [
-      'A payment-processing AI agent starts retrying failed calls.',
-      'It makes 428 calls in five minutes — 328% over its baseline.',
-      'It then attempts an out-of-scope administrative endpoint — blocked in under a second.',
+      'The Payment Operations AI agent starts retrying failed calls — 428 calls in five minutes, 328% over its < 40 baseline.',
+      'It amplifies the degradation, then attempts an out-of-scope administrative endpoint — blocked in under a second.',
+      'Sentinel separates cause from amplifier: the agent did not start the incident, but it made it worse — and the admin probe is a separate policy violation.',
     ],
     stat: { value: '428 calls', label: 'in 5 min · baseline is < 40' },
   },
   {
-    n: '04', title: 'Correlation', icon: GitBranch, accent: 'text-status-warning',
+    n: '05', title: 'Business Impact', icon: TrendingUp, accent: 'text-status-warning',
     points: [
-      'One timeline unifies application, infrastructure, cyber, AI-agent, and business signals.',
-      'Deterministic rules separate primary cause from contributing amplifier from correlated event.',
-      'The agent’s drift began AFTER the latency — so it amplified, but did not cause, the incident.',
+      '428 API calls is not the story. The story is what it means to the business.',
+      'Potential payment delays, more failed transactions, ~18,400 customers affected, rising complaints, operational remediation, and possible regulatory reporting.',
+      'Financial, client, operational, regulatory, and reputational exposure — on a critical business service.',
     ],
-    stat: { value: '6 rules', label: 'transparent correlation logic' },
+    stat: { value: '~18,400', label: 'customers affected · critical service' },
   },
   {
-    n: '05', title: 'Root Cause', icon: Crosshair, accent: 'text-status-critical',
+    n: '06', title: 'Business-Aware Risk Score', icon: ShieldCheck, accent: 'text-status-critical',
     points: [
-      'Primary cause: the database connection-pool configuration in the latest release.',
-      'Contributing factor: the agent’s 428-call retry storm.',
-      'Backed by evidence, prior-incident match, and a confidence score.',
+      'Inherent risk + runtime threat + business exposure, reduced by control effectiveness → residual enterprise risk.',
+      'Confirmed critical runtime behavior on a critical business service cannot fall below High just because controls exist.',
+      'Every score shows its components, evidence, confidence, business consequence, and recommended action.',
     ],
-    stat: { value: '87%', label: 'root-cause confidence' },
-  },
-  {
-    n: '06', title: 'Closed-Loop Response — Out-of-Band', icon: CheckSquare, accent: 'text-accent-soft',
-    points: [
-      'An out-of-band control plane executes: Detect → Decide → Revoke → Kill → Contain → Investigate → Recover.',
-      'It enforces via the identity provider, agent gateway, and network policy — never relying on the agent’s own runtime to stop itself.',
-      'Second scenario: a prompt-injected agent tries to exfiltrate data past the DMZ — the egress is blocked at the perimeter, out-of-band.',
-    ],
-    stat: { value: '7 stages', label: 'Detect → … → Recover, near-real-time' },
-  },
-  {
-    n: '07', title: 'Human-on-the-Loop', icon: UserCheck, accent: 'text-status-normal',
-    points: [
-      'Reversible, low-blast-radius stages (Revoke, Contain) run automatically in near-real-time.',
-      'High-impact stages (Kill, Recover) are human-gated — or auto-fire under break-glass above the critical residual-risk threshold, with a human able to abort.',
-      'Every decision is recorded to an immutable audit trail. Sentinel advises and contains; people decide the irreversible.',
-    ],
-    stat: { value: 'Break-glass', label: 'auto-contain above critical residual risk' },
-  },
-  {
-    n: '08', title: 'Recovery & Re-arm', icon: Activity, accent: 'text-status-normal',
-    points: [
-      'Rollback restores service; the agent is reinstated under tightened, restricted scope.',
-      'The loop is closed — it keeps monitoring and re-arms if residual risk rises again.',
-      'The incident is contained — with a full, auditable record of how.',
-    ],
-    stat: { value: '8 min', label: 'AI-assisted investigation time' },
-  },
-  {
-    n: '09', title: 'Business Value', icon: TrendingUp, accent: 'text-accent-soft',
-    points: [
-      '82% faster initial triage; ~25% projected MTTR improvement.',
-      '60% less manual status-reporting effort.',
-      '100% of AI-agent actions auditable for governance and regulators.',
-    ],
-    stat: { value: '82%', label: 'reduction in triage time (illustrative)' },
-  },
-  {
-    n: '10', title: 'Responsible AI & Risk Alignment', icon: ShieldCheck, accent: 'text-status-normal',
-    points: [
-      'Human oversight, explainability, auditability, and data minimization by design.',
-      'Aligned with established AI system risk-scoring practices — evaluating inherent system risk, observed runtime behavior, likelihood, business impact, control effectiveness, and residual risk.',
-      'It extends conventional risk scoring into continuous runtime security: risk is recalculated as the AI agent interacts with data, tools, APIs, users, and business services.',
-      'Sentinel AI gives enterprises one place to understand what happened, why it happened, what the AI did, and what should happen next.',
-    ],
-    stat: { value: 'Residual', label: 'risk recalculated continuously at runtime' },
+    stat: { value: '63 · High', label: 'residual enterprise risk (illustrative)' },
     note: 'Aligned with AI system risk-scoring principles. Prototype thresholds and weightings are illustrative and require calibration to enterprise risk appetite and governance standards before production use. No certification, regulatory approval, or third-party methodology is claimed.',
+  },
+  {
+    n: '07', title: 'Response & Human Approval', icon: UserCheck, accent: 'text-status-normal',
+    points: [
+      'An out-of-band control plane runs Detect → Correlate → Assess → Decide → Contain → Recover — enforcing via identity, gateway, and network policy, never the agent’s own runtime.',
+      'Reversible actions (rate-limit, revoke scope) run automatically; high-impact actions (pause agent, roll back release) are human-gated.',
+      'Responders approve the rollback and agent pause; every decision is written to an immutable audit trail.',
+    ],
+    stat: { value: 'Human-gated', label: 'irreversible actions require approval' },
+  },
+  {
+    n: '08', title: 'Ticket Creation', icon: Ticket, accent: 'text-accent-soft',
+    points: [
+      'Sentinel opens a ticket in the enterprise system of record the moment the incident is declared.',
+      'Timeline, root cause, evidence, recommendations, approvals, and report links are attached automatically — then it closes on recovery.',
+      'One vendor-agnostic connector: ServiceNow, Jira, or PagerDuty, without rebuilding the workflow.',
+    ],
+    stat: { value: 'INC-4021', label: 'auto-opened in the ITSM connector' },
+  },
+  {
+    n: '09', title: 'Automated Reporting', icon: FileText, accent: 'text-accent-soft',
+    points: [
+      'One evidence set generates six audience-specific reports: Technical, Executive, Board, Regulator-ready draft, Client, and Lessons Learned.',
+      'Sensitive reports require human approval before release; export to PDF, HTML, Markdown, or JSON.',
+      'Reports are triggered by the incident lifecycle and linked back to the ticket.',
+    ],
+    stat: { value: '6 reports', label: 'one evidence set · audience-specific' },
+  },
+  {
+    n: '10', title: 'Roadmap & Close', icon: Map, accent: 'text-status-normal',
+    points: [
+      'Prototype today: incident intelligence, runtime security, business impact, risk scoring, response, reports, ticketing.',
+      'Next: live connectors & SIEM/SOAR, AI governance & inventory, predictive runtime intelligence, enterprise resilience.',
+      'Sentinel AI translates technical AI-agent behavior into business meaning — and helps leaders decide what should happen next.',
+    ],
+    stat: { value: '5 phases', label: 'prototype → enterprise resilience' },
   },
   {
     n: '★', title: 'Thank You', icon: ShieldCheck, accent: 'text-accent-soft', closing: true,
     points: [
-      'Sentinel AI gives enterprises one place to understand what happened, why it happened, what the AI did, and what should happen next.',
+      'Sentinel AI does not just identify unsafe AI behavior. It explains what that behavior means to the business and helps technical leaders decide what should happen next.',
     ],
   },
 ]
+
+const NUM_SLIDES = SLIDES.filter((s) => !s.closing).length
 
 export default function Presentation() {
   const [i, setI] = useState(0)
@@ -182,7 +181,7 @@ export default function Presentation() {
 
       {/* slide */}
       <div className="relative flex flex-1 items-center justify-center px-6">
-        {slide.closing ? (
+        {slide.closing || slide.opening ? (
           <div key={slide.n} className="mx-auto flex max-w-3xl flex-col items-center text-center">
             {TEAM_LOGO_SRC && (
               <div className="rounded-2xl bg-white/95 p-4 shadow-glow ring-1 ring-inset ring-navy-600">
@@ -191,18 +190,23 @@ export default function Presentation() {
             )}
             <h1 className="mt-8 text-4xl font-bold tracking-tight text-white sm:text-5xl">{PROJECT_TITLE}</h1>
             <p className="mt-2 text-sm text-slate-400">{PROJECT_TAGLINE}</p>
+            {slide.opening && (
+              <p className="mt-4 text-xs font-semibold uppercase tracking-widest text-gold-soft">
+                Enterprise AI Runtime Security &amp; Operational Resilience
+              </p>
+            )}
             <p className="mt-7 max-w-2xl text-lg leading-relaxed text-slate-200">{slide.points[0]}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-2 text-xs">
               <span className="rounded-md bg-accent/15 px-3 py-1.5 font-semibold text-accent-soft ring-1 ring-inset ring-accent/30">Team {TEAM_NAME}</span>
               {SHOW_ANNIVERSARY && (
-                <span className="rounded-md bg-navy-800 px-3 py-1.5 font-semibold text-slate-300 ring-1 ring-inset ring-navy-700">{ANNIVERSARY_FULL}</span>
+                <span className="rounded-md bg-gold/15 px-3 py-1.5 font-semibold text-gold-soft ring-1 ring-inset ring-gold/30">{ANNIVERSARY_PROTOTYPE}</span>
               )}
             </div>
           </div>
         ) : (
           <div key={slide.n} className="mx-auto max-w-4xl">
             <div className="flex items-center gap-3">
-              <span className="font-mono text-sm text-slate-500">{slide.n} / 10</span>
+              <span className="font-mono text-sm text-slate-500">{slide.n} / {NUM_SLIDES}</span>
               <span className={`flex h-11 w-11 items-center justify-center rounded-xl bg-navy-800 ring-1 ring-inset ring-navy-700 ${slide.accent}`}>
                 <Icon className="h-5 w-5" />
               </span>

@@ -1,12 +1,18 @@
 # Sentinel AI
 
-### Enterprise AI Operations and Governance Platform
+### Enterprise AI Runtime Security & Operational Resilience Platform
 
-> **Observing every decision. Protecting every action.**
+> **Detect. Correlate. Govern. Respond. Report. Recover.**
 
-Sentinel AI gives a global financial institution **one place to understand what happened, why it happened, what the AI did, and what should happen next** — combining an **AI Incident Commander** with an **AI Guardian** for the fleet of autonomous AI agents operating inside the enterprise.
+Sentinel AI continuously monitors enterprise AI agents, **correlates their behavior with business services and technology incidents, calculates business-aware AI risk, orchestrates governed response actions, integrates with enterprise ticketing, and generates audience-specific reports.**
 
-> ⚠️ **Prototype notice.** This is a hackathon prototype. **All data is synthetic.** No real companies, people, internal systems, or confidential information are represented. All business-value figures are **illustrative prototype estimates**, not measured production results.
+**Core product question:**
+
+> If an AI agent behaves unexpectedly, what does it mean for the business, and what should happen next?
+
+Sentinel AI does not stop at "428 API calls." It translates technical AI-agent behavior into **financial exposure, client impact, operational disruption, regulatory exposure, reputational risk, and a recommended response.**
+
+> ⚠️ **Prototype notice.** This is a hackathon prototype optimized for a short technical-executive demonstration. **All data is synthetic.** No real companies, people, internal systems, or confidential information are represented. All business-value figures are **illustrative prototype estimates**, not measured production results.
 
 ### Hackathon submission
 
@@ -14,11 +20,12 @@ Sentinel AI gives a global financial institution **one place to understand what 
 |-------|-------|
 | **Project title** | Sentinel AI |
 | **Team** | Bold City AI-Listers |
-| **Occasion** | 🎉 10th Anniversary Hackathon |
+| **Occasion** | 🎉 10th Anniversary Global Hackathon |
+| **Label** | 10th Anniversary Prototype |
 | **Target platform** | Cloud or on-premises (deployment-agnostic; cloud-native by default, on-prem option) |
-| **Headline capability** | Closed-Loop AI Security Control Architecture — out-of-band, human-on-the-loop |
+| **Headline capability** | Business-aware AI runtime security — closed-loop, out-of-band, human-on-the-loop |
 
-> _Team name + logo are wired in `src/data/branding.ts` (logo embedded as a data URI in `src/data/teamLogo.ts`), shown in the sidebar and presentation._
+> _Team name + logo are wired in `src/data/branding.ts` (logo embedded as a data URI in `src/data/teamLogo.ts`), shown throughout the app and presentation._
 
 ---
 
@@ -34,12 +41,15 @@ Sentinel AI gives a global financial institution **one place to understand what 
 8. [Demo Scenario](#demo-scenario)
 9. [The Top 10 Trust Indicators](#the-top-10-trust-indicators)
 10. [Alignment with AI System Risk Scoring](#alignment-with-ai-system-risk-scoring)
-11. [Closed-Loop AI Security Control](#closed-loop-ai-security-control)
-12. [Responsible AI Controls](#responsible-ai-controls)
-13. [Business Impact](#business-impact)
-14. [Limitations](#limitations)
-15. [Production Roadmap](#production-roadmap)
-16. [Additional Docs](#additional-docs)
+11. [Business Impact Engine](#business-impact-engine)
+12. [Closed-Loop AI Security Control (Response Model)](#closed-loop-ai-security-control-response-model)
+13. [Ticketing Integration](#ticketing-integration)
+14. [Automated Reporting](#automated-reporting)
+15. [Responsible AI Controls](#responsible-ai-controls)
+16. [Business Value](#business-value)
+17. [Limitations](#limitations)
+18. [Roadmap](#roadmap)
+19. [Additional Docs](#additional-docs)
 
 ---
 
@@ -87,12 +97,16 @@ Crucially, **nothing high-impact is automated**: every recommendation shows its 
 | 10 | **Policy & Detection Center** | Ten runtime detection classes with severity, evidence, confidence, and recommended response |
 | — | **Closed-Loop Control** | Out-of-band 7-stage response lifecycle (Detect→…→Recover) with a Kill-Switch / Enforcement console and human-on-the-loop approvals |
 | — | **Network & DMZ Containment** | Egress-path map showing the rogue agent blocked out-of-band at the perimeter firewall |
-| 11 | **Action Center** | Human-in-the-loop approvals (Approve / Reject / Request info) with a secure audit trail |
-| 12 | **Executive Briefing** | One-click Executive / Technical / Regulatory summaries, grounded in the evidence set |
-| — | **Business Impact** | Illustrative value metrics and the ten Responsible-AI controls |
-| — | **Presentation Mode** | Full-screen, 10-step guided flow for hackathon judging |
+| 11 | **Response Center** | Human-in-the-loop approvals (Approve / Reject / Request info) with a secure audit trail |
+| 12 | **Business Impact** | Financial, client, operational, regulatory, reputational & cyber risk; blast radius; max plausible loss |
+| 13 | **Ticketing** | Vendor-agnostic connector (ServiceNow / Jira / PagerDuty); auto-open, lifecycle sync, evidence + report links |
+| 14 | **Reports** | Six audience reports from one evidence set, approval-gated, export to PDF / HTML / Markdown / JSON |
+| 15 | **Roadmap** | Prototype scope + Phases 2–5, clearly labeled as roadmap items |
+| 16 | **Platform Guide** | In-app SOP: what each page does, who it's for, key data, actions, and demo flow |
+| — | **Closed-Loop Control** | Out-of-band 7-stage response lifecycle with Kill-Switch console and human-on-the-loop approvals |
+| — | **Presentation Mode** | Full-screen, 10-part guided flow for hackathon judging |
 
-Plus a **Run Demo Scenario** engine (Play / Pause / Step / Reset) that progressively reveals the incident from detection to recovery.
+Plus a **Run Demo Scenario** engine (Play / Pause / Step / Reset) that progressively reveals the incident from detection to recovery — including automatic ticket creation and report generation.
 
 ## Architecture
 
@@ -176,6 +190,8 @@ Sentinel AI correlates it all and concludes:
 - The AI agent **did not create** the incident — it **amplified** the impact via a retry storm and separately attempted an **unauthorized action**
 - **Recommended:** roll back the release **and** pause the agent pending review — both gated by **human approval**
 
+As the scenario advances, Sentinel AI **auto-opens a ticket** (INC-4021) in the active ITSM connector, attaches evidence and approvals, and **generates the audience reports** — then closes the ticket on recovery. The ten guided steps are: release deployed → DB latency rises → payment alert → agent API spike → unauthorized-endpoint attempt → customer impact → root cause & contributing factor → business risk calculated → human approval → recovery & reports completed.
+
 Full walk-through: [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md).
 
 ## The Top 10 Trust Indicators
@@ -221,9 +237,19 @@ An in-app information tooltip states:
 
 > *Aligned with AI system risk-scoring principles. Prototype thresholds and weightings are illustrative and require calibration to enterprise risk appetite and governance standards before production use.*
 
-**No certification, regulatory approval, industry-standard status, or implementation of any third-party proprietary methodology is claimed.** See [`docs/PLATFORM_GUIDE.md`](docs/PLATFORM_GUIDE.md) for the full model and the transparent residual-risk formula.
+**No certification, regulatory approval, industry-standard status, or implementation of any third-party proprietary methodology is claimed.** See [`docs/RISK_MODEL.md`](docs/RISK_MODEL.md) for the full model and the transparent residual-risk formula.
 
-## Closed-Loop AI Security Control
+## Business Impact Engine
+
+The **primary differentiator**. For each incident, Sentinel AI calculates and displays **financial, client, operational, regulatory, reputational, and cybersecurity risk**, plus business-service criticality, estimated blast radius, maximum plausible loss category, and residual enterprise risk.
+
+Every AI agent is mapped to its **business context** — business service, business owner, technical owner, client-facing status, transaction volume, data sensitivity, geographic reach, legal entities, regulatory relevance, dependency graph, financial authority, and action reversibility — so a technical signal becomes a business consequence.
+
+> It does not stop at **428 API calls**. It translates that into **potential payment delays, increased failed transactions, client complaints, operational remediation, and possible regulatory reporting.**
+
+Full model: [`docs/RISK_MODEL.md`](docs/RISK_MODEL.md).
+
+## Closed-Loop AI Security Control (Response Model)
 
 Sentinel AI runs an **out-of-band control plane** that prevents autonomous agents from breaching their boundaries — continuously monitoring, computing dynamic risk, and executing a near-real-time response lifecycle **without relying on the agent's own runtime**:
 
@@ -236,7 +262,17 @@ Two built-in demo scenarios (switch in the demo bar):
 - **Scenario A — Payment Amplifier:** an agent amplifies an outage via a retry storm; the loop revokes scope, pauses (human-approved), contains, and recovers.
 - **Scenario B — Rogue Agent → DMZ Egress:** a **prompt-injected** market-data agent tries to exfiltrate PII to an external host beyond the DMZ; break-glass kills the session and **network policy blocks the egress at the perimeter — no data leaves**. See the **Network & DMZ Containment** map.
 
+The UI uses the shorter operational sequence **Detect → Correlate → Assess → Decide → Contain → Recover**. Enforcement points are mocked/abstracted for IAM, API gateway, network controls, secrets manager, container platform, orchestration, service mesh, SIEM/SOAR, and ticketing. Low-risk actions (increase logging/monitoring, rate-limit, block one endpoint, disable one tool, collect evidence, alert) run automatically; high-impact actions (pause agent, revoke privileged access, roll back a change, isolate a workflow) require human approval; emergency actions fire only under break-glass (Critical risk + high confidence + predefined policy + business thresholds exceeded) with immediate human notification and post-action review.
+
 Full detail: [`docs/CONTROL_LOOP.md`](docs/CONTROL_LOOP.md) and [`docs/SCENARIOS.md`](docs/SCENARIOS.md).
+
+## Ticketing Integration
+
+Sentinel AI writes every major incident into your system of record through a **single vendor-agnostic connector interface** (`TicketConnector` in `src/data/ticketing.ts`) — the platform is **not hard-coded to one vendor**. The prototype ships **mocked connectors for ServiceNow, Jira, and PagerDuty** and demonstrates a full simulated flow: **create ticket → update status → attach timeline & evidence → attach recommendations → record approvals → add report links → close on recovery.** Ticket status is shown prominently on the **Incident** view and the **Executive Overview**, and opens automatically when the incident is declared in the demo. Switch connectors live on the **Ticketing** page.
+
+## Automated Reporting
+
+Reporting is integrated into the incident lifecycle: **one evidence set generates six audience-specific reports** — **Technical Operations, Executive Summary, Board Brief, Regulator Package (regulator-ready draft for review), Client Communication, and Lessons Learned.** Reports use consistent incident facts, adapt language to the audience, **require approval before release** (for sensitive audiences), show generation status, and support **mocked export to PDF, HTML, Markdown, and JSON** — each timestamped, linked to the originating ticket, and grounded in the shared evidence. Generation is driven by lifecycle triggers (incident declared, material-impact threshold crossed, risk reaches Critical, recovery confirmed, final review completed). Full model: [`docs/REPORTING_MODEL.md`](docs/REPORTING_MODEL.md).
 
 ## Responsible AI Controls
 
@@ -244,7 +280,7 @@ Human oversight · Explainability · Auditability · Data minimization · Permis
 
 Every AI recommendation surfaces **why it was generated, its supporting evidence, its confidence level, the required approval, and its potential consequences** — and no high-impact action executes without a recorded human decision.
 
-## Business Impact
+## Business Value
 
 *Illustrative prototype estimates — not measured production results.*
 
@@ -263,17 +299,23 @@ Every AI recommendation surfaces **why it was generated, its supporting evidence
 - **Business metrics are illustrative**, clearly labeled throughout.
 - Not hardened for production security, scale, or compliance certification.
 
-## Production Roadmap
+## Roadmap
 
-A prototype-to-production path is in [`docs/ROADMAP.md`](docs/ROADMAP.md). In brief:
+Shown in-app on the **Roadmap** page (`/roadmap`) and in [`docs/ROADMAP.md`](docs/ROADMAP.md). Everything beyond the prototype is clearly labeled as a roadmap item, not current functionality.
 
-- **Phase 1 — Connect:** ingest real telemetry (APM, logs, releases, CMDB, ticketing) and an AI-agent gateway/proxy for runtime signals.
-- **Phase 2 — Ground:** retrieval over real evidence, model-assisted correlation with human-verifiable citations, persistent audit store.
-- **Phase 3 — Enforce:** inline policy enforcement at the agent gateway (rate limits, scope allow-lists), RBAC/SSO, immutable evidence vault.
-- **Phase 4 — Scale & Certify:** multi-tenant, multi-region; SOC 2 / model-risk-management alignment; regulator-ready evidence exports.
+- **Prototype (this build):** incident intelligence · runtime security · business impact · risk scoring · response · reports · ticketing.
+- **Phase 2 — Enterprise Integration:** live ServiceNow & Jira connectors · SIEM/SOAR · CMDB sync · SSO · RBAC · multi-region.
+- **Phase 3 — AI Governance:** agent inventory · ownership registry · asset discovery · lifecycle governance · model registry · policy management.
+- **Phase 4 — Predictive Runtime Intelligence:** advanced baselining · attack-path analysis · blast-radius prediction · cross-agent correlation · predictive incident risk.
+- **Phase 5 — Enterprise Resilience:** continuous control validation · board scorecards · operational-resilience reporting · simulation & testing · cross-business benchmarking.
+
+**Deliberately out of scope** for this prototype: enterprise-wide AI discovery, shadow-AI detection, digital-twin simulation, predictive behavior modeling, advanced compliance mapping, AI memory analysis, cost analytics, an AI marketplace, full production authentication, enterprise-scale data retention, a large integration catalog, and production-ready regulatory submissions.
 
 ## Additional Docs
 
+- [`docs/PLATFORM_SOP.md`](docs/PLATFORM_SOP.md) — **platform SOP**: what each page does, users, key data, actions, demo flow (mirrors the in-app Platform Guide)
+- [`docs/RISK_MODEL.md`](docs/RISK_MODEL.md) — **business-aware AI risk model**: layers, likelihood, impact, control effectiveness, residual-risk formula
+- [`docs/REPORTING_MODEL.md`](docs/REPORTING_MODEL.md) — **reporting model**: one evidence set, six audience reports, approval & export
 - [`docs/PLATFORM_GUIDE.md`](docs/PLATFORM_GUIDE.md) — platform guide, incl. the AI System Risk Scoring model
 - [`docs/CONTROL_LOOP.md`](docs/CONTROL_LOOP.md) — Closed-Loop AI Security Control Architecture (out-of-band, human-on-the-loop)
 - [`docs/SCENARIOS.md`](docs/SCENARIOS.md) — the two demo scenarios (Payment Amplifier · Rogue / DMZ Egress)

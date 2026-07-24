@@ -8,7 +8,7 @@ import { Dot } from './ui'
 import { fleetSummary } from '../data/agents'
 import { getScenario } from '../data/scenarios'
 import { useApp } from '../store/AppState'
-import { ANNIVERSARY_FULL, SHOW_ANNIVERSARY } from '../data/branding'
+import { ANNIVERSARY_PROTOTYPE, SHOW_ANNIVERSARY } from '../data/branding'
 
 export function Layout() {
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -62,8 +62,8 @@ export function Layout() {
               Guardian: monitoring {fleetSummary().total} agents
             </div>
             {SHOW_ANNIVERSARY && (
-              <span className="hidden items-center gap-1.5 rounded-md bg-accent/15 px-2.5 py-1 font-semibold text-accent-soft ring-1 ring-inset ring-accent/30 sm:inline-flex">
-                <PartyPopper className="h-3.5 w-3.5" /> {ANNIVERSARY_FULL}
+              <span className="hidden items-center gap-1.5 rounded-md bg-gold/15 px-2.5 py-1 font-semibold text-gold-soft ring-1 ring-inset ring-gold/30 sm:inline-flex">
+                <PartyPopper className="h-3.5 w-3.5" /> {ANNIVERSARY_PROTOTYPE}
               </span>
             )}
             <span className="rounded-md bg-navy-800 px-2.5 py-1 font-mono text-slate-300 ring-1 ring-inset ring-navy-700">
