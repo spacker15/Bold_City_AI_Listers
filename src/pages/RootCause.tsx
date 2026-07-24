@@ -19,7 +19,7 @@ export default function RootCause() {
       <div className="grid gap-4 lg:grid-cols-3">
         {/* Primary + contributing */}
         <div className="space-y-4 lg:col-span-2">
-          <Card className="border-status-critical/30">
+          <Card anchor="root-primary" className="border-status-critical/30">
             <CardHeader
               title="Primary Root Cause"
               icon={<Crosshair className="h-4 w-4 text-status-critical" />}

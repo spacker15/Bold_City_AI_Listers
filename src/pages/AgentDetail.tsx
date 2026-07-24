@@ -43,7 +43,7 @@ export default function AgentDetail() {
       />
 
       {/* Risk explanation banner */}
-      <Card className="border-status-critical/30 bg-status-critical/[0.06]">
+      <Card anchor="agent-identity" className="border-status-critical/30 bg-status-critical/[0.06]">
         <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
           <ShieldAlert className="h-6 w-6 shrink-0 text-status-critical" />
           <p className="flex-1 text-sm leading-relaxed text-slate-200">{agent.riskExplanation}</p>

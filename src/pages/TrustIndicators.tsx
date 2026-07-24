@@ -59,7 +59,7 @@ export default function TrustIndicators() {
           <p className="mt-3 text-center text-xs text-slate-400">{agent.name}</p>
         </Card>
 
-        <Card className="p-4">
+        <Card anchor="trust-grid" className="p-4">
           <CardHeader title="Trust Profile" subtitle="Score across all ten indicators (100 = fully trusted)." icon={<ShieldCheck className="h-4 w-4" />} />
           <div className="h-[320px] w-full">
             <ResponsiveContainer width="100%" height="100%">

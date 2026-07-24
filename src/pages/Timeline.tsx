@@ -52,7 +52,7 @@ export default function Timeline() {
       </div>
 
       {/* Timeline rail */}
-      <Card className="p-0">
+      <Card anchor="timeline-rail" className="p-0">
         <div className="relative px-5 py-6 sm:px-8">
           <div className="absolute bottom-6 left-8 top-6 w-px bg-navy-700 sm:left-[3.25rem]" />
           <ol className="space-y-1">

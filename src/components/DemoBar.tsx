@@ -1,10 +1,10 @@
 import { useNavigate } from 'react-router-dom'
-import { Play, Pause, RotateCcw, StepForward, Zap } from 'lucide-react'
+import { Play, Pause, RotateCcw, StepForward, Zap, MonitorPlay } from 'lucide-react'
 import { useApp, DEMO_STEPS, MAX_STEP } from '../store/AppState'
 import type { ScenarioId } from '../store/AppState'
 
 export function DemoBar() {
-  const { step, playing, play, pause, reset, stepForward, scenario, setScenario } = useApp()
+  const { step, playing, play, pause, reset, stepForward, scenario, setScenario, presentation, startPresentation } = useApp()
   const navigate = useNavigate()
   const current = DEMO_STEPS.find((d) => d.step === step)
   const pct = (step / MAX_STEP) * 100
@@ -20,8 +20,9 @@ export function DemoBar() {
       <select
         value={scenario}
         onChange={(e) => setScenario(e.target.value as ScenarioId)}
-        title="Select demo scenario"
-        className="rounded-lg border border-navy-700 bg-navy-800 px-2.5 py-2 text-xs font-semibold text-slate-200 focus:outline-none focus:ring-1 focus:ring-accent"
+        title={presentation ? 'Locked while presenting' : 'Select demo scenario'}
+        disabled={presentation}
+        className="rounded-lg border border-navy-700 bg-navy-800 px-2.5 py-2 text-xs font-semibold text-slate-200 focus:outline-none focus:ring-1 focus:ring-accent disabled:opacity-50"
       >
         <option value="exfil">Scenario A · Sanctioned Exfiltration</option>
         <option value="rogue-dmz">Scenario B · Rogue / DMZ Egress</option>
@@ -29,6 +30,10 @@ export function DemoBar() {
       <button onClick={runDemo} className="btn-primary shadow-glow">
         <Zap className="h-4 w-4" />
         Run Demo Scenario
+      </button>
+      <button onClick={startPresentation} className="btn-ghost ring-1 ring-inset ring-accent/40" title="Guided walkthrough — the app presents itself">
+        <MonitorPlay className="h-4 w-4" />
+        Present
       </button>
 
       <div className="flex items-center gap-1.5">

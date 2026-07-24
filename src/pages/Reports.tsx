@@ -156,7 +156,7 @@ export default function Reports() {
       )}
 
       {/* Report selector cards */}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div data-present="reports-grid" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {REPORTS.map((r) => {
           const Icon = ICONS[r.id]
           const isReady = !!generated[r.id]

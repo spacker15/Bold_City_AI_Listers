@@ -37,7 +37,7 @@ export default function ActionCenter() {
         </Link>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
+      <div data-present="actions-ledger" className="grid gap-4 lg:grid-cols-[1fr_320px]">
         {/* Recommendations */}
         <div className="space-y-3">
           {recs.map((r) => {

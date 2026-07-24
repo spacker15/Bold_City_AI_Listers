@@ -78,7 +78,7 @@ export default function AgentFleet() {
         </div>
       </Card>
 
-      <Card>
+      <Card anchor="fleet-register">
         <CardHeader title="Fleet Register" subtitle={`${AGENTS.length} agents under Guardian monitoring`} icon={<Bot className="h-4 w-4" />} />
         <div className="overflow-x-auto">
           <table className="w-full text-sm">

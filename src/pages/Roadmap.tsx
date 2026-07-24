@@ -97,7 +97,7 @@ export default function Roadmap() {
         right={<StatusBadge status="warning" label="Prototype scope: Phase 1" />}
       />
 
-      <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
+      <div data-present="roadmap-phases" className="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
         {PHASES.map((p) => {
           const current = p.status === 'current'
           return (

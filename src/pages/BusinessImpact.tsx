@@ -36,7 +36,7 @@ export default function BusinessImpact() {
       />
 
       {/* Metric tiles */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div data-present="impact-metrics" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {BUSINESS_METRICS.map((m) => (
           <Card key={m.key} className="p-4">
             <div className="stat-label">{m.label}</div>

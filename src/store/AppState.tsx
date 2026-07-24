@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { ReactNode } from 'react'
 import { DEFAULT_VENDOR, TICKET_CREATE_STEP } from '../data/ticketing'
 import type { TicketVendor } from '../data/ticketing'
+import { TOUR_LENGTH } from '../data/presentationTour'
 
 export const DEMO_STEPS: { step: number; label: string; detail: string }[] = [
   { step: 1, label: 'Client document ingested', detail: 'The Client Reporting Agent ingests a client document.' },
@@ -36,6 +37,14 @@ interface AppStateValue {
   addAudit: (entry: string) => void
   presentation: boolean
   setPresentation: (v: boolean) => void
+  presentStop: number
+  presentPlaying: boolean
+  startPresentation: () => void
+  exitPresentation: () => void
+  goToStop: (i: number) => void
+  nextStop: () => void
+  prevStop: () => void
+  togglePresentPlay: () => void
   scenario: ScenarioId
   setScenario: (s: ScenarioId) => void
   learnMode: boolean
@@ -64,6 +73,9 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     { time: '09:00:00', entry: 'Sentinel AI monitoring session started.' },
   ])
   const [presentation, setPresentation] = useState(false)
+  const [presentStop, setPresentStop] = useState(0)
+  const [presentPlaying, setPresentPlaying] = useState(false)
+  const savedStepRef = useRef(0)
   const [learnMode, setLearnMode] = useState<boolean>(() => {
     try {
       return window.localStorage.getItem('sentinel.learn') === '1'
@@ -150,6 +162,37 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     addAudit(`Report approved for distribution: ${id}.`)
   }, [addAudit])
 
+  // ---- Guided presentation (spotlight tour) --------------------------------
+  const startPresentation = useCallback(() => {
+    savedStepRef.current = step
+    setPresentStop(0)
+    setPresentPlaying(false)
+    setPresentation(true)
+    addAudit('Guided presentation started.')
+  }, [step, addAudit])
+
+  const exitPresentation = useCallback(() => {
+    setPresentation(false)
+    setPresentPlaying(false)
+    setStep(savedStepRef.current)
+  }, [setStep])
+
+  const goToStop = useCallback((i: number) => {
+    setPresentStop(Math.max(0, Math.min(TOUR_LENGTH - 1, i)))
+  }, [])
+
+  const nextStop = useCallback(() => {
+    setPresentStop((i) => Math.min(TOUR_LENGTH - 1, i + 1))
+  }, [])
+
+  const prevStop = useCallback(() => {
+    setPresentStop((i) => Math.max(0, i - 1))
+  }, [])
+
+  const togglePresentPlay = useCallback(() => {
+    setPresentPlaying((p) => !p)
+  }, [])
+
   const decide = useCallback(
     (id: string, decision: Decision) => {
       setDecisions((d) => ({ ...d, [id]: decision }))
@@ -218,11 +261,12 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     () => ({
       step, playing, play, pause, reset, stepForward, stepBack, setStep,
       decisions, decide, auditLog, addAudit, presentation, setPresentation,
+      presentStop, presentPlaying, startPresentation, exitPresentation, goToStop, nextStop, prevStop, togglePresentPlay,
       scenario, setScenario, learnMode, toggleLearnMode,
       ticketVendor, setTicketVendor, ticketCreated, createTicket,
       reportApprovals, approveReport,
     }),
-    [step, playing, play, pause, reset, stepForward, stepBack, setStep, decisions, decide, auditLog, addAudit, presentation, scenario, setScenario, learnMode, toggleLearnMode, ticketVendor, setTicketVendor, ticketCreated, createTicket, reportApprovals, approveReport],
+    [step, playing, play, pause, reset, stepForward, stepBack, setStep, decisions, decide, auditLog, addAudit, presentation, presentStop, presentPlaying, startPresentation, exitPresentation, goToStop, nextStop, prevStop, togglePresentPlay, scenario, setScenario, learnMode, toggleLearnMode, ticketVendor, setTicketVendor, ticketCreated, createTicket, reportApprovals, approveReport],
   )
 
   return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>

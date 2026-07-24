@@ -56,7 +56,7 @@ export default function FlightRecorder() {
 
       <div className="grid gap-4 lg:grid-cols-[280px_1fr]">
         {/* Stepper */}
-        <Card className="p-0">
+        <Card anchor="flight-recorder" className="p-0">
           <CardHeader title="Replay Sequence" icon={<Video className="h-4 w-4" />} />
           <ol className="relative p-4">
             <div className="absolute bottom-6 left-[1.35rem] top-6 w-px bg-navy-700" />

@@ -62,9 +62,9 @@ export default {
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         'pulse-ring': {
-          '0%': { boxShadow: '0 0 0 0 rgba(239,68,68,0.5)' },
-          '70%': { boxShadow: '0 0 0 10px rgba(239,68,68,0)' },
-          '100%': { boxShadow: '0 0 0 0 rgba(239,68,68,0)' },
+          '0%': { boxShadow: '0 0 0 0 rgba(59,130,246,0.5)' },
+          '70%': { boxShadow: '0 0 0 12px rgba(59,130,246,0)' },
+          '100%': { boxShadow: '0 0 0 0 rgba(59,130,246,0)' },
         },
       },
       animation: {

@@ -75,7 +75,7 @@ export default function Ticketing() {
 
       <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
         {/* Ticket record */}
-        <Card>
+        <Card anchor="ticket-record">
           <CardHeader
             title={created ? `${connector.fields.recordType} ${id}` : 'No active ticket'}
             subtitle={created ? 'Client Data Exfiltration Attempt — SEV1' : 'Awaiting incident declaration'}

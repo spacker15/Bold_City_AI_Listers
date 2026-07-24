@@ -4,6 +4,7 @@ import { Menu, X, Circle, PartyPopper, GraduationCap } from 'lucide-react'
 import { Sidebar } from './Sidebar'
 import { DemoBar } from './DemoBar'
 import { TabGuide } from './TabGuide'
+import { PresentationOverlay } from './PresentationOverlay'
 import { Dot } from './ui'
 import { fleetSummary } from '../data/agents'
 import { getScenario } from '../data/scenarios'
@@ -88,6 +89,9 @@ export function Layout() {
           <X className="h-5 w-5" />
         </button>
       )}
+
+      {/* Guided presentation spotlight overlay (renders only while a tour runs) */}
+      <PresentationOverlay />
     </div>
   )
 }

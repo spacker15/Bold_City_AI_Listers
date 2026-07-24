@@ -39,7 +39,7 @@ export default function Overview() {
       />
 
       {/* Top band: enterprise health + key numbers */}
-      <div className="grid gap-4 lg:grid-cols-[320px_1fr]">
+      <div data-present="overview-health" className="grid gap-4 lg:grid-cols-[320px_1fr]">
         <Card className="flex items-center gap-5 p-5">
           <Gauge value={enterprise.score} label="Health" />
           <div>

@@ -30,7 +30,7 @@ export default function Dependencies() {
 
       <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
         {/* Graph */}
-        <Card className="overflow-hidden">
+        <Card anchor="dep-graph" className="overflow-hidden">
           <CardHeader title="Impact Topology" icon={<Network className="h-4 w-4" />} action={
             <div className="flex items-center gap-3 text-[11px] text-slate-400">
               <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-status-critical" />Affected</span>

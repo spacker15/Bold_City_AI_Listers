@@ -59,12 +59,19 @@ export function Card({
   children,
   className = '',
   hover = false,
+  anchor,
 }: {
   children: ReactNode
   className?: string
   hover?: boolean
+  /** Marks this card as a guided-presentation spotlight target (data-present). */
+  anchor?: string
 }) {
-  return <div className={`card ${hover ? 'card-hover' : ''} ${className}`}>{children}</div>
+  return (
+    <div data-present={anchor} className={`card ${hover ? 'card-hover' : ''} ${className}`}>
+      {children}
+    </div>
+  )
 }
 
 export function CardHeader({

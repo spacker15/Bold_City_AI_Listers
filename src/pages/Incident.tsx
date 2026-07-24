@@ -27,7 +27,7 @@ export default function Incident() {
 
       <div className="grid gap-4 lg:grid-cols-3">
         {/* Facts */}
-        <Card className="lg:col-span-2">
+        <Card anchor="incident-detail" className="lg:col-span-2">
           <CardHeader title="Incident Detail" subtitle={INCIDENT.id} icon={<Crosshair className="h-4 w-4" />} action={<Confidence value={INCIDENT.confidence} />} />
           <dl className="grid grid-cols-2 gap-x-6 gap-y-1 p-5 sm:grid-cols-3">
             <KeyVal k="Severity" v={<span className={statusColor('critical')}>{INCIDENT.severity}</span>} />

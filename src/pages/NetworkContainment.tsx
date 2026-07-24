@@ -46,7 +46,7 @@ export default function NetworkContainment({ embedded = false }: { embedded?: bo
   const blockedIndex = net.egressPath.indexOf(net.blockedAt)
 
   const mapCard = (
-    <Card>
+    <Card anchor="network-map">
       <CardHeader
         title={
           <span className="inline-flex items-center gap-1.5">

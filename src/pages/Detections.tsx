@@ -43,7 +43,7 @@ export default function Detections() {
       </div>
 
       {/* Detection class matrix */}
-      <Card>
+      <Card anchor="detections-list">
         <CardHeader title="Detection Classes" subtitle="Runtime detectors — highlighted classes fired in this scenario." icon={<Radar className="h-4 w-4" />} />
         <div className="grid grid-cols-2 gap-2 p-5 sm:grid-cols-3 lg:grid-cols-5">
           {DETECTION_CATALOG.map((c) => {

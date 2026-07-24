@@ -118,7 +118,7 @@ export default function ControlLoop() {
       </Card>
 
       {/* 7-stage lifecycle */}
-      <Card>
+      <Card anchor="control-lifecycle">
         <CardHeader
           title="Response Lifecycle"
           subtitle={LIFECYCLE.join(' → ')}
